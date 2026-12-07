@@ -48,6 +48,39 @@ CAFE_PUBLIC_ORIGIN=http://127.0.0.1:8080 .venv/bin/python cafe_server.py --cloud
 
 在已有 Docker 引擎的机器或 CI 上运行 `python3 scripts/check_cloud.py`，可以构建正式镜像、注册临时账号并保存待办，再更换容器，用同一数据卷登录和读回记录。脚本会清理自己的临时容器、卷和测试账号。
 
+
+### 在已有网站的服务器上内测
+
+在项目根目录构建要验证的提交，指定镜像并启动独立的咖啡厅。应用监听本机回环端口，后台联网任务在内测期间暂停。已有网关可以继续服务其他网站。
+
+```sh
+export CAFE_IMAGE="sage-cafe:$(git rev-parse --short=12 HEAD)"
+docker build -t "$CAFE_IMAGE" .
+docker compose -f deploy/compose.internal.yaml up -d --wait
+curl -fsS http://127.0.0.1:53910/healthz
+```
+
+内测默认使用数据卷 `sage-cafe_cafe-data`。后续部署沿用这个卷。可以用 `CAFE_LOCAL_PORT` 调整回环端口，用 `CAFE_DATA_VOLUME` 明确指定要验收的恢复卷。
+
+接入已有的 HTTPS 网关时，在服务端私有环境中填写 `CAFE_DOMAIN` 和 `CAFE_GATEWAY_NETWORK`。前者是考生使用的主机名，后者是已有反向代理所在的 Docker 网络名。需要真实来源 IP 时将 `CAFE_TRUSTED_PROXY` 设为该入口的内网 IP。启用 AI 前填入 `EJU_TOEFL_DEEPSEEK_KEY`。在网关里为该域名转发到 `sage-cafe-app:8080`。以下命令沿用内测卷，切换为 HTTPS 并开启定时任务。
+
+```sh
+docker compose -f deploy/compose.internal.yaml -f deploy/compose.gateway.yaml up -d --wait
+```
+
+在服务器运行下列命令可以保存发布前快照。日备份使用相同命令并加上 `--daily`，按 UTC 星期几轮换七份，新的快照通过检查后才替换旧文件。目标目录应只允许维护人员访问。异机备份可以从这里复制已经完成的快照。
+
+```sh
+cafe_container=$(docker compose -f deploy/compose.internal.yaml ps -q cafe)
+python3 deploy/backup.py save "$cafe_container" /var/backups/sage-cafe
+```
+
+`save` 输出文件路径。要演练恢复，请把该路径作为最后一个参数传入。恢复命令创建一个新卷，在里面核验账户、手帐和练习数据库，然后输出卷名。考试订正、题目和错题记录都随数据库保存。考试来源的网页缓存可重新采集，服务端密钥由运营者单独保管。
+
+```sh
+python3 deploy/backup.py restore "$CAFE_IMAGE" /var/backups/sage-cafe/已保存的快照.sqlite3
+```
+
 ## 运营监控
 
 先注册自己的账户，再在项目目录运行 `python3 cafe_admin.py --grant-monitor 用户名`。容器中使用 `docker compose exec cafe python cafe_admin.py --grant-monitor 用户名`。登录后从「我的账户 → 打开运营监控」进入，也可直接打开[本机运营后台](http://127.0.0.1:53628/admin/monitor)。将命令换为 `--revoke-monitor` 可立即收回权限，已登录的会话也会在下次请求时重新核验。

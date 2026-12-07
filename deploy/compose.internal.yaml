@@ -1,0 +1,21 @@
+name: sage-cafe
+services:
+  cafe:
+    image: "${CAFE_IMAGE:?set CAFE_IMAGE to the verified cafe image}"
+    restart: unless-stopped
+    command: ["--no-jobs"]
+    environment:
+      CAFE_PUBLIC_ORIGIN: "http://127.0.0.1:${CAFE_LOCAL_PORT:-53910}"
+    ports:
+      - "127.0.0.1:${CAFE_LOCAL_PORT:-53910}:8080"
+    volumes:
+      - cafe-data:/data
+    mem_limit: "${CAFE_MEMORY_LIMIT:-384m}"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  cafe-data:
+    name: "${CAFE_DATA_VOLUME:-sage-cafe_cafe-data}"
