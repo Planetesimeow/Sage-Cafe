@@ -1,0 +1,274 @@
+"""Shared HTTP application for the local café and its single-instance cloud service."""
+from contextlib import closing
+from hashlib import sha256
+from html import escape
+from http import HTTPStatus
+from http.cookies import CookieError, SimpleCookie
+import json
+import mimetypes
+from pathlib import Path
+import re
+import secrets
+import sqlite3
+from string import Template
+from urllib.parse import parse_qs, urlsplit
+
+import cafe_accounts as accounts
+import cafe_handbook as hb
+from cafe_db import connection
+from practice_engine.items import Invalid, skills_for
+
+SERVICE = 'sage-cafe-practice-v1'
+GUEST = 'sage_practice_session'
+SESSION = 'sage_cafe_account'
+PRIVATE = [('Cache-Control','no-store'),('Vary','Cookie')]
+ACTIONS = {'answer','review','status','mistake','mistakes','performance','sync','daily','board','stock','next','book-version'}
+
+
+def origin_value(value):
+    u=urlsplit(value)
+    try:
+        host,port=u.hostname,u.port
+    except ValueError:
+        raise ValueError('CAFE_PUBLIC_ORIGIN 需要完整站点地址。') from None
+    if (not host or u.username is not None or u.password is not None or u.query or u.fragment
+            or u.path not in ('','/') or u.scheme not in ('https','http')
+            or not re.fullmatch(r'[a-zA-Z0-9.\-:\[\]]+',u.netloc)
+            or u.scheme=='http' and host not in ('localhost','127.0.0.1','::1')):
+        raise ValueError('CAFE_PUBLIC_ORIGIN 需要 HTTPS 站点地址；本机预演可用 HTTP 回环地址。')
+    authority=f'[{host}]' if ':' in host else host
+    default=443 if u.scheme=='https' else 80
+    if port is not None and port!=default:authority+=f':{port}'
+    return u.scheme+'://'+authority
+
+
+def cookie(env,name):
+    jar=SimpleCookie()
+    try:
+        jar.load(env.get('HTTP_COOKIE',''))
+    except CookieError:
+        return None
+    token=jar[name].value if name in jar else ''
+    return token if re.fullmatch(r'[A-Za-z0-9_-]{43}',token) else None
+
+
+def reply(status, body=b'', mime='text/plain; charset=utf-8', headers=()):
+    if isinstance(body,str):
+        body=body.encode()
+    return status,[('Content-Type',mime),('Content-Length',str(len(body))),*headers],[body]
+
+
+def api(data,status=200,headers=()):
+    return reply(status,json.dumps(data,ensure_ascii=False),'application/json; charset=utf-8',PRIVATE+list(headers))
+
+
+def redirect(path,headers=()):
+    return reply(303,headers=[*PRIVATE,('Location',path),*headers])
+
+
+def read_body(env, mime, limit):
+    if env.get('CONTENT_TYPE','').split(';')[0].strip().lower()!=mime:
+        raise accounts.AccountError('请求格式有误。',415)
+    length=int(env.get('CONTENT_LENGTH') or '0')
+    if not 0<length<=limit:
+        raise accounts.AccountError('请求内容大小不合适。',413)
+    value=env['wsgi.input'].read(length)
+    if len(value)!=length:
+        raise ValueError('incomplete body')
+    return value.decode('utf-8')
+
+
+class CafeWeb:
+    def __init__(self,root,database,calendar,routine,practice,*,public_origin=None):
+        self.root=Path(root)
+        self.public=self.root/'public'
+        self.database=database
+        self.calendar=calendar
+        self.routine=routine
+        self.practice=practice
+        self.origin=origin_value(public_origin) if public_origin else None
+        self.account_template=Template((self.root/'templates/account.html').read_text(encoding='utf-8'))
+
+    def __call__(self,env,start_response):
+        path=env.get('PATH_INFO') or '/'
+        method=env['REQUEST_METHOD']
+        try:
+            status,headers,body=self.route(env,method,path)
+        except accounts.AccountError as exc:
+            status,headers,body=api({'message':str(exc)},exc.status)
+        except (ValueError,UnicodeError,RecursionError,OverflowError):
+            status,headers,body=api({'message':'请求与这本手帐不匹配，请重新打开。'},400)
+        except (sqlite3.Error,OSError):
+            status,headers,body=api({'message':'暂时没能打开手帐，请稍后再试。'},503)
+        headers.extend([('X-Content-Type-Options','nosniff'),('Referrer-Policy','same-origin'),
+                        ('X-Frame-Options','DENY'),('Content-Security-Policy',
+                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                        "font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")])
+        if self.origin and self.origin.startswith('https://'):
+            headers.append(('Strict-Transport-Security','max-age=31536000'))
+        start_response(f'{status} {HTTPStatus(status).phrase}',headers)
+        if method=='HEAD':
+            if hasattr(body,'close'):
+                body.close()
+            return []
+        return body
+
+    def route(self,env,method,path):
+        if path=='/healthz' and method in ('GET','HEAD'):
+            return api({'status':'ok'})
+        host=env.get('HTTP_HOST','').lower()
+        if self.origin:
+            origin=self.origin
+            upstream=urlsplit(origin)
+            valid_host=host==upstream.netloc or (upstream.port is None and
+                        host==upstream.netloc+(':443' if upstream.scheme=='https' else ':80'))
+        else:
+            port=env['SERVER_PORT']
+            valid_host=host in (f'127.0.0.1:{port}',f'localhost:{port}')
+            origin='http://'+host
+        if not valid_host or (method=='POST' and (env.get('HTTP_ORIGIN')!=origin or env.get('HTTP_SEC_FETCH_SITE')=='cross-site')):
+            return api({'message':'请从咖啡厅自己的页面操作。'},403)
+        if method not in ('GET','HEAD','POST'):
+            return api({},405)
+        if path=='/api/exam-calendar' and method in ('GET','HEAD'):
+            return api(self.calendar.snapshot())
+        dynamic=path in ('/','/index.html','/account') or path.startswith(('/account/','/api/'))
+        if not dynamic:
+            return self.static(env,path) if method in ('GET','HEAD') else api({},405)
+
+        with closing(connection(self.database)) as db:
+            token=cookie(env,SESSION)
+            user=accounts.session(db,token)
+            if path=='/account' or path.startswith('/account/'):
+                return self.account_page(env,db,path,method,user,token)
+            if path in ('/','/index.html') and method in ('GET','HEAD'):
+                if self.origin and not user:
+                    return redirect('/account/login')
+                return self.home(db,user)
+            if not path.startswith('/api/practice/'):
+                return api({},404)
+            return self.practice_api(env,db,method,path.removeprefix('/api/practice/'),user)
+
+    def static(self,env,path):
+        try:
+            resource=(self.public/path.lstrip('/')).resolve()
+            if not resource.is_relative_to(self.public) or not resource.is_file():
+                return api({},404)
+        except (ValueError,OSError):
+            return api({},404)
+        # HTML is always rendered with the correct account context.
+        if resource.suffix.lower()=='.html':
+            return api({},404)
+        headers=[('Content-Type',mimetypes.guess_type(resource.name)[0] or 'application/octet-stream'),
+                 ('Content-Length',str(resource.stat().st_size)),('Cache-Control','no-cache')]
+        if env['REQUEST_METHOD']=='HEAD':
+            return 200,headers,[]
+        stream=resource.open('rb')
+        from wsgiref.util import FileWrapper
+        return 200,headers,env.get('wsgi.file_wrapper',FileWrapper)(stream,65536)
+
+    def session_cookie(self,token,age):
+        secure='; Secure' if self.origin and self.origin.startswith('https://') else ''
+        return ('Set-Cookie',f'{SESSION}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age={age}{secure}')
+
+    def account_page(self,env,db,path,method,user,token):
+        mode=path.removeprefix('/account/');error='';status=200;name=''
+        if path=='/account':
+            if method=='POST':return api({},405)
+            mode='profile' if user else 'login'
+        if mode not in ('login','register','logout','profile'):
+            return api({},404)
+        if method=='POST':
+            fields=parse_qs(read_body(env,'application/x-www-form-urlencoded',8192),max_num_fields=5)
+            if mode=='logout':
+                if not user or fields.get('account',[''])[0]!=user['id']:
+                    return api({'message':'登录状态已变更，请重新打开账户页。'},409)
+                accounts.forget(db,token)
+                return redirect('/account/login',[self.session_cookie('',0)])
+            if mode not in ('login','register'):return api({},405)
+            if user:return redirect('/account')
+            name=fields.get('username',[''])[0]
+            try:
+                token=accounts.sign_in(db,mode,name,fields.get('password',[''])[0],env.get('REMOTE_ADDR','local'),token)
+            except accounts.AccountError as exc:
+                error,status=str(exc),exc.status
+            else:
+                return redirect('/',[self.session_cookie(token,accounts.SESSION_SECONDS)])
+        if mode=='logout':return api({},405)
+        if user:
+            if mode!='profile':return redirect('/account')
+            title='我的账户'
+            intro='这本手帐属于 '+user['name']+'。'
+            controls=('<p><a class="account-primary" href="/#desk">回到我的手帐</a></p>'
+                      '<form method="post" action="/account/logout"><input type="hidden" name="account" value="'+user['id']+'">'
+                      '<button class="account-secondary" type="submit">退出登录</button></form>')
+        else:
+            if mode=='profile':return redirect('/account/login')
+            joining=mode=='register'
+            title='注册咖啡厅账户' if joining else '登录咖啡厅'
+            intro='给手帐起个名字吧，栞会替你收好。' if joining else '回来啦。登录后就能接着上次那一页。'
+            password_hint='<small>至少 12 个字符，也可以用一句话。</small>' if joining else ''
+            controls=('<form method="post" action="/account/'+mode+'"><label>用户名<input name="username" '
+                      'autocomplete="username" required maxlength="32" value="'+escape(name,quote=True)+'"></label>'
+                      '<label>密码<input type="password" name="password" required maxlength="128" autocomplete="'+
+                      ('new-password" minlength="12' if joining else 'current-password')+'">'+password_hint+'</label>'
+                      '<button type="submit">'+('注册并打开手帐' if joining else '登录')+'</button></form>'
+                      '<p class="account-switch">'+('<a href="/account/login">已有账户，去登录</a>' if joining else
+                      '<a href="/account/register">第一次来？注册一个账户</a>')+'</p>')
+            if not self.origin:
+                controls+='<p class="account-switch"><a href="/#desk">打开本机访客手帐</a></p>'
+        html=self.account_template.substitute(principal=user['id'] if user else 'guest',title=escape(title),intro=escape(intro),controls=controls,
+              error='<p class="account-error" role="alert">'+escape(error)+'</p>' if error else '')
+        return reply(status,html,'text/html; charset=utf-8',PRIVATE)
+
+    def home(self,db,user):
+        boot=''
+        if user:
+            data=json.dumps({'id':user['id'],'books':accounts.books(db,user['id'])},ensure_ascii=True,
+                            separators=(',',':'),allow_nan=False).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
+            boot='<script type="application/json" id="cafe-account-data">'+data+'</script>'
+        marker='<meta name="cafe-practice-api" content="v1"><meta name="cafe-principal" content="'+(user['id'] if user else 'guest')+'">'+boot
+        html=(self.public/'index.html').read_text(encoding='utf-8').replace('<!--cafe-account-data-->',marker)
+        label='我的账户' if user else '登录 / 注册'
+        html=html.replace('<!--cafe-account-link-->','<a href="/account" class="storage-button account-link">'+label+'</a>')
+        return reply(200,html,'text/html; charset=utf-8',PRIVATE)
+
+    def practice_api(self,env,db,method,action,user):
+        owner=user['id'] if user else None
+        expected=env.get('HTTP_X_CAFE_ACCOUNT')
+        if self.origin and not owner or (expected and expected!=(owner or 'guest')):
+            return api({'status':'account_changed','message':'登录状态已变化，请重新打开手帐。'},401)
+        guest=cookie(env,GUEST)
+        if action=='session' and method in ('GET','HEAD'):
+            headers=[]
+            if not owner and not guest:
+                headers=[('Set-Cookie',f'{GUEST}={secrets.token_urlsafe(32)}; Path=/api/practice/; HttpOnly; SameSite=Strict; Max-Age=31536000')]
+            return api({'service':SERVICE,'today':hb.local_now().date().isoformat(),'general_topics':skills_for('eju-general')},headers=headers)
+        if method!='POST' or action not in ACTIONS:return api({},404)
+        if owner and expected!=owner:return api({'status':'account_changed','message':'请重新打开当前账户的手帐。'},401)
+        if not owner and not guest:return api({'message':'请重新连接练习手帐。'},401)
+        if owner and action=='next':return api({},404)
+        limit=16_000_000 if action=='sync' else 8192
+        data=json.loads(read_body(env,'application/json',limit))
+        if not isinstance(data,dict):raise Invalid('手帐请求无效。')
+        scope=data.get('book')
+        if owner:
+            if not isinstance(scope,str) or scope not in accounts.BOOK_YEARS:raise Invalid('个人手帐年度无效。')
+            learner='account:'+owner+':'+scope
+        else:
+            if not isinstance(scope,str) or not re.fullmatch(r'(?:personal|demo)(?:\.20\d{2})?',scope):
+                raise Invalid('本机手帐年度无效。')
+            learner='cafe:'+sha256(guest.encode()).hexdigest()+':'+scope
+        if action=='book-version':
+            if not owner:return api({},404)
+            row=db.execute('SELECT revision FROM cafe_account_books WHERE account=? AND scope=?',(owner,scope)).fetchone()
+            revision=row[0] if row else 0
+            if revision==data.get('bookRevision'):return api({'status':'current','bookRevision':revision})
+            row=db.execute('SELECT revision,document FROM cafe_account_books WHERE account=? AND scope=?',(owner,scope)).fetchone()
+            return api({'status':'book_conflict','bookRevision':row['revision'] if row else 0,
+                        'document':json.loads(row['document']) if row else None})
+        if action in ('sync','board','daily','stock'):
+            response=self.routine.wake(db,learner,scope,action,data,account=owner)
+        else:
+            response=self.practice(db,action,learner,data)
+        return api(response,202 if response.get('status')=='in_progress' else 200)

@@ -6,6 +6,7 @@ import json
 import logging
 import threading
 
+import cafe_accounts
 import cafe_handbook as hb
 import cafe_exam_news
 import cafe_stock
@@ -139,10 +140,13 @@ class CafeRoutine:
         if row['facts_hash']!=fingerprint:body=shiori_daily.recompose(data,body)
         return {**body,'day':day,'news':data['news'],'events':events,'routeChoices':choices}
 
-    def wake(self,db,learner,scope,action,data):
+    def wake(self,db,learner,scope,action,data,*,account=None):
         now=self.clock()
         if action=='sync':
-            result=hb.sync(db,learner,scope,data.get('snapshot'),data.get('revision'),now)
+            if account:
+                result=cafe_accounts.sync(db,account,learner,scope,data,now)
+            else:
+                result=hb.sync(db,learner,scope,data.get('snapshot'),data.get('revision'),now)
             if result['status']=='synced':
                 book=hb.handbook(db,learner)
                 hb.queue(db,'note',learner,hb.service_day(now))

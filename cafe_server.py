@@ -1,23 +1,19 @@
-"""Serve the café and its integrated adaptive practice engine on loopback."""
+"""Run the café locally or behind a cloud HTTPS endpoint."""
 import argparse
 from contextlib import ExitStack, closing
-from datetime import date
-from functools import partial
-import hashlib
-from http import HTTPStatus
 from http.client import HTTPConnection
-from http.cookies import CookieError, SimpleCookie
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
 import re
-import secrets
-import sqlite3
+from socketserver import ThreadingMixIn
 import time
 import webbrowser
 from urllib.parse import urlsplit
+from wsgiref.simple_server import WSGIServer, make_server
 
+import cafe_accounts
+from cafe_web import CafeWeb, SERVICE, origin_value
 from exam_calendar import ExamCalendar
 from cafe_exam_news import ExamNews
 from cafe_db import connection
@@ -29,8 +25,6 @@ from practice_engine.items import Invalid, compact, skills_for
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 SEEDS = ROOT / 'practice_engine' / 'reference-items.jsonl'
-SERVICE = 'sage-cafe-practice-v1'
-COOKIE = 'sage_practice_session'
 
 
 def prepare_database(path):
@@ -39,6 +33,7 @@ def prepare_database(path):
         db.execute('PRAGMA journal_mode = WAL')
         journal.setup(db)
         hb.setup(db)
+        cafe_accounts.setup(db)
         with bank.transaction(db), SEEDS.open(encoding='utf-8') as stream:
             for line in stream:
                 row = json.loads(line)
@@ -150,166 +145,77 @@ def run_action(db, action, learner, data):
     return reply
 
 
-class CafeHTTPServer(ThreadingHTTPServer):
-    request_queue_size = 128
-
-
-class CafeHandler(SimpleHTTPRequestHandler):
-    protocol_version = 'HTTP/1.1'
-    server_version = 'SageCafe'
-
-    def json_reply(self,payload,status=200,cookie=None):
-        body=json.dumps(payload,ensure_ascii=False).encode()
-        self.send_response(status)
-        self.send_header('Content-Type','application/json; charset=utf-8')
-        self.send_header('Content-Length',str(len(body)))
-        self.send_header('Cache-Control','no-store')
-        self.send_header('X-Content-Type-Options','nosniff')
-        # Early rejections may leave an unread POST body on a persistent connection.
-        if self.command=='POST' and status>=400:
-            self.close_connection=True
-            self.send_header('Connection','close')
-        if cookie:
-            self.send_header('Set-Cookie',f'{COOKIE}={cookie}; Path=/api/practice/; HttpOnly; SameSite=Strict; Max-Age=31536000')
-        self.end_headers()
-        if self.command!='HEAD':
-            self.wfile.write(body)
-
-    def local_request(self):
-        port=self.server.server_port
-        host=self.headers.get('Host','')
-        if host not in (f'127.0.0.1:{port}',f'localhost:{port}'):
-            self.json_reply({},403)
-            return False
-        if self.command=='POST' and (self.headers.get('Origin')!='http://'+host or self.headers.get('Sec-Fetch-Site')=='cross-site'):
-            self.json_reply({},403)
-            return False
-        return True
-
-    def session_token(self):
-        cookies=SimpleCookie()
-        try:
-            cookies.load(self.headers.get('Cookie',''))
-        except CookieError:
-            return None
-        token=cookies.get(COOKIE)
-        return token.value if token and re.fullmatch(r'[A-Za-z0-9_-]{43}',token.value) else None
-
-    def do_GET(self):
-        if not self.local_request():
-            return
-        path=urlsplit(self.path).path
-        if path=='/api/practice/session':
-            new_token=None if self.session_token() else secrets.token_urlsafe(32)
-            self.json_reply({'service':SERVICE,'today':hb.local_now().date().isoformat(),'general_topics':skills_for('eju-general')},cookie=new_token)
-        elif path=='/api/exam-calendar':
-            self.json_reply(self.server.exam_calendar.snapshot())
-        elif path in ('/','/index.html'):
-            marker='<meta name="cafe-practice-api" content="v1">'
-            shell=(PUBLIC/'index.html').read_text(encoding='utf-8').replace('</head>',marker+'</head>',1).encode()
-            self.send_response(200)
-            self.send_header('Content-Type','text/html; charset=utf-8')
-            self.send_header('Content-Length',str(len(shell)))
-            self.send_header('Cache-Control','no-cache')
-            self.end_headers()
-            if self.command!='HEAD':
-                self.wfile.write(shell)
-        elif path.startswith('/api/'):
-            self.json_reply({},404)
-        else:
-            resource=Path(self.translate_path(self.path)).resolve()
-            if not resource.is_relative_to(PUBLIC) or not resource.is_file():
-                self.send_error(HTTPStatus.NOT_FOUND)
-            elif self.command=='HEAD':
-                super().do_HEAD()
-            else:
-                super().do_GET()
-
-    do_HEAD=do_GET
-
-    def do_POST(self):
-        if not self.local_request():
-            return
-        path=urlsplit(self.path).path
-        if path not in ('/api/practice/next','/api/practice/status','/api/practice/answer',
-                        '/api/practice/mistakes','/api/practice/mistake','/api/practice/review','/api/practice/performance',
-                        '/api/practice/sync','/api/practice/board','/api/practice/daily','/api/practice/stock'):
-            self.json_reply({},404)
-            return
-        token=self.session_token()
-        if not token:
-            self.json_reply({'message':'请重新连接练习手帐。'},401)
-            return
-        try:
-            length=int(self.headers.get('Content-Length','0'))
-            if self.headers.get_content_type()!='application/json' or not 0 < length <= (16_000_000 if path=='/api/practice/sync' else 8192):
-                self.json_reply({},400)
-                return
-            data=json.loads(self.rfile.read(length))
-            if not isinstance(data,dict):
-                raise Invalid('请求格式有误。')
-            scope=checked_id(data.get('book'),r'(?:personal|demo)(?:\.20\d{2})?')
-            learner='cafe:'+hashlib.sha256(token.encode()).hexdigest()+':'+scope
-            with closing(connection(self.server.database)) as db:
-                action=path.rsplit('/',1)[1]
-                if action in ('sync','board','daily','stock'):
-                    result=self.server.routine.wake(db,learner,scope,action,data)
-                else:
-                    result=run_action(db,action,learner,data)
-        except (ValueError,UnicodeError) as exc:
-            message='这份答案已经记录，可以刷新查看。' if 'first answer' in str(exc) else '练习请求与当前手帐不匹配。'
-            self.json_reply({'message':message},400)
-            return
-        except (sqlite3.Error,OSError):
-            self.json_reply({'message':'练习本暂时打不开。请保留这道题，稍后重试。'},503)
-            return
-        try:
-            self.json_reply(result,202 if result.get('status')=='in_progress' else 200)
-        except (ConnectionError,BrokenPipeError):
-            pass  # The engine committed the result, even if the browser reloaded.
+class LocalServer(ThreadingMixIn,WSGIServer):
+    daemon_threads=True
+    request_queue_size=128
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port',type=int,default=53628)
+    parser.add_argument('--port',type=int,default=None)
     parser.add_argument('--db',type=Path,default=Path(os.environ.get('CAFE_PRACTICE_DB',ROOT/'var/practice.sqlite3')))
-    parser.add_argument('--open',action='store_true',help='在浏览器打开小黑板')
+    parser.add_argument('--open',action='store_true',help='在浏览器打开本机咖啡厅')
+    parser.add_argument('--cloud',action='store_true',help='使用正式 WSGI 服务并要求登录')
+    parser.add_argument('--no-jobs',action='store_true',help='验收时暂停联网任务和自动命题')
     args=parser.parse_args()
-    try:
-        server=CafeHTTPServer(('127.0.0.1',args.port),partial(CafeHandler,directory=str(PUBLIC)))
-    except OSError:
-        if args.open:
-            try:
-                with closing(HTTPConnection('127.0.0.1',args.port,timeout=2)) as conn:
-                    conn.request('GET','/api/practice/session')
-                    if json.load(conn.getresponse()).get('service')==SERVICE:
-                        webbrowser.open(f'http://127.0.0.1:{args.port}/?view=practice')
-                        return
-            except (ValueError,OSError):
-                pass
-        raise
-    with server, ExitStack() as lifetime:
-        server.database=args.db.expanduser().resolve()
-        prepare_database(server.database)
-        server.exam_calendar=ExamCalendar(PUBLIC/'exam-calendar-seed.js', server.database.with_suffix('.exam-calendar.json'))
-        # Keep the WAL open between requests. The anchor holds no transaction.
-        anchor=lifetime.enter_context(closing(connection(server.database)))
-        office(anchor,ROOT)
-        server.exam_calendar.news=ExamNews(server.database)
-        server.routine=CafeRoutine(server.database,server.exam_calendar,run_action,request_progress)
-        server.exam_calendar.start()
-        server.routine.start()
-        url=f'http://127.0.0.1:{server.server_port}/?view=practice'
-        print(f'鼠尾草咖啡厅已开门。{url}',flush=True)
-        if args.open:
-            webbrowser.open(url)
+    cloud=args.cloud or bool(os.environ.get('CAFE_PUBLIC_ORIGIN'))
+    port=args.port if args.port is not None else int(os.environ.get('PORT','8080' if cloud else '53628'))
+    origin=None
+    if cloud:
+        if not os.environ.get('CAFE_PUBLIC_ORIGIN'):parser.error('云端模式需要 CAFE_PUBLIC_ORIGIN。')
+        origin=origin_value(os.environ['CAFE_PUBLIC_ORIGIN'])
         try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
-        finally:
-            server.routine.stopped.set()
-            server.exam_calendar.stopped.set()
+            from waitress import create_server
+        except ImportError:
+            parser.error('云端模式需要安装 requirements-cloud.txt 中的依赖。')
+    database=args.db.expanduser().resolve()
+    with ExitStack() as lifetime:
+        calendar=ExamCalendar(PUBLIC/'exam-calendar-seed.js',database.with_suffix('.exam-calendar.json'))
+        routine=CafeRoutine(database,calendar,run_action,request_progress)
+        app=CafeWeb(ROOT,database,calendar,routine,run_action,public_origin=origin)
+        if cloud:
+            options={}
+            proxy=os.environ.get('CAFE_TRUSTED_PROXY')
+            if proxy:
+                options={'trusted_proxy':proxy,'trusted_proxy_count':1,'trusted_proxy_headers':{'x-forwarded-for'}}
+            loopback=urlsplit(origin).hostname in ('localhost','127.0.0.1','::1')
+            bind=os.environ.get('CAFE_BIND_HOST','127.0.0.1' if loopback else '0.0.0.0')
+            server=create_server(app,host=bind,port=port,threads=8,max_request_body_size=16_000_000,
+                                 max_request_header_size=32768,**options)
+            lifetime.callback(server.close)
+            run=server.run
+            url=origin+'/'
+        else:
+            try:
+                server=make_server('127.0.0.1',port,app,server_class=LocalServer)
+            except OSError:
+                if args.open:
+                    try:
+                        with closing(HTTPConnection('127.0.0.1',port,timeout=2)) as conn:
+                            conn.request('GET','/api/practice/session')
+                            if json.load(conn.getresponse()).get('service')==SERVICE:
+                                webbrowser.open(f'http://127.0.0.1:{port}/?view=practice')
+                                return
+                    except (ValueError,OSError):
+                        pass
+                raise
+            lifetime.enter_context(server)
+            run=server.serve_forever
+            url=f'http://127.0.0.1:{server.server_port}/?view=practice'
+        prepare_database(database)
+        anchor=lifetime.enter_context(closing(connection(database)))
+        office(anchor,ROOT)
+        calendar.news=ExamNews(database)
+        if not args.no_jobs:
+            calendar.start()
+            routine.start()
+            lifetime.callback(calendar.stopped.set)
+            lifetime.callback(routine.stopped.set)
+        print(f'鼠尾草咖啡厅已开门。{url}',flush=True)
+        if args.open:webbrowser.open(url)
+        try:run()
+        except KeyboardInterrupt:pass
+
 
 if __name__=='__main__':
     main()

@@ -17,6 +17,9 @@
 <link rel="stylesheet" href="exam-registration.css">
 <link rel="stylesheet" href="cafe-opening.css">
 <link rel="stylesheet" href="cafe-paper.css">
+<link rel="stylesheet" href="cafe-account.css">
+<!--cafe-account-data-->
+<script src="account-sync.js"></script>
 </head>
 <body>
 <dialog id="cafe-opening" aria-label="鼠尾草咖啡厅开场" aria-describedby="opening-setting opening-action opening-line">
@@ -42,8 +45,10 @@
 <header class="mast"><div class="mast-inner">
 <a class="brand" href="#desk" aria-label="鼠尾草咖啡厅首页"><img src="assets/crest.svg" alt="" width="46" height="46"><span><strong>鼠尾草咖啡厅</strong><small>SAGE CAFÉ</small></span></a>
 <nav id="main-nav" aria-label="主导航"></nav>
-<div class="mast-actions"><button id="cafe-tour-start" type="button" class="storage-button guide-entry" aria-label="让栞带我参观咖啡厅"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.7C8.5 4.6 5.4 4.3 2.6 5.1v13c3-.9 6.2-.5 9.4 1.5 3.1-2 6.5-2.4 9.4-1.5v-13c-2.8-.8-5.9-.5-9.4 1.6Zm0 0v12.8"/></svg><span>栞的导览</span></button><button id="archive-button" type="button" class="storage-button" data-action="archive"></button></div>
+<div class="mast-actions"><!--cafe-account-link--><button id="cafe-tour-start" type="button" class="storage-button guide-entry" aria-label="让栞带我参观咖啡厅"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.7C8.5 4.6 5.4 4.3 2.6 5.1v13c3-.9 6.2-.5 9.4 1.5 3.1-2 6.5-2.4 9.4-1.5v-13c-2.8-.8-5.9-.5-9.4 1.6Zm0 0v12.8"/></svg><span>栞的导览</span></button><button id="archive-button" type="button" class="storage-button" data-action="archive"></button></div>
 </div></header>
+<aside id="account-sync-alert" class="account-sync-alert" role="status" hidden><span data-account-message></span>
+<button type="button" data-account-choice="local" hidden>冲突处用这一份</button><button type="button" data-account-choice="remote" hidden>冲突处用云端的</button></aside>
 <main id="main" class="shell" tabindex="-1"></main>
 <footer class="footer"><span class="foot-mark"></span><span>鼠尾草咖啡厅</span><i></i><span>浮空岛考学手帐</span><button type="button" data-action="archive">存档与备份</button></footer>
 <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" class="icon-btn" aria-label="关闭" data-action="close"></button></div><div id="sheet-body"></div></dialog>

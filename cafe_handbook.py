@@ -134,17 +134,22 @@ def clean_snapshot(raw,scope):
 
 def sync(db,learner,scope,raw,expected,now):
     snapshot=clean_snapshot(raw,scope)
-    body=packed(snapshot)
     if type(expected) is not int or expected<0:raise Invalid('手帐版本无效。')
     with bank.transaction(db):
-        previous=db.execute('SELECT revision,snapshot FROM cafe_handbooks WHERE learner=?',(learner,)).fetchone()
-        rev=previous['revision'] if previous else 0
-        if previous and previous['snapshot']==body:return {'status':'synced','revision':rev}
-        if expected!=rev:return {'status':'conflict','revision':rev}
-        db.execute("""INSERT INTO cafe_handbooks VALUES(?,?,?,?,?) ON CONFLICT(learner) DO UPDATE
-                   SET snapshot=excluded.snapshot,revision=excluded.revision,updated=excluded.updated""",
-                   (learner,scope,body,rev+1,now.isoformat()))
-        cafe_stock.update_priors(db,learner,snapshot)
+        return write_snapshot(db,learner,scope,snapshot,expected,now)
+
+
+def write_snapshot(db,learner,scope,snapshot,expected,now):
+    """Update the scheduler's view inside the caller's transaction."""
+    body=packed(snapshot)
+    previous=db.execute('SELECT revision,snapshot FROM cafe_handbooks WHERE learner=?',(learner,)).fetchone()
+    rev=previous['revision'] if previous else 0
+    if previous and previous['snapshot']==body:return {'status':'synced','revision':rev}
+    if expected is not None and expected!=rev:return {'status':'conflict','revision':rev}
+    db.execute("""INSERT INTO cafe_handbooks VALUES(?,?,?,?,?) ON CONFLICT(learner) DO UPDATE
+               SET snapshot=excluded.snapshot,revision=excluded.revision,updated=excluded.updated""",
+               (learner,scope,body,rev+1,now.isoformat()))
+    cafe_stock.update_priors(db,learner,snapshot)
     return {'status':'synced','revision':rev+1}
 
 

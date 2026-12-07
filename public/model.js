@@ -10,6 +10,7 @@ window.Kazami = (() => {
   const colors = ['green','blue','copper','violet'];
   const collections = ['schools','exams','tasks'];
   const prefix = 'kazami-academy.v1.';
+  const bookStorage=()=>window.CafeAccount?.storage??localStorage;
   const practiceTracks=['eju','eju-general','toefl'];
   function practiceRange(values){
     const selected=practiceTracks.filter(track=>Array.isArray(values)&&values.includes(track));
@@ -208,10 +209,10 @@ window.Kazami = (() => {
     if(selectedYears[which])return selectedYears[which];
     let year=SageIntakes.defaultYear;
     try{
-      const saved=Number(localStorage.getItem(prefix+which+'.year'));
+      const saved=Number(bookStorage().getItem(prefix+which+'.year'));
       if(SageIntakes.years.includes(saved))year=saved;
-      else if(localStorage.getItem(prefix+which)!==null)year=SageIntakes.legacyYear;
-      localStorage.setItem(prefix+which+'.year',String(year));
+      else if(bookStorage().getItem(prefix+which)!==null)year=SageIntakes.legacyYear;
+      bookStorage().setItem(prefix+which+'.year',String(year));
     }catch{}
     selectedYears[which]=year;
     return year;
@@ -219,20 +220,20 @@ window.Kazami = (() => {
   function write(key,book){
     memory[key]=book;
     if(protectedBooks.has(key))return;
-    try{localStorage.setItem(key,JSON.stringify(book));}
+    try{bookStorage().setItem(key,JSON.stringify(book));}
     catch{protectedBooks.add(key);issue='浏览器存储不可用，当前修改可导出备份。';}
   }
   try{
-    const saved=localStorage.getItem(prefix+'mode');
-    if(saved==='demo'||(!saved&&!localStorage.getItem(prefix+'personal')&&localStorage.getItem(prefix+'demo')))mode='demo';
-    if(!saved)localStorage.setItem(prefix+'mode',mode);
+    const saved=bookStorage().getItem(prefix+'mode');
+    if(saved==='demo'||(!saved&&!bookStorage().getItem(prefix+'personal')&&bookStorage().getItem(prefix+'demo')))mode='demo';
+    if(!saved)bookStorage().setItem(prefix+'mode',mode);
   }catch{}
   function read(which=mode,year=yearFor(which)){
     const key=storageKey(which,year);
     if(rehearsal?.key===key)return rehearsal.book;
     if(protectedBooks.has(key)&&memory[key])return memory[key];
     try{
-      const text=localStorage.getItem(key);
+      const text=bookStorage().getItem(key);
       if(text){
         const raw=JSON.parse(text),loaded=validateBook(raw,year);
         if(loaded.entryYear!==year)throw Error('手帐年度不匹配。');
@@ -260,12 +261,12 @@ window.Kazami = (() => {
     if(year!==undefined&&!SageIntakes.years.includes(year))throw Error('尚未收录这个入学年度。');
     mode=which==='personal'?'personal':'demo';
     if(year!==undefined)selectedYears[mode]=year;
-    try{localStorage.setItem(prefix+'mode',mode);localStorage.setItem(prefix+mode+'.year',String(yearFor(mode)));}catch{}
+    try{bookStorage().setItem(prefix+'mode',mode);bookStorage().setItem(prefix+mode+'.year',String(yearFor(mode)));}catch{}
     return read();
   }
   function hasBook(which,year){
     const key=storageKey(which,year);
-    try{return !!memory[key]||localStorage.getItem(key)!==null;}catch{return !!memory[key];}
+    try{return !!memory[key]||bookStorage().getItem(key)!==null;}catch{return !!memory[key];}
   }
   function carryPrevious(){
     const targetYear=yearFor(mode),prior=SageIntakes.legacyYear,added={schools:0,exams:0};

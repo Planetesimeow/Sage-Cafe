@@ -1,0 +1,16 @@
+:root{color-scheme:light}
+.account-page{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,5vw,72px);box-sizing:border-box;background:#e9e8dd linear-gradient(130deg,#e0e8db,#efe6d9 60%,#e2dce6);color:#373e33;font-family:"Songti SC","Hiragino Mincho ProN",Georgia,serif}
+.account-card{width:min(960px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr);overflow:hidden;background:#fcf9f1;border:1px solid #b7ab91;border-radius:18px;box-shadow:0 18px 55px #3c433328}
+.account-view{position:relative;min-height:500px;background:#758270}.account-view img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.account-paper{padding:clamp(25px,5vw,62px);align-self:center}.account-brand{display:flex;align-items:center;gap:10px;font-size:14px;color:#676c58;letter-spacing:.08em}
+.account-paper h1{font-size:clamp(27px,3vw,38px);font-weight:600;margin:28px 0 9px;letter-spacing:.035em}
+.account-intro{line-height:1.7;margin:0 0 24px;color:#5b6256}.account-paper form{display:grid;gap:14px}
+.account-paper label{display:grid;gap:6px;font-size:14px}.account-paper input{box-sizing:border-box;width:100%;border:1px solid #a5a48d;border-radius:7px;padding:12px;font:16px system-ui;background:#fffdf7;color:#303c32}
+.account-paper small{color:#65695e}.account-paper button,.account-primary{display:inline-block;cursor:pointer;font:inherit;font-weight:600;text-align:center;text-decoration:none;background:#53634f;color:white;border:0;border-radius:8px;padding:12px 18px}
+.account-paper .account-secondary{background:#ece8d9;color:#404735}.account-paper :focus-visible,.account-link:focus-visible,.account-sync-alert button:focus-visible{outline:3px solid #8b6bac;outline-offset:3px}
+.account-paper a:not(.account-primary){color:#5d4970;text-underline-offset:3px}.account-switch{margin:20px 0 0;font-size:14px}.account-error{color:#8d3d35;padding:10px;background:#f6e8df;border-radius:6px}
+.account-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:13px;text-decoration:none}
+.account-sync-alert{margin:10px auto;padding:10px 15px;max-width:70rem;color:#513e2b;background:#f4ead2;border:1px solid #cfbc93;border-radius:8px;line-height:1.6}
+.account-sync-alert button{font:inherit;color:inherit;margin:4px;padding:4px 10px;background:#fffaf0;border:1px solid #baa880;border-radius:6px;cursor:pointer}
+.account-sync-alert[hidden]{display:none}
+@media(max-width:660px){.account-page{padding:14px}.account-card{max-width:440px;grid-template-columns:1fr}.account-view{min-height:0;height:clamp(92px,22vh,170px)}.account-view img{object-position:center 48%}.account-paper{padding:23px}.account-paper h1{margin-top:16px}.account-intro{margin-bottom:16px}.account-link{font-size:12px}}

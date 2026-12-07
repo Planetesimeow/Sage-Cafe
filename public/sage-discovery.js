@@ -3,7 +3,7 @@ window.SageDiscovery=(()=>{
   const {esc,icon}=KazamiUI, K=Kazami;
   const surprise='咦，怎么在发光？', blessing='鼠尾草代表了智慧与知识，一切都会顺利。';
   const blessingDuration=15000,afterGift='好啦，已经夹进手帐了。要一起回咖啡厅吗？';
-  const runs=new Map(),storage='sage-cafe.leaf-encounter.v1.';
+  const runs=new Map(),storage=window.CafeAccount?.cacheKey('leaf.')||'sage-cafe.leaf-encounter.v1.';
   let encounter=null,blessingTimer=0,blessingUntil=0;
   const dialog=()=>document.getElementById('sage-encounter');
   function run(){

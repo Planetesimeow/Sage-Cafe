@@ -7,7 +7,7 @@ window.CafeBlackboard = (() => {
   const tracks=[['all','混合练习'],['EJU','EJU'],['TOEFL','TOEFL'],['N1','JLPT N1']];
   const letters=['A','B','C','D'];
   const books=new Map();
-  const stash='sage-cafe.blackboard.v1.';
+  const stash=window.CafeAccount?.cacheKey('blackboard.')||'sage-cafe.blackboard.v1.';
   const includesTrack=value=>tracks.some(([id])=>id===value);
   const randomItem=list=>list[Math.floor(Math.random()*list.length)];
   const scope=()=>Kazami.rehearsing?'tour':Kazami.bookScope;
