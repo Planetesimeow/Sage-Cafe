@@ -31,7 +31,7 @@ PURPOSES = {'question':'现场出题','stock':'夜间补题','note':'便笺与�
 STAGES = {'write':'命题','blind_review':'盲审','integrity':'材料核查','localize':'解析翻译','compose':'写便笺','extract':'提取公告'}
 SOURCES = {'model':'DeepSeek','web':'网页服务','jobs':'定时任务','sources':'公告采集','exams':'考试日程'}
 OPERATIONS = {**PURPOSES, **STAGES, 'news':'公告核对','exams':'考试日程','planner':'任务排程',
-              'account':'账户','home':'首页','practice':'练习与手帐','monitor':'运营后台','request':'网页请求',
+              'account':'账户','home':'首页','practice':'练习与手帐','monitor':'运营后台','reviews':'变更复核','request':'网页请求',
               'eju-jp':'日本 EJU','jlpt-jp':'日本 JLPT','toefl-jp':'日本托福','toefl-cn':'中国大陆托福','cache':'写入日程缓存'}
 LEVELS = {'warning':'警告','error':'错误'}
 REASONS = {'ok':'完成','network':'连接中断','timeout':'连接超时','invalid':'返回的数据未通过校验',

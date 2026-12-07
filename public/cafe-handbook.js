@@ -91,6 +91,7 @@ window.CafeHandbook=(()=>{
       if(K.bookScope!==scope)return;
       const result=await CafePractice.request('daily',{},scope);
       if(!result.day||s.dirty||K.bookScope!==scope)return;
+      window.ExamRegistration?.syncReview?.(result.examReviewVersion);
       const recovered=s.failed;s.failed=false;
       const old=s.memo;
       if(recovered||!old||JSON.stringify(old)!==JSON.stringify(result)){

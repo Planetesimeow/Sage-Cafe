@@ -18,6 +18,8 @@ import cafe_accounts as accounts
 import cafe_handbook as hb
 import cafe_monitor as monitor
 import cafe_monitor_view as monitor_view
+import cafe_reviews as reviews
+import cafe_review_view as review_view
 from cafe_db import connection
 from practice_engine.items import Invalid, skills_for
 
@@ -92,6 +94,7 @@ class CafeWeb:
         self.origin=origin_value(public_origin) if public_origin else None
         self.account_template=Template((self.root/'templates/account.html').read_text(encoding='utf-8'))
         self.monitor_template=Template((self.root/'templates/monitor.html').read_text(encoding='utf-8'))
+        self.review_template=Template((self.root/'templates/reviews.html').read_text(encoding='utf-8'))
 
     def __call__(self,env,start_response):
         path=env.get('PATH_INFO') or '/'
@@ -122,7 +125,8 @@ class CafeWeb:
         return body
 
     def record_failure(self,path,exc,status):
-        if path.startswith(('/admin/','/api/admin/')): operation='monitor'
+        if path=='/admin/reviews' or path.startswith('/admin/reviews/'): operation='reviews'
+        elif path.startswith(('/admin/','/api/admin/')): operation='monitor'
         elif path.startswith('/api/practice/'): operation='practice'
         elif path.startswith('/account'): operation='account'
         elif path in ('/','/index.html'): operation='home'
@@ -150,17 +154,20 @@ class CafeWeb:
             return api({},405)
         if path=='/api/exam-calendar' and method in ('GET','HEAD'):
             return api(self.calendar.snapshot())
-        dynamic=path in ('/','/index.html','/account','/admin/monitor') or path.startswith(('/account/','/api/'))
+        dynamic=path in ('/','/index.html','/account','/admin/monitor','/admin/reviews') or path.startswith(('/account/','/api/','/admin/reviews/'))
         if not dynamic:
             return self.static(env,path) if method in ('GET','HEAD') else api({},405)
 
         with closing(connection(self.database)) as db:
             token=cookie(env,SESSION)
-            user=accounts.session(db,token)
+            local_test=not self.origin and env.get('REMOTE_ADDR') in ('127.0.0.1','::1')
+            user=accounts.session(db,token,allow_local_test=local_test)
+            if path=='/admin/reviews' or path.startswith('/admin/reviews/'):
+                return self.review_page(env,db,path,method,user,token,local_test)
             if path in ('/admin/monitor','/api/admin/monitor'):
                 return self.monitor_page(env,db,path,method,user)
             if path=='/account' or path.startswith('/account/'):
-                return self.account_page(env,db,path,method,user,token)
+                return self.account_page(env,db,path,method,user,token,local_test)
             if path in ('/','/index.html') and method in ('GET','HEAD'):
                 if self.origin and not user:
                     return redirect('/account/login')
@@ -189,10 +196,62 @@ class CafeWeb:
                     or level and level not in monitor.LEVELS or not re.fullmatch(r'[1-9][0-9]{0,7}',page)):
                 return api({'message':'监控筛选条件无效。'},400)
             data=monitor.report(db,int(days),source=source,level=level,page=int(page))
+            can_review=reviews.allowed(db,user)
         if path=='/api/admin/monitor':
             return api(data)
-        html=monitor_view.render(self.monitor_template,data,source,level)
+        html=monitor_view.render(self.monitor_template,data,source,level,can_review)
         return reply(200,html,'text/html; charset=utf-8',PRIVATE)
+
+    def review_page(self,env,db,path,method,user,token,local_test):
+        if not user and method in ('GET','HEAD'):
+            return redirect('/account/login')
+        if not reviews.allowed(db,user):
+            return api({'message':'需要变更复核权限。'},403)
+        can_monitor=monitor.reader(db,user)
+        if path==review_view.ROOT:
+            if method=='POST':return api({},405)
+            query=parse_qs(env.get('QUERY_STRING',''),max_num_fields=3)
+            domain=query.get('domain',['all'])[0]
+            view=query.get('view',['pending'])[0]
+            page=query.get('page',['1'])[0]
+            if domain not in reviews.DOMAINS or view not in ('pending','history') or not re.fullmatch(r'[1-9][0-9]{0,7}',page):
+                raise accounts.AccountError('复核筛选条件无效。')
+            history=view=='history'
+            with db:
+                db.execute('BEGIN')
+                listing=reviews.queue(db,domain,history,int(page))
+            html=review_view.queue(self.review_template,listing,domain,history,can_monitor)
+            return reply(200,html,'text/html; charset=utf-8',PRIVATE)
+        match=re.fullmatch(r'/admin/reviews/(notice|exam)/([a-f0-9]{32}|[a-f0-9]{64})(?:/source/(current|previous))?',path)
+        if not match:return api({},404)
+        kind,key,which=match.groups()
+        if which:
+            if method=='POST':return api({},405)
+            return reply(200,reviews.archive(db,kind,key,which),headers=PRIVATE)
+        status,message=200,''
+        if method=='POST':
+            fields=parse_qs(read_body(env,'application/x-www-form-urlencoded',6500),keep_blank_values=True,max_num_fields=4)
+            if any(len(v)!=1 for v in fields.values()):
+                raise accounts.AccountError('复核表单无效。')
+            version=fields.get('version',[''])[0]
+            proof=fields.get('proof',[''])[0]
+            if (not re.fullmatch(r'[a-f0-9]{64}',version) or not re.fullmatch(r'[a-f0-9]{64}',proof)
+                    or not secrets.compare_digest(proof,reviews.proof(token,kind,key,version))):
+                raise accounts.AccountError('请从当前账户重新打开这项复核。',403)
+            decision=fields.get('decision',[''])[0]
+            if decision not in ('approve','reject'):raise accounts.AccountError('请选择复核决定。')
+            try:
+                reviews.decide(db,kind,key,decision=='approve',hb.local_now(),user=user,session=token,local_test=local_test,
+                               version=version,note=fields.get('note',[''])[0])
+            except accounts.AccountError as exc:
+                if exc.status!=409:raise
+                status,message=409,str(exc)
+            else:return redirect(path)
+        with db:
+            db.execute('BEGIN')
+            record=reviews.detail(db,kind,key)
+        html=review_view.detail(self.review_template,record,token,can_monitor,message)
+        return reply(status,html,'text/html; charset=utf-8',PRIVATE)
 
     def static(self,env,path):
         try:
@@ -216,7 +275,7 @@ class CafeWeb:
         secure='; Secure' if self.origin and self.origin.startswith('https://') else ''
         return ('Set-Cookie',f'{SESSION}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age={age}{secure}')
 
-    def account_page(self,env,db,path,method,user,token):
+    def account_page(self,env,db,path,method,user,token,local_test):
         mode=path.removeprefix('/account/');error='';status=200;name=''
         if path=='/account':
             if method=='POST':return api({},405)
@@ -234,7 +293,8 @@ class CafeWeb:
             if user:return redirect('/account')
             name=fields.get('username',[''])[0]
             try:
-                token=accounts.sign_in(db,mode,name,fields.get('password',[''])[0],env.get('REMOTE_ADDR','local'),token)
+                token=accounts.sign_in(db,mode,name,fields.get('password',[''])[0],env.get('REMOTE_ADDR','local'),token,
+                                       allow_local_test=local_test)
             except accounts.AccountError as exc:
                 error,status=str(exc),exc.status
             else:
@@ -249,6 +309,8 @@ class CafeWeb:
                       '<button class="account-secondary" type="submit">退出登录</button></form>')
             if monitor.reader(db,user):
                 controls+='<p class="account-switch"><a href="/admin/monitor">打开运营监控</a></p>'
+            if reviews.allowed(db,user):
+                controls+='<p class="account-switch"><a href="/admin/reviews">招生与考试复核</a></p>'
         else:
             if mode=='profile':return redirect('/account/login')
             joining=mode=='register'

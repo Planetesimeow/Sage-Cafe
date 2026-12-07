@@ -199,8 +199,8 @@ window.ExamRegistration = (() => {
     };
   }
   document.addEventListener('change',e=>{if(e.target.matches('[data-exam-month]')){month=e.target.value;hub();document.querySelector('[data-exam-month]')?.focus();}});
-  let lastSync=0,busy=false;
-  async function sync(){
+  let lastSync=0,busy=false,lastReview='';
+  async function sync(review){
     if(!document.querySelector('meta[name="cafe-practice-api"]')||busy||Date.now()-lastSync<10000)return;
     busy=true;lastSync=Date.now();
     try{
@@ -214,6 +214,7 @@ window.ExamRegistration = (() => {
         if(document.querySelector('#sheet[open] [data-exam-hub]'))hub();
         const current=document.querySelector('#sheet[open] [data-exam-detail]');if(current)detail(current.dataset.examDetail);
       }
+      if(typeof review==='string')lastReview=review;
       if(data.refreshing?.length)setTimeout(sync,15000);
     }catch{/* The bundled verified timetable is available offline. */}finally{busy=false;}
   }
@@ -221,5 +222,8 @@ window.ExamRegistration = (() => {
   window.addEventListener('focus',sync);
   window.addEventListener('pageshow',sync);
   setInterval(()=>{if(!document.hidden)sync();},3600000);
-  return {events,reminder,handlers,lookup,record,registered,feed,place,registrationState};
+  function syncReview(version){
+    if(typeof version==='string'&&version!==lastReview)return sync(version);
+  }
+  return {events,reminder,handlers,lookup,record,registered,feed,place,registrationState,syncReview};
 })();

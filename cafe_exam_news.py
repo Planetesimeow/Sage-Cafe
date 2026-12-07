@@ -53,8 +53,20 @@ def apply_edition(db,scope,old,new,now):
                 if b:visible.append(b)
                 continue
             change=digest([scope,key,values(a),values(b)])
+            old_json,new_json=hb.packed(a),hb.packed(b)
+            latest=db.execute("""SELECT * FROM exam_revisions WHERE scope=? AND session=?
+                                 ORDER BY rowid DESC LIMIT 1""",(scope,key)).fetchone()
+            if (latest and latest['state']!='superseded' and values(json.loads(latest['before']))==values(a)
+                    and values(json.loads(latest['proposed']))==values(b)):
+                change=latest['id']
+            elif latest and db.execute('SELECT 1 FROM exam_revisions WHERE id=?',(change,)).fetchone():
+                # The same proposal can reappear after an intervening official edition.
+                change=digest([change,latest['id']])
             db.execute("UPDATE exam_revisions SET state='superseded' WHERE scope=? AND session=? AND state='pending' AND id!=?",(scope,key,change))
-            db.execute("INSERT OR IGNORE INTO exam_revisions VALUES(?,?,?,?,?,'pending',?)",(change,scope,key,hb.packed(a),hb.packed(b),today))
+            db.execute("""INSERT INTO exam_revisions VALUES(?,?,?,?,?,'pending',?) ON CONFLICT(id)
+                DO UPDATE SET before=excluded.before,proposed=excluded.proposed
+                WHERE exam_revisions.state='pending' AND (exam_revisions.before!=excluded.before OR exam_revisions.proposed!=excluded.proposed)""",
+                (change,scope,key,old_json,new_json,today))
             status=db.execute('SELECT state FROM exam_revisions WHERE id=?',(change,)).fetchone()[0]
             if status=='approved':
                 if b:visible.append(b)
@@ -71,15 +83,19 @@ def apply_edition(db,scope,old,new,now):
 
 def decide(db,key,approve,now):
     with bank.transaction(db):
-        row=db.execute("SELECT * FROM exam_revisions WHERE id=? AND state='pending'",(key,)).fetchone()
-        if not row:raise ValueError('未找到这项待核考试变更。')
-        old,new=json.loads(row['before']),json.loads(row['proposed'])
-        db.execute('UPDATE exam_revisions SET state=? WHERE id=?',('approved' if approve else 'rejected',key))
-        if approve:
-            scope=row['scope']
-            title=NAMES[scope]+'场次安排有变动'
-            note=(new or old)['date']+(' 的考试或报名安排已经更新，请查看报名簿。' if new else ' 的原场次已撤回，请核对报考记录。')
-            bulletin(db,key,scope,title,note,(new or old)['source'],now.astimezone(hb.TOKYO).date().isoformat())
+        apply_decision(db,key,approve,now)
+
+
+def apply_decision(db,key,approve,now):
+    row=db.execute("SELECT * FROM exam_revisions WHERE id=? AND state='pending'",(key,)).fetchone()
+    if not row:raise ValueError('未找到这项待核考试变更。')
+    old,new=json.loads(row['before']),json.loads(row['proposed'])
+    db.execute('UPDATE exam_revisions SET state=? WHERE id=?',('approved' if approve else 'rejected',key))
+    if approve:
+        scope=row['scope']
+        title=NAMES[scope]+'场次安排有变动'
+        note=(new or old)['date']+(' 的考试或报名安排已经更新，请查看报名簿。' if new else ' 的原场次已撤回，请核对报考记录。')
+        bulletin(db,key,scope,title,note,(new or old)['source'],now.astimezone(hb.TOKYO).date().isoformat())
 
 
 def news_for(db,exam_keys,since):
