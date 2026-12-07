@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from wsgiref.simple_server import WSGIServer, make_server
 
 import cafe_accounts
+import cafe_monitor as monitor
 from cafe_web import CafeWeb, SERVICE, origin_value
 from exam_calendar import ExamCalendar
 from cafe_exam_news import ExamNews
@@ -34,6 +35,7 @@ def prepare_database(path):
         journal.setup(db)
         hb.setup(db)
         cafe_accounts.setup(db)
+        monitor.setup(db)
         with bank.transaction(db), SEEDS.open(encoding='utf-8') as stream:
             for line in stream:
                 row = json.loads(line)
@@ -122,7 +124,10 @@ def run_action(db, action, learner, data):
                                      (learner,request_id)).fetchone():
         return request_progress(db,learner,request_id)
     preparing=action=='prepare'
+    database=db.execute('PRAGMA database_list').fetchone()[2]
+    observer=monitor.observe(database,'stock' if preparing else 'question')
     result = bank.next_question(db,learner,track,skill,request_id=request_id,prepare_only=preparing,
+                                client_factory=lambda **options: bank.Flash(observer=observer,**options),
                                 prepare_new=None if preparing else lambda: prepare_scores(db,learner,track,data.get('scores',[])))
     if result['status']=='prepared':
         if preparing:return result
@@ -132,6 +137,12 @@ def run_action(db, action, learner, data):
     reply = {'status':result['status'],'request_id':request_id}
     if result['status']=='unavailable':
         reasons = ' '.join(result.get('generation_failures',[]))
+        failure=re.search(r'HTTP (\d{3})',reasons)
+        status=int(failure[1]) if failure else None
+        reason=monitor.http_reason(status) if status else ('credentials' if '密钥' in reasons else 'unavailable')
+        if database:
+            monitor.safe_write(database,lambda out: monitor.error(out,'jobs','stock' if preparing else 'question',
+                reason,level='warning',http=status))
         if any(code in reasons for code in ('HTTP 401','HTTP 402','HTTP 403','密钥')):reply['retryAfter']=21600
         elif 'HTTP 429' in reasons:reply['retryAfter']=300
         if '密钥' in reasons:
@@ -171,6 +182,10 @@ def main():
     database=args.db.expanduser().resolve()
     with ExitStack() as lifetime:
         calendar=ExamCalendar(PUBLIC/'exam-calendar-seed.js',database.with_suffix('.exam-calendar.json'))
+        def exam_failure(operation,exc,retry_at):
+            reason,status=monitor.diagnostic(exc)
+            monitor.safe_write(database,lambda db: monitor.error(db,'exams',operation,reason,http=status,retry_at=retry_at,exc=exc))
+        calendar.on_error=exam_failure
         routine=CafeRoutine(database,calendar,run_action,request_progress)
         app=CafeWeb(ROOT,database,calendar,routine,run_action,public_origin=origin)
         if cloud:

@@ -1,6 +1,7 @@
 """The café's Tokyo clock. Work survives process restarts and browser closures."""
 from contextlib import closing
 from datetime import date, datetime, timedelta
+from functools import partial
 import hashlib
 import json
 import logging
@@ -9,6 +10,7 @@ import threading
 import cafe_accounts
 import cafe_handbook as hb
 import cafe_exam_news
+import cafe_monitor as monitor
 import cafe_stock
 import intake_evidence
 import shiori_daily
@@ -38,7 +40,7 @@ def office(db,root):
 
 
 class CafeRoutine:
-    def __init__(self,database,calendar,practice,status,*,call=call_json,clock=hb.local_now):
+    def __init__(self,database,calendar,practice,status,*,call=None,clock=hb.local_now):
         self.database=database
         self.calendar=calendar
         self.practice=practice
@@ -49,6 +51,15 @@ class CafeRoutine:
 
     def connect(self):
         return connection(self.database)
+
+    def editor(self,purpose,stage):
+        return self.call or partial(call_json,observer=monitor.observe(self.database,purpose),stage=stage)
+
+    def source_failed(self,scope,host,exc,retry,attempt):
+        operation=scope if scope in EXAM_SOURCES else 'admissions'
+        reason,status=monitor.diagnostic(exc)
+        monitor.safe_write(self.database,lambda db: monitor.error(db,'sources',operation,reason,host=host,
+            http=status,level='warning',retry_at=datetime.fromisoformat(retry).timestamp(),attempt=attempt,exc=exc))
 
     def eligible_sources(self,db,books):
         scopes={k:set() for k in EXAM_SOURCES}
@@ -186,9 +197,10 @@ class CafeRoutine:
             if owner not in all_scopes:return
             urls=EXAM_SOURCES.get(owner) or intake_evidence.school_sources(db,owner,all_scopes[owner])
             if not urls:return
+            call=self.editor('exam_news' if owner in EXAM_SOURCES else 'admissions','extract')
             def extract(scope,url,content):
-                return extract_news(db,self.call,scope,url,content)
-            weekly_sources.collect(db,{owner:urls},now,extract=extract)
+                return extract_news(db,call,scope,url,content)
+            weekly_sources.collect(db,{owner:urls},now,extract=extract,on_error=self.source_failed)
             return
         book=hb.handbook(db,owner)
         if not book:return
@@ -214,8 +226,9 @@ class CafeRoutine:
                 previous.extend(line for lines in value['greetings'].values() for line in lines)
             data['previous']=previous[:48]
             failures=[]
+            call=self.editor('note','compose')
             def compose(system,payload):
-                try:return self.call(system,payload)
+                try:return call(system,payload)
                 except Exception as exc:
                     failures.append(exc)
                     raise
@@ -243,7 +256,11 @@ class CafeRoutine:
             try:again=self.run(db,job,now)
             except Exception as exc:
                 message=str(exc) if isinstance(exc,EditorialError) else type(exc).__name__
-                hb.finish_job(db,job,self.clock(),message,getattr(exc,'delay',None))
+                retry=hb.finish_job(db,job,self.clock(),message,getattr(exc,'delay',None))
+                if retry is not None:
+                    reason,status=monitor.diagnostic(exc)
+                    monitor.safe_write(self.database,lambda out: monitor.error(out,'jobs',kind,reason,http=status,
+                        level='warning',retry_at=retry,attempt=job['tries'],exc=exc))
                 logging.warning('Café %s will retry (%s)',kind,message)
             else:hb.finish_job(db,job,self.clock(),again=again is True)
         return True
@@ -252,16 +269,24 @@ class CafeRoutine:
         def planner():
             while not self.stopped.is_set():
                 try:
-                    with closing(self.connect()) as db:self.plan(db,self.clock())
-                except Exception:logging.exception('Café planner delayed')
+                    with closing(self.connect()) as db:
+                        monitor.prune(db)
+                        self.plan(db,self.clock())
+                except Exception as exc:
+                    self.worker_failed('planner',exc)
                 now=self.clock()
                 self.stopped.wait(max(.25,15-now.second%15-now.microsecond/1e6))
         def worker(kind):
             while not self.stopped.is_set():
                 try:
                     if self.execute_one(kind):continue
-                except Exception:logging.exception('Café worker delayed')
+                except Exception as exc:self.worker_failed(kind,exc)
                 self.stopped.wait(1.5)
         threading.Thread(target=planner,daemon=True,name='cafe-clock').start()
         for kind in ('note','question','question','stock','exams','news','news'):
             threading.Thread(target=worker,args=(kind,),daemon=True,name='cafe-'+kind).start()
+
+    def worker_failed(self,kind,exc):
+        reason,status=monitor.diagnostic(exc)
+        monitor.safe_write(self.database,lambda db: monitor.error(db,'jobs',kind,reason,http=status,exc=exc))
+        logging.error('Café worker delayed (%s, %s)',kind,reason)

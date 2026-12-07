@@ -483,10 +483,11 @@ def _fail(db, scope, url, token, previous, when, error):
             seconds = max(seconds, min(int(retry), 7 * 86400))
     later = (datetime.fromisoformat(when) + timedelta(seconds=seconds)).isoformat(timespec='seconds')
     with _atomic(db):
-        db.execute(
+        updated = db.execute(
             'UPDATE weekly_documents SET failures=?,retry_at=?,problem=?,lease=NULL,lease_until=NULL WHERE scope=? AND url=? AND lease=?',
             (count, later, type(error).__name__, scope, url, token),
         )
+    return (later,count) if updated.rowcount else None
 
 
 def _snippet(text, previous, limit=30000):
@@ -731,7 +732,7 @@ def _flag_removed(db, scope, url, body, when):
     return count
 
 
-def _read_one(db, scope, url, hosts, fetch, extract, when, cutoff, programs, force, listing=None, discover=False):
+def _read_one(db, scope, url, hosts, fetch, extract, when, cutoff, programs, force, listing=None, discover=False, on_error=None):
     ticket = _claim(db, scope, url, when, force)
     if not ticket:
         return 'skipped', 0
@@ -800,11 +801,13 @@ def _read_one(db, scope, url, hosts, fetch, extract, when, cutoff, programs, for
             )
         return 'checked', count
     except Exception as err:
-        _fail(db, scope, url, token, previous, when, err)
+        retry = _fail(db, scope, url, token, previous, when, err)
+        if on_error and retry:
+            on_error(scope,urlsplit(url).hostname,err,*retry)
         return 'failed', 0
 
 
-def collect(db, scopes, now, *, fetch=None, extract=None, force=False):
+def collect(db, scopes, now, *, fetch=None, extract=None, force=False, on_error=None):
     """Check selected source sets, one hop deep. Seed URLs come from the reviewed catalog."""
     setup(db)
     when = _stamp(now)
@@ -820,7 +823,7 @@ def collect(db, scopes, now, *, fetch=None, extract=None, force=False):
 
         def inspect(url, listing=None, discover=False):
             status, added = _read_one(
-                db, scope, url, hosts, getter, extract, when, cutoff, programs, force, listing, discover
+                db, scope, url, hosts, getter, extract, when, cutoff, programs, force, listing, discover, on_error
             )
             stats[status] += 1
             stats['candidates'] += added

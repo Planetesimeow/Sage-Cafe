@@ -10,6 +10,7 @@ import unittest
 
 import cafe_accounts
 import cafe_handbook as hb
+import cafe_monitor as monitor
 import cafe_stock
 from cafe_db import connection
 from cafe_routine import CafeRoutine, office
@@ -47,7 +48,8 @@ class AccountsTest(unittest.TestCase):
             raw=(urlencode(body) if is_form else json.dumps(body)).encode()
             mime='application/x-www-form-urlencoded' if is_form else 'application/json'
             method='POST'
-        env={'REQUEST_METHOD':method,'PATH_INFO':path,'HTTP_HOST':host,'SERVER_PORT':'53628','HTTP_ORIGIN':origin,
+        path,_,query=path.partition('?')
+        env={'REQUEST_METHOD':method,'PATH_INFO':path,'QUERY_STRING':query,'HTTP_HOST':host,'SERVER_PORT':'53628','HTTP_ORIGIN':origin,
              'REMOTE_ADDR':'127.0.0.1','HTTP_COOKIE':token,'CONTENT_LENGTH':str(len(raw)),'CONTENT_TYPE':mime,'wsgi.input':BytesIO(raw)}
         if identity is not None:env['HTTP_X_CAFE_ACCOUNT']=identity
         info=[]
@@ -63,6 +65,36 @@ class AccountsTest(unittest.TestCase):
         boot=json.loads(re.search(rb'id="cafe-account-data">(.*?)</script>',page).group(1))
         self.assertIn('no-store',headers['Cache-Control'])
         return cookie,boot['id'],boot['books']
+
+    def test_monitor_requires_explicit_access_on_each_request_and_logs_safe_server_errors(self):
+        from unittest.mock import patch
+        guest=CafeWeb(ROOT,self.db,None,self.routine,run_action)
+        self.assertEqual(self.call('/admin/monitor',host='localhost:53628',app=guest)[1]['Location'],'/account/login')
+        self.assertEqual(self.call('/api/admin/monitor')[0],403)
+        operator,_,_=self.session('CafeOperator')
+        student,_,_=self.session('CafeLearner')
+        self.assertNotIn(b'/admin/monitor',self.call('/account',token=operator)[2])
+        with closing(connection(self.db)) as db:
+            monitor.access(db,'cafeoperator',True)
+        self.assertIn(b'/admin/monitor',self.call('/account',token=operator)[2])
+        for path in ('/admin/monitor','/api/admin/monitor'):
+            self.assertEqual(self.call(path,token=student)[0],403)
+        with patch.object(self.app,'home',side_effect=RuntimeError('private detail or credential')):
+            self.assertEqual(self.call('/',token=student)[0],500)
+        status,headers,raw=self.call('/admin/monitor?days=1&source=web',token=operator)
+        self.assertEqual(status,200)
+        self.assertIn('no-store',headers['Cache-Control'])
+        self.assertIn('错误日志'.encode(),raw)
+        report=json.loads(self.call('/api/admin/monitor?days=1&source=web',token=operator)[2])
+        self.assertEqual((report['errors']['rows'][0]['http'],report['activity']['active']),(500,2))
+        self.assertRegex(report['errors']['rows'][0]['location'],r'^cafe_web\.py:[1-9][0-9]*$')
+        self.assertNotIn(b'private detail',raw)
+        self.assertEqual(self.call('/api/admin/monitor?days=999',token=operator)[0],400)
+        self.assertEqual(self.call('/admin/monitor',method='POST',token=operator)[0],405)
+        self.assertEqual(self.call('/templates/monitor.html',token=student)[0],404)
+        with closing(connection(self.db)) as db:monitor.access(db,'cafeoperator',False)
+        self.assertEqual(self.call('/api/admin/monitor',token=operator)[0],403)
+        self.assertNotIn(b'/admin/monitor',self.call('/account',token=operator)[2])
 
     def test_cloud_registration_sessions_and_local_guest_are_distinct(self):
         self.assertEqual(self.call('/')[1]['Location'],'/account/login')

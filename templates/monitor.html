@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#283c34"><meta name="robots" content="noindex,nofollow">
+  <title>运营监控 · 鼠尾草咖啡厅</title>
+  <link rel="icon" href="/assets/crest.svg"><link rel="stylesheet" href="/cafe-monitor.css">
+  <script src="/cafe-monitor.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner"><a class="brand" href="/account"><img src="/assets/crest.svg" width="34" height="34" alt="">鼠尾草咖啡厅</a><nav aria-label="后台导航"><a href="#usage">AI 用量</a><a href="#activity">用户活动</a><a href="#errors">错误日志</a></nav><a class="back" href="/account">返回账户</a></div></header>
+  <main>
+    <div class="heading"><div><h1>运营监控</h1><p>更新于 <time>$updated</time> · 日本时间</p></div>
+      <div class="toolbar"><nav class="range" aria-label="统计时段">$ranges</nav><a class="refresh" href="$refresh">刷新</a><label class="auto" hidden><input type="checkbox" id="auto-refresh">每分钟刷新</label></div></div>
+    <div class="summary">$cards</div>
+    <section id="usage" aria-labelledby="usage-title"><div class="section-head"><h2 id="usage-title">DeepSeek 用量与费用</h2><span class="unit">人民币 · 估算</span></div>
+      $usage
+    </section>
+    <section id="activity" aria-labelledby="activity-title"><div class="section-head"><h2 id="activity-title">用户活动</h2><span class="unit">已注册账户</span></div>
+      $activity
+    </section>
+    <section id="errors" aria-labelledby="errors-title"><div class="section-head"><h2 id="errors-title">错误日志</h2><span class="unit">$retrying</span></div>
+      <form class="filters" method="get" action="/admin/monitor#errors"><input type="hidden" name="days" value="$days">
+        <label>来源 <select name="source">$sources</select></label><label>级别 <select name="level">$levels</select></label><button type="submit">筛选日志</button>
+      </form>
+      $errors
+    </section>
+    <footer>采集始于 $started（日本时间），保留最近 90 天的监控记录。</footer>
+  </main>
+</body></html>

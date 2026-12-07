@@ -127,9 +127,42 @@ class DraftError(Invalid):
         self.raw = raw
 
 
+class UsageReceipt:
+    """One physical model request, including retries and responses rejected after parsing."""
+    def __init__(self, observer, stage):
+        self.observer = observer
+        self.stage = stage
+        self.at = time.time()
+        self.status = None
+        self.model = MODEL
+        self.usage = None
+        self.outcome = "format"
+
+    def received(self, envelope):
+        if not isinstance(envelope, dict):
+            raise ValueError("Invalid model response envelope")
+        self.model = envelope.get("model") or MODEL
+        self.usage = envelope.get("usage")
+
+    def error_body(self, response):
+        try:
+            envelope = json.loads(response.read(65537))
+            self.received(envelope)
+            error = envelope.get("error")
+            return error if isinstance(error, dict) else {}
+        except (ValueError, OSError, http.client.HTTPException):
+            return {}
+
+    def finish(self):
+        if self.observer:
+            self.observer(stage=self.stage, model=self.model, at=self.at, status=self.status,
+                          usage=self.usage, outcome=self.outcome)
+
+
 class Flash:
-    def __init__(self, max_calls):
+    def __init__(self, max_calls, observer=None):
         self.key = read_key()
+        self.observer = observer
         self.max_calls = max_calls
         self.calls = []
         self._budget_lock = threading.Lock()
@@ -166,29 +199,30 @@ class Flash:
                    "text": {"format": contract}, "instructions": instruction,
                    "input": compact(payload)}
         connection = http.client.HTTPSConnection("api.deepseek.com", timeout=75)
+        receipt = UsageReceipt(self.observer, stage)
         try:
             connection.request("POST", "/responses", compact(request).encode("utf-8"),
                                {"Content-Type": "application/json",
                                 "Authorization": "Bearer " + self.key})
             response = connection.getresponse()
-            meta["http"] = response.status
+            receipt.status = meta["http"] = response.status
             if response.status != 200:
+                error = receipt.error_body(response)
                 if response.status in (429, 500, 502, 503, 504):
                     raise Retryable(f"DeepSeek HTTP {response.status}")
-                try:
-                    error = json.loads(response.read()).get("error", {})
-                    code = error.get("code") or error.get("type") or "request"
-                except (ValueError, AttributeError):
-                    code = "request"
+                code = error.get("code") or error.get("type") or "request"
                 raise ServiceError(f"DeepSeek HTTP {response.status} ({code})")
             envelope = json.loads(response.read())
+            receipt.received(envelope)
             meta["returned_model"] = envelope.get("model")
-            usage = envelope.get("usage") or {}
+            usage = receipt.usage if isinstance(receipt.usage,dict) else {}
+            detail = usage.get("input_tokens_details")
             meta["usage"] = {"prompt_tokens": usage.get("input_tokens", 0),
                              "completion_tokens": usage.get("output_tokens", 0),
-                             "prompt_cache_hit_tokens": (usage.get("input_tokens_details") or {}).get("cached_tokens", 0)}
+                             "prompt_cache_hit_tokens": detail.get("cached_tokens",0) if isinstance(detail,dict) else 0}
             meta["finish"] = envelope["status"]
             if meta["finish"] == "incomplete":
+                receipt.outcome = "incomplete"
                 reason = (envelope.get("incomplete_details") or {}).get("reason")
                 if reason in (None, "max_output_tokens", "length"):
                     raise TruncatedOutput("模型输出截断，未形成完整题目或审查报告。")
@@ -200,13 +234,17 @@ class Flash:
             result = json.loads(content)
             if not isinstance(result, dict):
                 raise Retryable("模型未返回 JSON 对象。")
+            receipt.outcome = "ok"
             return result
         except (OSError, http.client.HTTPException, KeyError, IndexError, ValueError, TypeError) as exc:
+            if isinstance(exc,(OSError,http.client.HTTPException)):
+                receipt.outcome = "timeout" if isinstance(exc,TimeoutError) else "network"
             meta["response_error"] = type(exc).__name__
             raise Retryable(f"请求或 JSON 响应异常 ({type(exc).__name__})") from None
         finally:
             meta["seconds"] = round(time.monotonic() - start, 2)
             connection.close()
+            receipt.finish()
 
 
 def localize(client, notes):
