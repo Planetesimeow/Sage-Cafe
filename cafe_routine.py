@@ -11,6 +11,7 @@ import cafe_accounts
 import cafe_handbook as hb
 import cafe_exam_news
 import cafe_monitor as monitor
+import cafe_reviews as reviews
 import cafe_stock
 import intake_evidence
 import shiori_daily
@@ -149,7 +150,8 @@ class CafeRoutine:
             row=db.execute('SELECT * FROM cafe_memos WHERE learner=? AND day=?',(learner,day)).fetchone()
         body=json.loads(row['body'])
         if row['facts_hash']!=fingerprint:body=shiori_daily.recompose(data,body)
-        return {**body,'day':day,'news':data['news'],'events':events,'routeChoices':choices}
+        return {**body,'day':day,'news':data['news'],'events':events,'routeChoices':choices,
+                'examReviewVersion':reviews.exam_version(db)}
 
     def wake(self,db,learner,scope,action,data,*,account=None):
         now=self.clock()

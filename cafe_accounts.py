@@ -37,6 +37,8 @@ def setup(db):
             account TEXT NOT NULL REFERENCES cafe_accounts(id) ON DELETE CASCADE,
             scope TEXT NOT NULL, revision INTEGER NOT NULL, document TEXT NOT NULL,
             PRIMARY KEY(account,scope));
+        CREATE TABLE IF NOT EXISTS cafe_local_test_accounts (
+            account TEXT PRIMARY KEY REFERENCES cafe_accounts(id) ON DELETE CASCADE);
     """)
 
 
@@ -79,11 +81,26 @@ def allow_attempt(db, action, peer, login):
                 ON CONFLICT(bucket) DO UPDATE SET attempts=attempts+1""",(digest(key),now+window))
 
 
-def session(db, token):
+def create_local_test(db, raw_name, password):
+    name = username(raw_name)
+    if not 1 <= len(password) <= 128:
+        raise AccountError('本机测试密码需要 1 至 128 个字符。')
+    owner, salt = secrets.token_hex(16), secrets.token_bytes(16)
+    hashed = password_hash(password,salt)
+    with bank.transaction(db):
+        if db.execute('SELECT 1 FROM cafe_accounts WHERE login=?',(name.casefold(),)).fetchone():
+            raise AccountError('这个用户名已被使用。',409)
+        db.execute('INSERT INTO cafe_accounts VALUES(?,?,?,?,?)',(owner,name.casefold(),name,salt,hashed))
+        db.execute('INSERT INTO cafe_local_test_accounts VALUES(?)',(owner,))
+
+
+def session(db, token, *, allow_local_test=False):
     if not token:
         return None
     return db.execute("""SELECT a.id,a.name FROM cafe_sessions s JOIN cafe_accounts a ON a.id=s.account
-        WHERE s.digest=? AND s.expires>?""",(digest(token),int(time.time()))).fetchone()
+        WHERE s.digest=? AND s.expires>? AND (? OR NOT EXISTS (
+        SELECT 1 FROM cafe_local_test_accounts t WHERE t.account=a.id))""",
+        (digest(token),int(time.time()),allow_local_test)).fetchone()
 
 
 def forget(db, token):
@@ -100,7 +117,7 @@ def issue_session(db, account, previous):
     return token
 
 
-def sign_in(db, mode, raw_name, password, peer, previous=None):
+def sign_in(db, mode, raw_name, password, peer, previous=None, *, allow_local_test=False):
     name = username(raw_name)
     login = name.casefold()
     allow_attempt(db,mode,peer,login)
@@ -114,7 +131,9 @@ def sign_in(db, mode, raw_name, password, peer, previous=None):
                 raise AccountError('这个用户名已经有人用了，可以登录或换一个名字。',409) from None
             return issue_session(db,owner,previous)
 
-    row = db.execute('SELECT id,salt,password_hash FROM cafe_accounts WHERE login=?',(login,)).fetchone()
+    row = db.execute("""SELECT id,salt,password_hash FROM cafe_accounts a WHERE login=?
+        AND (? OR NOT EXISTS (SELECT 1 FROM cafe_local_test_accounts t WHERE t.account=a.id))""",
+        (login,allow_local_test)).fetchone()
     supplied = password_hash(password[:129],row['salt'] if row else bytes(16))
     if not row or not compare_digest(supplied,row['password_hash']):
         raise AccountError('用户名或密码不对，再看看有没有打错。',401)

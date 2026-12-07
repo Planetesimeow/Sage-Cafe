@@ -13,6 +13,29 @@ function setup(){
   runInNewContext(files('exam-registration.js'),world);
   return {api:world.window.ExamRegistration,book,world};
 }
+test('an exam review wakes the active handbook and retries a missed refresh without duplicating it',async()=>{
+  const {api,world,book}=setup(), id='eju-jp-2027-1';
+  const source=world.window.ExamCalendarSeed.feeds;
+  const row=api.lookup(id),booked={id:'record',officialId:id,type:'EJU',phase:'已报名',date:row.date};
+  book.exams=[booked];
+  let clock=20000,calls=0,edition=structuredClone(source),fail=false;
+  world.Date=class extends Date{static now(){return clock;}};
+  world.Event=Event;
+  world.window.dispatchEvent=()=>{};
+  world.document.querySelector=selector=>selector.startsWith('meta')?{}:null;
+  world.fetch=async()=>{calls++;return {ok:!fail,json:async()=>({version:1,feeds:edition})};};
+  edition['eju-jp'].rows[0].reviewPending=true;
+  await api.syncReview('pending');
+  assert.equal(api.events(book).length,0);
+  clock+=15000;fail=true;
+  await api.syncReview('decided');
+  assert.equal(api.events(book).length,0);
+  clock+=15000;fail=false;edition=structuredClone(source);
+  await api.syncReview('decided');
+  assert.equal(api.events(book)[0].examRecordId,'record');
+  clock+=15000;await api.syncReview('decided');
+  assert.equal(calls,3);
+});
 test('only confirmed attendance reaches the island calendar, including booked foreign and historical sessions',()=>{
   const {api,book}=setup(),id='toefl-cn-2027-01-09-pm';
   const rows=()=>Array.from(api.events(book));

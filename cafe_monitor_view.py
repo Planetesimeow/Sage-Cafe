@@ -111,7 +111,7 @@ def error_table(data, days, source, level):
     return table(['时间（日本）','级别','来源','环节','原因','计划重试'],rows)+nav+'</nav>'
 
 
-def render(template, data, source, level):
+def render(template, data, source, level,can_review=False):
     days = data['days']
     ai,users,errors = data['ai'],data['activity'],data['errors']
     values = [('估算费用',money(ai),f"{ai['priced']} 次已计价 · {ai['calls']-ai['priced']} 次待计价",'cost'),
@@ -122,7 +122,8 @@ def render(template, data, source, level):
                     for title,value,sub,cls in values)
     ranges = ''.join(f'<a href="{link(n,source,level)}"'+(' aria-current="page"' if days==n else '')+'>'+label+'</a>'
                      for n,label in PERIODS.items())
-    return template.substitute(updated=local_time(data['as_of']),started=local_time(data['started']),days=days,
+    return template.substitute(review_link='<a href="/admin/reviews">变更复核</a>' if can_review else '',
+           updated=local_time(data['as_of']),started=local_time(data['started']),days=days,
            ranges=ranges,cards=cards,refresh=link(days,source,level,errors['page']),usage=usage(ai),
            activity=activity(users,data['started']),retrying=f"当前 {errors['retrying']} 个任务待重试",
            sources=options(m.SOURCES,source,'全部来源'),levels=options(m.LEVELS,level,'全部级别'),

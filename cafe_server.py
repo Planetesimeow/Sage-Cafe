@@ -14,6 +14,7 @@ from wsgiref.simple_server import WSGIServer, make_server
 
 import cafe_accounts
 import cafe_monitor as monitor
+import cafe_reviews as reviews
 from cafe_web import CafeWeb, SERVICE, origin_value
 from exam_calendar import ExamCalendar
 from cafe_exam_news import ExamNews
@@ -36,6 +37,7 @@ def prepare_database(path):
         hb.setup(db)
         cafe_accounts.setup(db)
         monitor.setup(db)
+        reviews.setup(db)
         with bank.transaction(db), SEEDS.open(encoding='utf-8') as stream:
             for line in stream:
                 row = json.loads(line)

@@ -129,6 +129,7 @@ def setup(db):
     )
     db.execute('CREATE INDEX IF NOT EXISTS weekly_scope_state ON weekly_news(scope,state,noticed)')
     db.execute('CREATE INDEX IF NOT EXISTS weekly_event ON weekly_news(event_id,state)')
+    db.execute('CREATE INDEX IF NOT EXISTS weekly_replaces ON weekly_news(replaces,state)')
 
 
 def _url(value, base=None):
@@ -635,21 +636,33 @@ def _candidate(scope, url, body, old, raw, when, published, programs):
         decision_at=None,
         replaces=None,
         eligible_event=int(
-            bool(scope_verified and exact and event_id and (ids or allprograms) and route and intake == '2028-04')
+            bool(kind!='stop' and scope_verified and exact and event_id and (ids or allprograms) and route and intake == '2028-04')
         ),
         intake=intake,
     )
 
 
-def _save_candidate(db, row):
+def program_ids(row):
+    ids=row['program_ids']
+    return set(json.loads(ids) if isinstance(ids,str) else ids)
+
+
+def covers_scope(proposed,old):
+    if _flat(proposed['route'])!=_flat(old['route']) or proposed['round'] and _flat(proposed['round'])!=_flat(old['round']):
+        return False
+    return bool(proposed['all_programs'] or (not old['all_programs'] and program_ids(old)<=program_ids(proposed)))
+
+
+def related_published(db,row):
     related = []
     if row['event_key']:
         candidates = _rows(
             db,
-            "SELECT * FROM weekly_news WHERE scope=? AND event_key=? AND state='published' AND eligible_event=1",
-            (row['scope'], row['event_key']),
+            """SELECT * FROM weekly_news WHERE scope=? AND event_key=? AND state='published' AND eligible_event=1
+               ORDER BY (event_id=?) DESC,noticed DESC,id""",
+            (row['scope'], row['event_key'],row['event_id']),
         )
-        programs = set(json.loads(row['program_ids']))
+        programs = program_ids(row)
         for item in candidates:
             overlap = (
                 item['all_programs']
@@ -660,6 +673,11 @@ def _save_candidate(db, row):
             same_round = not item['round'] or not row['round'] or _flat(item['round']) == _flat(row['round'])
             if overlap and same_route and same_round:
                 related.append(item)
+    return related
+
+
+def _save_candidate(db, row):
+    related=related_published(db,row)
     for prior in related:
         if prior['id'] == row['id']:
             return False
@@ -912,6 +930,37 @@ def _matches(row, program_map, exam_keys, strict):
     return False
 
 
+# An unresolved replacement pauses both the previous edition and corroborating
+# editions for that calendar event. A superseded baseline cannot hide a new decision.
+VISIBLE_EDITION = """NOT EXISTS (SELECT 1 FROM weekly_news p WHERE p.state='pending' AND
+    ((p.replaces=n.id AND (p.event_id=n.event_id OR p.event_id='')) OR (n.eligible_event=1 AND n.event_id!='' AND p.event_id=n.event_id
+     AND EXISTS (SELECT 1 FROM weekly_news prior WHERE prior.id=p.replaces AND prior.state='published'))))"""
+
+
+def _partial_revisions(db,scope):
+    """A faculty-specific correction shadows only its recipients under a wider edition."""
+    grouped={}
+    rows=_rows(db,"""SELECT p.*,prior.event_id AS baseline FROM weekly_news p JOIN weekly_news prior ON prior.id=p.replaces
+        WHERE prior.scope=? AND prior.state='published' AND prior.event_id!='' AND p.event_id!='' AND p.event_id!=prior.event_id
+        AND (p.state IN ('pending','published') OR (p.state='superseded' AND p.decision_at IS NOT NULL))""",(scope,))
+    for row in rows:
+        grouped.setdefault(row['baseline'],[]).append(_arrange(row))
+    return grouped
+
+
+def _remaining_audience(row,program_map,strict,revisions):
+    scope=row['scope']
+    selected=program_map.get(scope,{})
+    for pid in selected:
+        routes=selected.get(pid) if isinstance(selected,dict) else []
+        if isinstance(routes,str):routes=[routes]
+        for route in routes or [None]:
+            one={scope:{pid:[route] if route else []}}
+            if _matches(row,one,(),strict) and not any(_matches(rev,one,(),strict) for rev in revisions):
+                return True
+    return False
+
+
 def _published(db, program_map, exam_keys, since, strict):
     scopes = set(program_map) | set(exam_keys)
     if not scopes:
@@ -919,16 +968,18 @@ def _published(db, program_map, exam_keys, since, strict):
     condition = ' AND n.eligible_event=1 AND n.date>=?' if strict else ' AND n.noticed>=?'
     found = []
     for scope in scopes:
+        partial=_partial_revisions(db,scope) if scope in program_map else {}
         rs = _rows(
             db,
             "SELECT n.* FROM weekly_news n WHERE n.state='published' AND n.scope=?"
             + condition
-            + " AND NOT EXISTS (SELECT 1 FROM weekly_news p WHERE p.replaces=n.id AND p.state='pending') ORDER BY n.noticed DESC",
+            + ' AND '+VISIBLE_EDITION+' ORDER BY n.noticed DESC',
             (scope, str(since)),
         )
         for row in rs:
             item = _arrange(row)
-            if _matches(item, program_map, exam_keys, strict):
+            revisions=partial.get(item['event_id'])
+            if _matches(item, program_map, exam_keys, strict) and (not revisions or _remaining_audience(item,program_map,strict,revisions)):
                 found.append(item)
     if strict:
         # Use the latest published provenance for an already-known event.
@@ -954,18 +1005,19 @@ def _published(db, program_map, exam_keys, since, strict):
 def available_routes(db, program_map):
     available = []
     for scope, programs in sorted(program_map.items()):
+        partial=_partial_revisions(db,scope)
         rows = _rows(
             db,
-            """SELECT n.route,n.round,n.program_ids,n.all_programs FROM weekly_news n
-                        WHERE n.scope=? AND n.state='published' AND n.eligible_event=1
-                          AND NOT EXISTS(SELECT 1 FROM weekly_news p WHERE p.replaces=n.id AND p.state='pending')""",
+            """SELECT n.event_id,n.route,n.round,n.program_ids,n.all_programs FROM weekly_news n
+                        WHERE n.scope=? AND n.state='published' AND n.eligible_event=1 AND """+VISIBLE_EDITION,
             (scope,),
         )
         options = {pid: set() for pid in programs}
         for row in rows:
             eligible = set(options) if row['all_programs'] else set(json.loads(row['program_ids'])) & set(options)
             for pid in eligible:
-                if row['route']:
+                route={'name':row['route'],'round':row['round'] or ''}
+                if row['route'] and not any(_matches(rev,{scope:{pid:[route]}},(),True) for rev in partial.get(row['event_id'],())):
                     options[pid].add((row['route'], row['round'] or ''))
         for pid, routes in sorted(options.items()):
             if routes:
@@ -1006,16 +1058,31 @@ def pending_reviews(db):
 def decide(db, candidate_id, approve, now):
     when = _stamp(now)
     with _atomic(db):
-        row = db.execute('SELECT state,replaces FROM weekly_news WHERE id=?', (candidate_id,)).fetchone()
-        if not row:
+        rows=_rows(db,'SELECT * FROM weekly_news WHERE id=?',(candidate_id,))
+        if not rows:
             raise ValueError('找不到这条公告')
+        row=rows[0]
         target = 'published' if approve else 'rejected'
-        if row[0] == target:
+        if row['state'] == target:
             return
-        if row[0] != 'pending':
+        if row['state'] != 'pending':
             raise ValueError('这条公告已有决定')
-        if approve and row[1]:
-            db.execute("UPDATE weekly_news SET state='superseded' WHERE id=? AND state='published'", (row[1],))
+        parent,event=row['replaces'],row['event_id']
+        if approve and row['kind']=='stop' and row['eligible_event']:
+            # Older queues could retain the referenced deadline on a suspension notice.
+            row['eligible_event']=0
+            db.execute('UPDATE weekly_news SET eligible_event=0 WHERE id=?',(candidate_id,))
+        if approve and parent:
+            if not db.execute("SELECT 1 FROM weekly_news WHERE id=? AND state='published'",(parent,)).fetchone():
+                raise ValueError('上一版公告已被替代，请重新核对当前版本。')
+        if approve and event:
+            for edition in related_published(db,row):
+                if (row['eligible_event'] or edition['id']==parent) and covers_scope(row,edition):
+                    db.execute("UPDATE weekly_news SET state='superseded' WHERE id=?",(edition['id'],))
+        if approve and event and (parent or row['eligible_event']):
+            db.execute("""UPDATE weekly_news SET state='superseded' WHERE id!=? AND state='pending'
+                          AND event_id=? AND replaces IS ? AND (replaces IS NOT NULL OR eligible_event=1)""",
+                       (candidate_id,event,parent))
         db.execute(
             'UPDATE weekly_news SET state=?,decision_at=?,noticed=? WHERE id=?', (target, when, when, candidate_id)
         )
