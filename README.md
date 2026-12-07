@@ -10,9 +10,43 @@
 python3 cafe_server.py --open
 ```
 
-[打开本机咖啡厅](http://127.0.0.1:53628/?view=practice)。服务在本机回环地址监听。保持进程运行，定时任务就能在浏览器关闭后继续工作。练习记录和排队任务保存在 `var/practice.sqlite3`，完整的手帐还可以在页面右上角导出。
+[打开本机首页](http://127.0.0.1:53628/#desk)。服务在本机回环地址监听。保持进程运行，定时任务就能在浏览器关闭后继续工作。访客沿用这台浏览器里的手帐。点页首「登录 / 注册」可创建独立的账户。在同一个服务上登录同一账户，可在另一台设备继续编辑志望、成绩和待办，并接着做黑板上的题。账户的手帐、练习记录、会话和排队任务保存在 `var/practice.sqlite3`。旧访客手帐可继续从原浏览器打开。
 
 DeepSeek 服务从环境变量 `EJU_TOEFL_DEEPSEEK_KEY` 或本机专用密钥文件读取凭据。首次配置可运行 `python3 -m practice_engine.configure_key`。公告 PDF 可使用系统的 `pdftotext` 或 Python 的 `pypdf` 提取正文。
+
+## 在服务器开店
+
+单台服务器运行一个应用实例和一个 HTTPS 入口。需要 Docker Engine、Compose，以及一条指向这台服务器的域名解析。开放 80 和 443 端口。在仓库根目录的本机 `.env` 写入实际域名，启用 AI 时再提供服务端密钥。Git 已忽略这个文件。
+
+```dotenv
+CAFE_DOMAIN=cafe.example.com
+EJU_TOEFL_DEEPSEEK_KEY=
+```
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+打开自己的域名，选择「第一次来？注册一个账户」。用户名可以用中日文、字母和数字，密码至少 12 个字符。Caddy 负责 HTTPS，Waitress 提供网页服务，SQLite 和任务队列在 `cafe-data` 持久卷中。更新时再次运行上面的启动命令并继续使用同一个卷。上线前可用 `GET /healthz` 检查实例。日常备份应从数据库的 SQLite 在线备份接口或停机后的完整数据卷取得。
+
+两台设备同时修改不同记录时，手帐会合并改动。两边改到同一个字段时，页面会让本人选择。忘记密码时，可由运营者核实本人后通过终端重置，新密码由交互式提示读取，旧会话随即失效。
+
+```sh
+docker compose exec cafe python cafe_admin.py --reset-password 用户名
+```
+
+已有外部 HTTPS 代理时也可以直接运行应用镜像。提供 `CAFE_PUBLIC_ORIGIN=https://自己的域名`，将 `/data` 挂载为持久卷，只通过代理转发给应用。只有部署在受控代理内网时才配置 `CAFE_TRUSTED_PROXY`；Compose 内的应用端口只在该栈内可达。本机可用下列方式验收要求登录的云端模式。
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-cloud.txt
+CAFE_PUBLIC_ORIGIN=http://127.0.0.1:8080 .venv/bin/python cafe_server.py --cloud --port 8080 --db var/cloud-preview.sqlite3 --no-jobs
+```
+
+`--no-jobs` 用于验收账户与持久化，正式启动命令会同时运行日本时间的便笺、公告核对和补题任务。
+
+在已有 Docker 引擎的机器或 CI 上运行 `python3 scripts/check_cloud.py`，可以构建正式镜像、注册临时账号并保存待办，再更换容器，用同一数据卷登录和读回记录。脚本会清理自己的临时容器、卷和测试账号。
 
 ## 小黑板与岛上的钟
 
@@ -48,3 +82,10 @@ python3 make_offline.py 鼠尾草咖啡厅.html
 JavaScript 测试使用 Node.js 22.13 或更新版本。自动测试通过模拟服务验证出题与故障恢复。生成的离线网页可用于查看手帐和样题，现场出题与定时补库由本机 Python 服务执行。
 
 单独构建原有 Sites 前端时，先从 `.openai/hosting.example.json` 复制出本机的 `.openai/hosting.json`，再按项目的 `npm run install:ci` 和 `npm run build` 构建。连接既有托管项目时使用该项目自己的绑定。
+
+
+## 留待后续讨论
+
+- DeepSeek 用量与费用监控面向运营后台，考生界面只展示学习信息。
+- 招生与考试变更的网页复核界面。现阶段沿用管理命令。
+- 完整手帐的导出、恢复与迁移，包括原有访客的题库、错题和做题历史。

@@ -4,4 +4,4 @@
 
 ## 开发与发布
 
-本地修改通过相应验证后，直接提交并推送到 GitHub 仓库 `Planetesimeow/Sage-Cafe`。原在线站点的部署由创作者另行发起。
+新功能先建 `feature/` 分支，本地验证通过后写明提交内容，推送到 GitHub 仓库 `Planetesimeow/Sage-Cafe` 的同名分支。原在线站点的部署由创作者另行发起。
