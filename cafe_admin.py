@@ -5,6 +5,8 @@ import cafe_accounts
 from contextlib import closing
 from pathlib import Path
 import json
+import os
+import cafe_monitor as monitor
 
 from cafe_server import ROOT, connection
 import cafe_exam_news
@@ -14,7 +16,7 @@ import weekly_sources
 
 def main():
     parser=argparse.ArgumentParser(description='鼠尾草咖啡厅 · 本地资料与定时任务')
-    parser.add_argument('--db',type=Path,default=ROOT/'var/practice.sqlite3')
+    parser.add_argument('--db',type=Path,default=Path(os.environ.get('CAFE_PRACTICE_DB',ROOT/'var/practice.sqlite3')))
     action=parser.add_mutually_exclusive_group(required=True)
     action.add_argument('--reviews',action='store_true',help='显示待核公告与考试变更')
     action.add_argument('--approve',metavar='ID')
@@ -22,9 +24,18 @@ def main():
     action.add_argument('--status',action='store_true',help='显示日本时间与队列状态')
     action.add_argument('--school',metavar='SCHOOL_ID',help='读取交接包原始候选及出处')
     action.add_argument('--reset-password',metavar='USERNAME',help='重设账户密码并注销已有会话')
+    action.add_argument('--grant-monitor',metavar='USERNAME',help='为已注册账户开通运营监控')
+    action.add_argument('--revoke-monitor',metavar='USERNAME',help='收回运营监控权限')
     args=parser.parse_args()
     if not args.db.is_file():parser.error('找不到本地咖啡厅数据库。')
     with closing(connection(args.db)) as db:
+        if args.grant_monitor or args.revoke_monitor:
+            try:
+                name=cafe_accounts.username(args.grant_monitor or args.revoke_monitor)
+                monitor.access(db,name.casefold(),bool(args.grant_monitor))
+            except ValueError as exc:parser.error(str(exc))
+            print('运营监控权限已开通。' if args.grant_monitor else '运营监控权限已收回。')
+            return
         if args.reset_password:
             password=getpass('新密码（至少 12 个字符）：')
             if password!=getpass('再输入一次：'):parser.error('两次密码不同。')

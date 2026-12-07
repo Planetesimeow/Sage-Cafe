@@ -194,10 +194,12 @@ def finish_job(db,job,now,error='',delay=None,again=False):
         return
     waits=(60,300,1800,7200,21600)
     wait=waits[min(len(waits)-1,job['tries']-1)] if delay is None else delay
-    db.execute("""UPDATE cafe_jobs SET state=?,next_at=?,lease_until=0,token='',error=?
+    retry_at=now.timestamp()+wait if error else 0
+    updated=db.execute("""UPDATE cafe_jobs SET state=?,next_at=?,lease_until=0,token='',error=?
                WHERE kind=? AND owner_key=? AND slot=? AND token=?""",
-               ('retry' if error else 'done',now.timestamp()+wait if error else 0,text(error,170),
+               ('retry' if error else 'done',retry_at,text(error,170),
                 job['kind'],job['owner_key'],job['slot'],job['token']))
+    return retry_at if error and updated.rowcount else None
 
 
 def previous_exposure(db,learner,key):

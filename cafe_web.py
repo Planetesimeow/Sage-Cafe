@@ -5,6 +5,7 @@ from html import escape
 from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 import json
+import logging
 import mimetypes
 from pathlib import Path
 import re
@@ -15,6 +16,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import cafe_accounts as accounts
 import cafe_handbook as hb
+import cafe_monitor as monitor
+import cafe_monitor_view as monitor_view
 from cafe_db import connection
 from practice_engine.items import Invalid, skills_for
 
@@ -88,6 +91,7 @@ class CafeWeb:
         self.practice=practice
         self.origin=origin_value(public_origin) if public_origin else None
         self.account_template=Template((self.root/'templates/account.html').read_text(encoding='utf-8'))
+        self.monitor_template=Template((self.root/'templates/monitor.html').read_text(encoding='utf-8'))
 
     def __call__(self,env,start_response):
         path=env.get('PATH_INFO') or '/'
@@ -98,8 +102,12 @@ class CafeWeb:
             status,headers,body=api({'message':str(exc)},exc.status)
         except (ValueError,UnicodeError,RecursionError,OverflowError):
             status,headers,body=api({'message':'请求与这本手帐不匹配，请重新打开。'},400)
-        except (sqlite3.Error,OSError):
+        except (sqlite3.Error,OSError) as exc:
+            self.record_failure(path,exc,503)
             status,headers,body=api({'message':'暂时没能打开手帐，请稍后再试。'},503)
+        except Exception as exc:
+            self.record_failure(path,exc,500)
+            status,headers,body=api({'message':'咖啡厅暂时遇到一点问题，请稍后再试。'},500)
         headers.extend([('X-Content-Type-Options','nosniff'),('Referrer-Policy','same-origin'),
                         ('X-Frame-Options','DENY'),('Content-Security-Policy',
                         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
@@ -112,6 +120,16 @@ class CafeWeb:
                 body.close()
             return []
         return body
+
+    def record_failure(self,path,exc,status):
+        if path.startswith(('/admin/','/api/admin/')): operation='monitor'
+        elif path.startswith('/api/practice/'): operation='practice'
+        elif path.startswith('/account'): operation='account'
+        elif path in ('/','/index.html'): operation='home'
+        else: operation='request'
+        reason,_=monitor.diagnostic(exc)
+        logging.error('Café HTTP %s (%s, %s, %s)',status,operation,reason,monitor.location(exc))
+        monitor.safe_write(self.database,lambda db: monitor.error(db,'web',operation,reason,http=status,exc=exc))
 
     def route(self,env,method,path):
         if path=='/healthz' and method in ('GET','HEAD'):
@@ -132,22 +150,49 @@ class CafeWeb:
             return api({},405)
         if path=='/api/exam-calendar' and method in ('GET','HEAD'):
             return api(self.calendar.snapshot())
-        dynamic=path in ('/','/index.html','/account') or path.startswith(('/account/','/api/'))
+        dynamic=path in ('/','/index.html','/account','/admin/monitor') or path.startswith(('/account/','/api/'))
         if not dynamic:
             return self.static(env,path) if method in ('GET','HEAD') else api({},405)
 
         with closing(connection(self.database)) as db:
             token=cookie(env,SESSION)
             user=accounts.session(db,token)
+            if path in ('/admin/monitor','/api/admin/monitor'):
+                return self.monitor_page(env,db,path,method,user)
             if path=='/account' or path.startswith('/account/'):
                 return self.account_page(env,db,path,method,user,token)
             if path in ('/','/index.html') and method in ('GET','HEAD'):
                 if self.origin and not user:
                     return redirect('/account/login')
-                return self.home(db,user)
+                home=self.home(db,user)
+                if user and method=='GET':monitor.visit(db,user['id'])
+                return home
             if not path.startswith('/api/practice/'):
                 return api({},404)
             return self.practice_api(env,db,method,path.removeprefix('/api/practice/'),user)
+
+    def monitor_page(self,env,db,path,method,user):
+        if not user and path=='/admin/monitor':
+            return redirect('/account/login')
+        with db:
+            db.execute('BEGIN')
+            if not monitor.reader(db,user):
+                return api({'message':'需要运营查看权限。'},403)
+            if method not in ('GET','HEAD'):
+                return api({},405)
+            query=parse_qs(env.get('QUERY_STRING',''),max_num_fields=6)
+            days=query.get('days',['7'])[0]
+            source=query.get('source',[''])[0]
+            level=query.get('level',[''])[0]
+            page=query.get('page',['1'])[0]
+            if (days not in ('1','7','30') or source and source not in monitor.SOURCES
+                    or level and level not in monitor.LEVELS or not re.fullmatch(r'[1-9][0-9]{0,7}',page)):
+                return api({'message':'监控筛选条件无效。'},400)
+            data=monitor.report(db,int(days),source=source,level=level,page=int(page))
+        if path=='/api/admin/monitor':
+            return api(data)
+        html=monitor_view.render(self.monitor_template,data,source,level)
+        return reply(200,html,'text/html; charset=utf-8',PRIVATE)
 
     def static(self,env,path):
         try:
@@ -202,6 +247,8 @@ class CafeWeb:
             controls=('<p><a class="account-primary" href="/#desk">回到我的手帐</a></p>'
                       '<form method="post" action="/account/logout"><input type="hidden" name="account" value="'+user['id']+'">'
                       '<button class="account-secondary" type="submit">退出登录</button></form>')
+            if monitor.reader(db,user):
+                controls+='<p class="account-switch"><a href="/admin/monitor">打开运营监控</a></p>'
         else:
             if mode=='profile':return redirect('/account/login')
             joining=mode=='register'

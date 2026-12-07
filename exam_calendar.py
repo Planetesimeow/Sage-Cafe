@@ -75,6 +75,7 @@ class ExamCalendar:
         self.cache = Path(cache_file)
         self.providers = providers if providers is not None else SOURCES
         self.news = None
+        self.on_error = None
         self.fetch = fetch
         self.lock = threading.Lock()
         self.running = set()
@@ -100,6 +101,8 @@ class ExamCalendar:
             result = {'rows': rows, 'state': 'current', 'checkedAt': now, 'verifiedAt': now}
         except Exception as exc:
             result = {**old, 'checkedAt': timestamp(), 'state': 'offline' if isinstance(exc, (OSError, ChinaScheduleUnavailable)) else 'review'}
+            if self.on_error:
+                self.on_error(key,exc,datetime.fromisoformat(result['checkedAt']).timestamp()+3600)
         with self.lock:
             self.feeds[key] = result
             self.running.discard(key)
@@ -108,8 +111,9 @@ class ExamCalendar:
                 self.cache.parent.mkdir(parents=True, exist_ok=True)
                 temporary.write_text(json.dumps({'version': 1, 'feeds': self.feeds}, ensure_ascii=False), encoding='utf-8')
                 os.replace(temporary, self.cache)
-            except OSError:
-                pass  # Keep the verified in-memory edition when the cache is read-only.
+            except OSError as exc:
+                if self.on_error:
+                    self.on_error('cache',exc,None)
 
     def refresh_due(self,force=False):
         now = datetime.now(timezone.utc)
