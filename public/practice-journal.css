@@ -1,0 +1,136 @@
+/* Brass at the blackboard, cloth binding and a little herb shelf. */
+.practice-settings {
+  display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:#d5a64e;cursor:pointer;
+}
+.practice-settings:hover {color:#efbe59;}
+.practice-settings:focus-visible {outline:2px solid var(--sky-outer,#66532e);outline-offset:2px;}
+.practice-cog {width:30px;height:30px;fill:currentColor;stroke:#735121;stroke-width:1.15;stroke-linejoin:round;}
+.practice-cog .cog-etch {fill:none;stroke:#ffe9a9;stroke-linecap:round;}
+.range-form fieldset {margin:0;padding:0;border:0;}
+.range-form legend,.folio-leaf h3,.garden-heading h3 {font:600 24px/1.35 var(--serif);color:#50483d;}
+.range-form fieldset>p,.stock-drawer p {font-size:15px;line-height:1.65;color:#655e50;}
+.range-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.range-choice {display:flex;align-items:center;gap:9px;min-height:45px;padding:9px 12px;border:1px solid #c6ba9e;border-radius:6px;background:#fdf9ec;color:#4f4939;cursor:pointer;font-size:15px;}
+.range-choice:has(:checked) {background:#f0e9d3;border-color:#a58750;}
+.range-choice input {width:17px;height:17px;accent-color:#7b6438;flex:none;}
+.range-choice.pending {color:#6d6b61;background:#efeee7;border-style:dashed;cursor:default;}
+.range-choice small {margin-left:auto;font:400 12px var(--sans);}
+.range-actions {margin:15px 0;display:flex;justify-content:flex-end;}
+.range-hint,.journal-error {color:#8b4a39;font-size:14px;}
+.stock-drawer {padding:12px 0 1px;border-top:1px solid #d6cdb9;color:#635743;}
+.stock-drawer summary,.folio-evidence summary {cursor:pointer;font-weight:600;}
+.practice-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:16px 0 4px;}
+.shelf-door {
+  display:grid;grid-template-columns:77px minmax(0,1fr) 22px;align-items:center;gap:12px;min-width:0;
+  min-height:96px;text-align:left;padding:10px 17px 9px 13px;border-radius:5px 16px 5px 13px;
+  border:1px solid #b7a58c;color:#514637;background:linear-gradient(105deg,#f1e6d8,#fcf6eb 70%);
+  box-shadow:inset 0 0 0 3px #f9f0df,0 3px 0 -1px #b7a489;transition:transform .18s;
+}
+.shelf-door:hover {transform:translateY(-2px);}
+.shelf-door strong,.shelf-door small {display:block;}
+.shelf-door strong {font:600 clamp(20px,2vw,26px)/1.3 var(--serif);letter-spacing:.05em;}
+.shelf-door small {margin-top:6px;font-size:14px;line-height:1.45;color:#65584a;}
+.notebook-door>img {width:65px;height:76px;object-fit:contain;justify-self:center;filter:drop-shadow(1px 3px 2px #42302928);}
+.garden-door {background:linear-gradient(105deg,#e8edde,#f7f6e7 72%);border-color:#a4b298;box-shadow:inset 0 0 0 3px #f4f2df,0 3px 0 -1px #a6a68e;}
+.shelf-herbs {--pot-width:49px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:77px;}
+.shelf-herbs,.herb-sill {--pot-height:calc(var(--pot-width) * 206 / 280);--soil-depth:calc(var(--pot-height) * .1);}
+.shelf-sprig {position:relative;z-index:1;display:block;height:calc(100% - var(--pot-height) + var(--soil-depth));width:auto;object-fit:contain;}
+.herb-pot {display:block;flex:none;width:var(--pot-width);height:var(--pot-height);margin-top:calc(0px - var(--soil-depth));object-fit:contain;}
+#sheet:has(#practice-pages) {width:min(940px,calc(100vw - 26px));max-width:calc(100vw - 26px);max-height:90vh;max-height:90dvh;}
+#sheet:has(#practice-pages) #sheet-body {padding:0;}
+#sheet:has(#practice-pages) .sheet-head {background:#fbf5e9;}
+.journal-binding {display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.65fr);border:6px solid #665163;border-radius:5px 6px 12px 9px;background:#665163;margin:0 8px 9px;box-shadow:0 2px 0 #bb9b67;}
+.folio-leaf {padding:clamp(16px,2.4vw,28px);min-width:0;color:#4d473c;}
+.folio-contents {position:relative;background:linear-gradient(90deg,#f6eddb 0,#f7f1e4 86%,#ddd0ba 100%);border-radius:2px 1px 2px 4px;}
+.folio-nav-inner {position:sticky;top:70px;z-index:1;}
+.folio-contents::before {content:"";position:absolute;right:17px;top:-1px;width:14px;height:25px;background:#aa839b;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);}
+.folio-contents::after {content:"";position:absolute;right:15px;bottom:9px;width:42px;height:92px;background:url("assets/practice-sage.webp") center/contain no-repeat;opacity:.19;transform:rotate(19deg);pointer-events:none;}
+.folio-entry {outline-offset:-5px;background:linear-gradient(90deg,#ded0bc 0,#f8f0de 3.5%,#fff8e9 17%,#fcf5e5 100%);border-radius:2px 5px 5px 2px;min-height:310px;overflow-wrap:anywhere;}
+.folio-leaf h3 {margin:0 0 12px;}
+.book-filter {display:flex;align-items:center;gap:7px;font-size:14px;}
+.book-filter select {min-width:0;max-width:100%;font:inherit;color:#524a3c;border:1px solid #baad93;background:#fff8e9;border-radius:4px;padding:5px 7px;}
+.folio-count,.folio-entry-head,.folio-index small,.folio-turn,.garden-caption {font:400 13px/1.45 var(--sans);color:#655e51;}
+.folio-count {margin:12px 0 2px;}
+.folio-index {margin:0;padding:0;list-style:none;}
+.folio-index button {width:100%;display:grid;text-align:left;gap:4px;padding:11px 7px 9px;border:0;border-bottom:1px dashed #cbbda6;color:#504737;background:transparent;}
+.folio-index button[aria-current=true] {box-shadow:inset 3px 0 #89668a;background:#e8dbd088;border-radius:3px;}
+.folio-index button:hover {background:#eaddc7;}
+.folio-index span {font:500 16px/1.4 var(--serif);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.folio-index em {font:400 12px/1.45 var(--sans);color:#675e50;}
+.folio-turn,.folio-actions,.garden-heading,.garden-periods,.folio-entry-head {display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.folio-turn {justify-content:space-between;margin-top:10px;}
+.folio-entry-head {justify-content:space-between;margin:0 0 12px;}
+.folio-entry-head small {color:#76577b;font-weight:600;font-size:14px;}
+.folio-passage,.folio-evidence blockquote {white-space:pre-line;overflow-wrap:anywhere;margin:0 0 12px;padding:4px 0 4px 12px;border-left:2px solid #baad8c;font:400 16px/1.7 var(--serif);}
+.folio-question {margin:12px 0 15px;font:600 19px/1.5 var(--serif);}
+.folio-options {display:grid;gap:7px;padding:0;margin:0;border:0;}
+.folio-option {display:flex;align-items:baseline;gap:8px;border:1px solid #d0c4ac;border-radius:4px;padding:8px 10px;background:#fffaf1;color:#4e483c;line-height:1.5;font-size:15px;}
+.folio-option input {accent-color:#715476;}
+.folio-option b {font:600 14px var(--serif);color:#735b74;}
+.folio-option small {font-size:12px;white-space:nowrap;margin-left:auto;}
+.folio-option.correct {background:#e3eddc;border-color:#8aa181;}
+.folio-option.selected,.folio-option:has(input:checked) {border-color:#ac8c9d;background:#f2e5e9;}
+.folio-options label {cursor:pointer;}
+.folio-actions {margin-top:17px;}
+.folio-button,.paper-link,.period-button {min-height:36px;border-radius:6px;font:600 14px/1.3 var(--sans);}
+.folio-button {background:#71576f;color:#fff9ec;border:1px solid #674966;padding:8px 14px;}
+.folio-button:disabled,.paper-link:disabled {opacity:.5;cursor:default;}
+.paper-link {border:0;padding:4px 5px;background:transparent;color:#6c4f6b;text-decoration:underline;text-underline-offset:3px;}
+.folio-annotation {color:#685369;font-weight:600;font-size:15px;}
+.folio-evidence {margin-top:16px;}
+.folio-evidence h4 {color:#675373;margin:0 0 5px;}
+.folio-evidence p,.folio-evidence summary,.folio-quiet,.journal-loading {font-size:15px;line-height:1.65;}
+.folio-empty {display:grid;justify-items:center;align-content:center;height:100%;min-height:170px;color:#756459;font:500 19px var(--serif);}
+.folio-empty img {width:65px;height:78px;object-fit:contain;}
+.practice-garden {margin:0 10px 12px;padding:clamp(17px,3vw,32px);background:linear-gradient(165deg,#f7f2df,#edf1e1 55%,#faf4e8 90%);border:1px solid #c4c5ac;border-radius:12px 4px 12px 4px;color:#454e3f;}
+.garden-heading {justify-content:space-between;}
+.garden-heading h3 {margin:0;}
+.garden-periods {gap:3px;border:1px solid #afb79d;background:#faf7eb;border-radius:18px;padding:2px;}
+.period-button {border:0;background:transparent;color:#53624a;padding:5px 10px;border-radius:14px;}
+.period-button[aria-pressed=true] {background:#5d7058;color:#fffdf1;}
+.garden-note {margin:13px 0 10px;line-height:1.6;font-size:15px;}
+.herb-sill {
+  --pot-width:clamp(62px,8.5vw,78px);--stem-space:116px;
+  --sill-top:calc(4px + var(--stem-space) + var(--pot-height) - var(--soil-depth));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;padding:6px 0 11px;
+}
+.herb-sill::after {content:"";position:absolute;z-index:-2;inset:0 2% auto;height:calc(var(--sill-top) + 1px);border:1px solid #c8c4aa;border-bottom:0;border-radius:48% 48% 0 0 / 34px 34px 0 0;background:linear-gradient(90deg,transparent 32.9%,#c9c5ad88 33%,#c9c5ad88 33.45%,transparent 33.5%,transparent 66.4%,#c9c5ad88 66.5%,#c9c5ad88 67%,transparent 67.1%),linear-gradient(#e6e5ed,#eef0e7 62%,#f3efda);}
+.herb-sill::before {content:"";position:absolute;top:var(--sill-top);left:1%;right:1%;height:7px;border-radius:4px;background:linear-gradient(#b29572,#cfb58e 55%,#ad9372);z-index:-1;}
+.herb-specimen {text-align:center;display:flex;flex-direction:column;align-items:center;}
+.herb-planter {display:flex;flex-direction:column;align-items:center;}
+.herb-stems {position:relative;z-index:1;height:var(--stem-space);width:78px;display:flex;align-items:flex-end;justify-content:center;}
+.herb-stems img {max-width:100%;width:auto;object-fit:contain;object-position:center bottom;transform-origin:50% 100%;}
+.has-seed .herb-stems::after {content:"";position:absolute;bottom:-1px;left:calc(50% - 3px);width:6px;height:3px;border-radius:70% 30% 60% 40%;background:#c49f61;transform:rotate(-16deg);}
+.herb-specimen strong {margin-top:15px;font:600 16px/1.35 var(--serif);}
+.garden-rate {margin-top:3px;color:#645069;font:600 19px var(--serif);}
+.herb-specimen small,.leaf-day time,.leaf-day span {font-size:14px;}
+.garden-week {border-top:1px solid #c3c6af;margin-top:7px;padding-top:11px;}
+.garden-week h4 {margin:0 0 8px;font:600 17px var(--serif);}
+.garden-week ul {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none;gap:2px;}
+.leaf-day {display:flex;flex-direction:column;align-items:center;gap:3px;color:#5e6756;}
+.leaf-day svg {color:#a9af98;}
+.leaf-day.ink svg {color:#607957;fill:#d4e0bd;}
+.garden-caption {margin:15px 0 0;}
+@media(max-width:620px) {
+  .practice-shelf {gap:8px;}
+  .shelf-door {grid-template-columns:40px minmax(0,1fr);gap:6px;min-height:74px;padding:8px;}
+  .shelf-door>svg {display:none;}
+  .shelf-door strong {font-size:19px;}.shelf-door small {margin-top:3px;font-size:13px;}
+  .notebook-door>img {width:35px;height:49px;}
+  .shelf-herbs {--pot-width:38px;height:57px;}
+  .journal-binding {grid-template-columns:1fr;margin:0 4px 6px;}
+  .folio-contents {background:#f4ecdc;border-bottom:1px dashed #ae9f84;}
+  .folio-nav-inner {position:static;}.folio-contents::after {display:none;}
+  .folio-index {max-height:165px;overflow:auto;}
+  .folio-entry {background:#fcf5e6;min-height:120px;}
+  .folio-empty {min-height:100px;}
+  .garden-heading {gap:8px;}.practice-garden {margin-inline:5px;}
+  .herb-specimen strong {font-size:14px;}.herb-specimen small {font-size:13px;}
+  .range-choice {padding:8px;gap:5px;}
+  .range-choice small {font-size:11px;}
+}
+@media(max-width:440px) {
+  .range-grid {grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce) {.shelf-door {transition:none;}.shelf-door:hover {transform:none;}}

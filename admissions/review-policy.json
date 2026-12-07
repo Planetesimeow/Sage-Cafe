@@ -1,0 +1,35 @@
+{
+  "timezone": "Asia/Tokyo",
+  "daily_dispatch": "08:00",
+  "routine_days": 30,
+  "monitor_from_days_before_prior_publication_month": 30,
+  "publication_watch_days": 7,
+  "daily_from_days_before_announced_publication": 7,
+  "daily_from_days_before_known_open_or_close": 14,
+  "retry_hours": [
+    1,
+    6,
+    24
+  ],
+  "automatic": [
+    "new_verified_unambiguous_schedule",
+    "new_verified_unambiguous_score_rule"
+  ],
+  "owner_review": [
+    "changed_existing_deadline",
+    "tightened_eligibility",
+    "intake_stopped",
+    "official_withdrawal",
+    "source_conflict"
+  ],
+  "never_calendar": [
+    "historical",
+    "unverified",
+    "tentative",
+    "month_only",
+    "unresolved_relative",
+    "wrong_scope"
+  ],
+  "batch_contract": "review.schema.json"
+}
+

@@ -1,0 +1,677 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "baseline_release": {
+      "const": "jp-undergraduate-2027-nationwide-20261205"
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      },
+      "minItems": 1
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "baseline_release",
+    "batch_id",
+    "checks",
+    "facts"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "鼠尾草咖啡厅 · 招生核对候选回包",
+  "$defs": {
+    "page": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "outcome": {
+          "enum": [
+            "read",
+            "blocked",
+            "missing"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "url",
+        "outcome",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "not_checked",
+            "found",
+            "none_found",
+            "partial",
+            "access_failed"
+          ]
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pages_checked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page"
+          },
+          "minItems": 0
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "note_zh": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope_id",
+        "status",
+        "checked_at",
+        "pages_checked",
+        "queries",
+        "note_zh"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_checked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_at": {
+                "type": "null"
+              },
+              "pages_checked": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "pages_checked": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "none_found"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pages_checked": {
+                "contains": {
+                  "properties": {
+                    "outcome": {
+                      "const": "read"
+                    }
+                  }
+                }
+              },
+              "note_zh": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "institution",
+            "faculty",
+            "admitting_unit",
+            "program",
+            "post_admission_destination",
+            "exam",
+            "unresolved"
+          ]
+        },
+        "unit_ja": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "admitting_unit_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "directory_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "route_ja": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "round_ja": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "applicability_ja": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "level",
+        "unit_ja",
+        "admitting_unit_id",
+        "directory_ids",
+        "route_ja",
+        "round_ja",
+        "applicability_ja"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_kind": {
+          "enum": [
+            "guide",
+            "official_schedule",
+            "change_notice",
+            "correction",
+            "exam_authority",
+            "official_index"
+          ]
+        },
+        "published_on": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "url",
+        "issuer",
+        "title",
+        "source_kind",
+        "published_on",
+        "locator",
+        "scope_quote",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "enum": [
+            "day",
+            "minute",
+            "month",
+            "relative",
+            "unspecified"
+          ]
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "basis": {
+          "enum": [
+            "opens",
+            "online_submission",
+            "must_arrive",
+            "postmark",
+            "payment",
+            "test",
+            "interview",
+            "results",
+            "other"
+          ]
+        },
+        "condition_ja": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "precision",
+        "at",
+        "until",
+        "timezone",
+        "basis",
+        "condition_ja"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "day"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date"
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "minute"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "month"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "at": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "enum": [
+                  "relative",
+                  "unspecified"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "at": {
+                "type": "null"
+              },
+              "until": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "relative"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "condition_ja": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "precision": {
+                "const": "minute"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "fact_kind": {
+          "enum": [
+            "score_rule",
+            "university_event",
+            "exam_event",
+            "materials",
+            "selection",
+            "route_status",
+            "program_change",
+            "release_window"
+          ]
+        },
+        "fact_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+        },
+        "operation": {
+          "enum": [
+            "assert",
+            "replace",
+            "withdraw"
+          ]
+        },
+        "prior_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "certainty": {
+          "enum": [
+            "confirmed",
+            "tentative",
+            "conflicting"
+          ]
+        },
+        "detail_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timing"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "scope_id",
+        "target",
+        "fact_kind",
+        "fact_key",
+        "operation",
+        "prior_ref",
+        "certainty",
+        "detail_ja",
+        "summary_zh",
+        "timing",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fact_kind": {
+                "enum": [
+                  "university_event",
+                  "exam_event",
+                  "release_window"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "timing": {
+                "$ref": "#/$defs/timing"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "timing": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "certainty": {
+                "const": "conflicting"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,185 @@
+{
+  "exam": "toefl",
+  "version": "TOEFL-iBT-2026-01-21",
+  "from": "2026-01-21",
+  "until": null,
+  "verified_on": "2026-12-06",
+  "title": "TOEFL iBT",
+  "overview": {
+    "text": "面向英语学习环境，评估在日常和学术情境中理解、表达和交流的英语能力。",
+    "source": "ets-structure"
+  },
+  "catalog_note": "现行考试设阅读、听力、写作、口语。阅读和听力采用多阶段自适应。各分项和总分按 1–6 的半分档报告，过渡期另报可比的 0–120 总分。",
+  "catalog_sources": [
+    "ets-structure",
+    "ets-adaptive",
+    "ets-scores"
+  ],
+  "sources": {
+    "ets-structure": "https://www.ets.org/toefl/test-takers/ibt/about/content.html?version=after-jan-2026",
+    "ets-adaptive": "https://www.ets.org/newsroom/toefl-transformation-announcement.html",
+    "ets-scores": "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html",
+    "ets-reading": "https://www.ets.org/toefl/test-takers/ibt/about/content/reading.html",
+    "ets-listening": "https://www.ets.org/toefl/test-takers/ibt/about/content/listening.html",
+    "ets-writing": "https://www.ets.org/toefl/test-takers/ibt/about/content/writing.html",
+    "ets-speaking": "https://www.ets.org/toefl/test-takers/ibt/about/content/speaking.html",
+    "ets-academic-task": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-at-a-glance.pdf#page=7",
+    "ets-words": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=5",
+    "ets-l-response": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=8",
+    "ets-l-conversation": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=9",
+    "ets-l-announcement": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=11",
+    "ets-l-talk": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=12",
+    "ets-w-sentence": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf#page=15",
+    "ets-score-email": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=23",
+    "ets-score-discussion": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=24",
+    "ets-score-repeat": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=26",
+    "ets-score-interview": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=27",
+    "ets-daily-overview": "https://www.ets.org/pdfs/toefl/toefl-ibt-test-overview.pdf#page=6"
+  },
+  "subjects": {
+    "reading": {
+      "title": "Reading · 阅读",
+      "scope": {
+        "text": "理解日常用途的书面信息和学术材料，并能根据上下文辨认词语。",
+        "source": "ets-reading"
+      },
+      "topics": {
+        "words": {
+          "title": "Complete the Words",
+          "scope": {
+            "text": "在段落中看到保留开头字母的残缺单词，输入缺失字母。考借助句法、词形、词汇和上下文复原拼写；按参考拼写判定。",
+            "source": "ets-words"
+          },
+          "facts": [],
+          "design": "可用原创新段落，让语义、词性和词尾变化共同约束缺口。验算可能的拼写和屈折变化；若同一语境容许两个补法，修改语境或缺口。为每个词提供可填写区域。"
+        },
+        "daily_life": {
+          "title": "Read in Daily Life",
+          "scope": {
+            "text": "阅读通知、邮件、时刻表等日常非学术短文本，用选择题判断交际目的、主要信息、关键细节或隐含含义，可能需要从非连续布局查找信息。",
+            "source": "ets-daily-overview"
+          },
+          "facts": [],
+          "design": "可用告示、邮件、实用网页或消息串，让某读者按时间、资格、地点或例外找出下一步行动；也可根据改口、客气措辞或信息编排推断发信者想促成什么。明示细节可用错误行列、旧安排或失效规则干扰，推断可用漏读限定或把建议当义务干扰。若考两个判断，分别保留仅在其中一个判断上出错的干扰项。"
+        },
+        "academic": {
+          "title": "Read an Academic Passage",
+          "scope": {
+            "text": "用高校等教育语境中的简短说明文及选择题，考查主旨、支持性细节、上下文词义、推断、观念之间的关系与篇章或段落的作用；所需信息由短文提供。",
+            "source": "ets-academic-task"
+          },
+          "facts": [],
+          "design": "可借现象说明、研究比较或历史材料组织短文，在文内交代术语、比较基准与限制。细节可以问哪项观察支持指定解释，或上下文中词语所指。推断可结合结果和限制理解因果主张的强度、研究或段落作用。可用以例代旨、偷换比较对象、把相关当因果、将局部推广到所有情形作干扰。依本次指定技能写题。"
+        }
+      }
+    },
+    "listening": {
+      "title": "Listening · 听力",
+      "scope": {
+        "text": "理解校园及学术环境中的英语口语、信息和说话意图。",
+        "source": "ets-listening"
+      },
+      "topics": {
+        "response": {
+          "title": "Listen and Choose a Response",
+          "scope": {
+            "text": "听简短口语问句或陈述，选出在语境中最恰当的下一句回应。考字面与言外之意、日常用语、语音线索和社交语用。",
+            "source": "ets-l-response"
+          },
+          "facts": [],
+          "design": "可用请求、邀约、澄清或间接拒绝，设计能实际接续的回应。错误回应可在词面呼应却回答另一个问题，也可忽略语气和交际动作。"
+        },
+        "conversation": {
+          "title": "Listen to a Conversation",
+          "scope": {
+            "text": "听两个人在日常或校园情境中的短对话后选择答案；考主旨、细节、前后轮次联系、话语目的、说话者角色及有根据的后续行动推断。",
+            "source": "ets-l-conversation"
+          },
+          "facts": [],
+          "design": "可录制从初始安排到变更的对话，或让说话者对同一提议各表态。干扰项可取被放弃的计划、错配说话者或把未确认提议当决定。"
+        },
+        "announcement": {
+          "title": "Listen to an Announcement",
+          "scope": {
+            "text": "听校园情境的短音频公告，再以选择题理解主要目的、关键安排、条件及据公告可推断的含义。",
+            "source": "ets-l-announcement"
+          },
+          "facts": [],
+          "design": "可换用活动、服务或临时改期；以听众身份、截止点或例外判断行动。可让干扰项使用公告中提及但只适用另一组听众的安排。"
+        },
+        "talk": {
+          "title": "Listen to an Academic Talk",
+          "scope": {
+            "text": "听学术讲解后作选择，考主旨、支持信息、组织结构、词义和推断；理解所需背景由音频提供。",
+            "source": "ets-l-talk"
+          },
+          "facts": [],
+          "design": "可用讲者的对照、例证和转折说明机制或研究，凭两段音频线索判断例证的作用或解释的边界。用脱离限定的真实细节或把举例误当结论作干扰。"
+        }
+      }
+    },
+    "writing": {
+      "title": "Writing · 写作",
+      "scope": {
+        "text": "考查构句、面向真实读者交流和学术讨论中的书面表达。",
+        "source": "ets-writing"
+      },
+      "topics": {
+        "sentence": {
+          "title": "Build a Sentence",
+          "scope": {
+            "text": "在提示语境下排列给出的词或词组，完成语法与语境恰当的英语句子。ETS 公布此类每小题最高 1 分。",
+            "source": "ets-w-sentence"
+          },
+          "facts": [],
+          "design": "可交替考疑问句语序、从句位置、助动词和主谓一致。先核查可接受排序，再设计干扰词块；保留重排作答形式。"
+        },
+        "email": {
+          "title": "Write an Email",
+          "scope": {
+            "text": "读校园或社交情境和若干沟通要求，写一封多句邮件来完成请求、建议或问题处理等目的。官方评分 0–5，考任务目的与展开、清楚连贯、符合对象的社交规范和语域，以及词汇语法的准确与得体。",
+            "source": "ets-score-email"
+          },
+          "facts": [],
+          "design": "可变更角色、收件人、关系和要完成的事；评阅时按交际目标核实必要信息、礼貌措辞和清楚的下一步。"
+        },
+        "discussion": {
+          "title": "Write for an Academic Discussion",
+          "scope": {
+            "text": "阅读教师的讨论问题和两名同学的立场后，用英语写帖说明并支持自己的立场。官方评分 0–5，关注贡献是否切题、清楚，解释与事例是否发展充分，以及句法和用词。",
+            "source": "ets-score-discussion"
+          },
+          "facts": [],
+          "design": "可给两种有道理的看法，要求用原创理由或例子推进讨论。用观点与证据的对应、阐述和语言评阅开放作答。"
+        }
+      }
+    },
+    "speaking": {
+      "title": "Speaking · 口语",
+      "scope": {
+        "text": "通过复述和访谈考查口头表达与交际。",
+        "source": "ets-speaking"
+      },
+      "topics": {
+        "repeat": {
+          "title": "Listen and Repeat",
+          "scope": {
+            "text": "在校园或学术情境中听一系列英语句子，逐句口头复述并录音。官方评分 0–5，最高档要求准确完整地复述且整体可懂；其他档区分遗漏、改动、原意保留和可懂度。",
+            "source": "ets-score-repeat"
+          },
+          "facts": [],
+          "design": "为音频制作可逐步增加句法或信息负担的原句，并按原句核对录音中词序、信息和可懂度。保留真实复述形式。"
+        },
+        "interview": {
+          "title": "Take an Interview",
+          "scope": {
+            "text": "听预录采访者的一系列关联问题并即席录音回答，可谈个人经验，再陈述并支持观点。官方评分 0–5，考回应是否充分切题、展开是否连贯、语速停顿、发音节奏语调的可懂度，以及词汇语法。",
+            "source": "ets-score-interview"
+          },
+          "facts": [],
+          "design": "可用校园调查或访谈主题组织相关开放问题，从体验过渡到解释或判断。以观点及支持理由、可懂度、表达连贯性和语言使用评阅。"
+        }
+      }
+    }
+  }
+}

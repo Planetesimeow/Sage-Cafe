@@ -1,0 +1,412 @@
+/* Drawn for the café's existing discipline crests and school colours. */
+.ss-program {
+  --ss-ink: #80765b;
+  position: relative;
+  isolation: isolate;
+  border-radius: 5px;
+}
+.ss-program-applied {
+  --ss-ink: #967da2;
+  background: linear-gradient(96deg, #efe7f3 0%, #f4edf6 48%, #f6f0f787 81%, transparent);
+  box-shadow: inset 2px 0 #b09abb;
+}
+.ss-program-interview {
+  --ss-ink: #6e8f9a;
+  background: linear-gradient(96deg, #e0edf1 0%, #e8f1f3 49%, #ecf3f58c 82%, transparent);
+  box-shadow: inset 2px 0 #89adb8;
+}
+.ss-program-offer {
+  --ss-ink: #aa813d;
+  background: linear-gradient(96deg, #f5e6bd 0%, #f9efd6 47%, #fbf3df91 81%, transparent);
+  box-shadow: inset 2px 0 #c49a4b;
+}
+.ss-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  color: var(--ss-ink);
+}
+.ss-backdrop > svg {
+  position: absolute;
+  top: 50%;
+  right: clamp(5.15rem, 19%, 7.2rem);
+  width: clamp(3.2rem, 18%, 6.2rem);
+  height: 87%;
+  max-height: 5.8rem;
+  opacity: .29;
+  transform: translateY(-50%) rotate(-7deg);
+}
+.ss-program-ready .ss-backdrop > svg {opacity: .2; transform: translateY(-50%) rotate(-8deg);}
+.ss-program-interview .ss-backdrop > svg {transform: translateY(-50%) rotate(9deg);}
+.ss-backdrop svg [fill]:not([fill="none"]) {fill: currentColor; fill-opacity: .09;}
+.ss-backdrop svg [stroke]:not([stroke="none"]) {stroke: currentColor;}
+.wish-major.ss-program > .ss-backdrop + button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 47px;
+  border-radius: 5px;
+  padding: 8px 4px;
+  text-align: left;
+}
+.ss-program .dir-pick:focus-visible,
+.wish-major.ss-program > button:focus-visible {
+  outline-offset: -2px;
+}
+.ss-program:is(.ss-program-applied,.ss-program-interview,.ss-program-offer) :is(.dir-pick,button[data-action="school-view"]):hover {
+  background-color: #fffcf562;
+}
+.ss-emblem {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  vertical-align: middle;
+  margin: 0 .46rem 0 .12rem;
+  line-height: 0;
+}
+.ss-emblem > .discipline-badge {
+  display: block;
+  flex: none;
+}
+.ss-marker {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid #c6bca4;
+  border-radius: 50%;
+  background: #faf7ec;
+  box-shadow: 0 1px 2px #392e242b;
+  pointer-events: none;
+}
+.ss-marker > svg {
+  display: block;
+  width: 90%;
+  height: 90%;
+}
+.ss-emblem > .ss-marker {
+  position: absolute;
+  inset-inline-end: -.45rem;
+  inset-block-end: -.12rem;
+}
+.ss-marker-ready { background: #f5f0e1; border-color: #b5aa8f; }
+.ss-marker-applied { background: #f8f2fa; border-color: #b5a1be; }
+.ss-marker-interview { background: #edf4f5; border-color: #96aeb5; }
+.ss-marker-offer { background: #f8ebc5; border-color: #c9a45c; }
+.ss-marker .ss-ribbon, .ss-marker .ss-envelope-flap, .ss-marker .ss-lens-light, .ss-marker .ss-gold-glint {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.ss-marker .ss-ribbon { transform-origin: 50% 0; }
+.ss-marker .ss-envelope-flap { transform-origin: 50% 14%; }
+
+.ss-school {
+  position: relative;
+  isolation: isolate;
+}
+.ss-school > .ss-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #523d63 0 5px, #ddbf7d 5px 7px, #715781 7px 8px, transparent 8px),
+    radial-gradient(ellipse at 102% 65%, #a58bb17a 1%, #b69bc139 20%, transparent 54%),
+    linear-gradient(106deg, #f6edf2 4%, #f0e3ef 43%, #e4d2e7 71%, #cebad9);
+  box-shadow: inset 0 0 0 1.5px #684d75, inset 0 0 0 3px #dfc48b;
+  container: sage-field / inline-size;
+}
+.ss-field::before {
+  position: absolute;
+  inset: 4px 4px 4px 9px;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  border: 1px solid #a78955b8;
+  border-radius: inherit;
+}
+.ss-field .ss-stem {stroke: #755b7c; stroke-width: 1.45; fill: none;}
+.ss-leaf-blade {fill: #a289a6; fill-opacity: .31; stroke: #705775; stroke-width: 1.12;}
+.ss-leaf-ribs {fill: none; stroke: #785b79; stroke-width: .67;}
+.ss-leaf-vein {fill: none; stroke: #785b70; stroke-width: .98;}
+.ss-leaf-gold .ss-leaf-blade {fill: #d4b577; fill-opacity: .43; stroke: #997448;}
+.ss-leaf-gold .ss-leaf-vein, .ss-leaf-gold .ss-leaf-ribs {stroke: #936d37;}
+.ss-vein-trace {
+  fill: none;
+  stroke: #ffdfa0;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 22 110;
+  stroke-dashoffset: 23;
+  opacity: 0;
+}
+.ss-sage-bloom {fill: #a78bad; stroke: #6c5078; stroke-width: .88;}
+.ss-grain {fill: #bd934c; stroke: #976d37; stroke-width: .43; opacity: .81;}
+.ss-sage-etch {
+  position: absolute;
+  inset-inline-end: .1rem;
+  inset-block-end: .08rem;
+  width: min(45%, 10.6rem);
+  height: auto;
+  max-height: 98%;
+  opacity: .82;
+}
+.ss-field > .ss-sage-sprigs {
+  position: absolute;
+  inset-inline-end: 23%;
+  inset-block-end: -.16rem;
+  width: min(25%, 6.85rem);
+  max-height: 94%;
+  opacity: .56;
+}
+.ss-sage-distant {display: none;}
+@container sage-field (min-width: 24rem) {
+  .ss-sage-distant {
+    display: block;
+    position: absolute;
+    inset-inline-end: 43%;
+    inset-block-end: -.65rem;
+    width: min(18%, 6.1rem);
+    transform: scaleX(-1) rotate(-12deg);
+    opacity: .35;
+  }
+  .ss-sage-distant > svg {display: block; width: 100%;}
+}
+.ss-lucky .rank-name strong, .ss-lucky .wish-school {color: #423047;}
+.wish-panel.ss-lucky > .ss-field > .ss-sage-etch {
+  top: 1.25rem;
+  bottom: auto;
+  width: min(41%, 12rem);
+  max-height: 9.2rem;
+}
+.wish-panel.ss-lucky > .ss-field > .ss-sage-sprigs {
+  top: 2.35rem;
+  bottom: auto;
+  width: min(22%, 6.8rem);
+}
+.wish-panel.ss-lucky > .wish-ident {min-width: 0;}
+.wish-panel.ss-lucky > .wish-ident > div {min-width: 0; flex: 1 1 auto;}
+.wish-panel.ss-lucky .wish-list {
+  position: relative;
+  padding-inline: .4rem;
+  border-radius: 6px;
+  background: #fbf5f8c9;
+}
+.dir-school[aria-pressed="true"].ss-lucky {outline: 2px solid #60426d; outline-offset: 1px;}
+.dir-school[aria-pressed="true"].ss-lucky:focus-visible {outline: 3px solid var(--sky-accent, #5b4a70); outline-offset: 2px;}
+.dir-school-title.ss-lucky > div:first-of-type,
+.brew-result.school-group > summary.ss-lucky > .brew-place + span {min-width: 0; flex: 1 1 auto;}
+.dir-school-title.ss-lucky .dir-source, .brew-result.school-group > summary.ss-lucky > .blend-score {
+  position: relative;
+  color: #49354e;
+  background: #f7eef4d9;
+  border-radius: 4px;
+}
+.dir-school-title.ss-lucky .dir-source {padding: 2px 4px;}
+.brew-result.school-group > summary.ss-lucky > .blend-score {padding: 2px 3px; flex: 0 0 auto;}
+.wish-ident.ss-school {
+  min-width: 0;
+  padding: .4rem .48rem;
+  border-radius: 6px;
+}
+.wish-ident.ss-school > div:first-of-type { min-width: 0; flex: 1 1 auto; }
+.ss-marks {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .26rem;
+  margin-inline: .06rem;
+  vertical-align: middle;
+  line-height: 1;
+  pointer-events: none;
+}
+.ss-luck-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .17rem;
+  padding: .23rem .46rem .23rem .31rem;
+  border: 1px solid #91713e;
+  border-radius: 5px 11px 5px 11px;
+  color: #fff1cd;
+  background: linear-gradient(112deg, #513c62, #684e76);
+  box-shadow: inset 0 0 0 1px #b99b68, 0 1px 1px #5f496438;
+  font: 650 .77rem/1.24 var(--sans, sans-serif);
+  white-space: nowrap;
+}
+.ss-luck-label svg { width: .92rem; height: .92rem; flex: none; }
+.ss-offer {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  isolation: isolate;
+}
+.ss-offer::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe19c80 20%, #f3cf7370 51%, #e9c46500 73%);
+}
+.ss-offer img {
+  position: relative;
+  width: 89%;
+  height: 89%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #77562590) drop-shadow(0 0 2px #f2d578b0);
+}
+.ss-offer::after {
+  position: absolute;
+  top: 14%;
+  right: 11%;
+  width: 17%;
+  height: 17%;
+  content: "";
+  opacity: .84;
+  background: #fff3c0;
+  clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 61%, 50% 100%, 38% 62%, 0 50%, 38% 37%);
+}
+.dir-school.ss-school { gap: .38rem; }
+.dir-school.ss-school > span:first-of-type:not(.ss-field):not(.ss-marks),
+.dir-school.ss-school > .ss-field + span:not(.ss-marks) { flex: 1 1 auto; min-width: 0; }
+.dir-school.ss-school .ss-marks { flex-direction: column; gap: .05rem; }
+.dir-school.ss-school .ss-offer { width: 1.78rem; height: 1.78rem; }
+.dir-school.ss-school .ss-luck-label {font-size: .74rem;}
+.dir-school.ss-lucky {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: .27rem .52rem;
+}
+.dir-school.ss-lucky > .ss-field + span {grid-column:1; grid-row:1;}
+.dir-school.ss-lucky > .dir-type {grid-column:2; grid-row:1; justify-self:end; align-self:start;}
+.dir-school.ss-school.ss-lucky > .ss-marks {grid-column:1 / -1; grid-row:2; justify-self:start; flex-direction:row; gap:.32rem;}
+.school-group:has(> summary.ss-lucky) {container: sage-school-card / inline-size;}
+
+/* Only the tiny highlights move. The binding, botanical engraving and gold edges stay steady. */
+@keyframes ss-page-ribbon {
+  0%,100% {transform:rotate(0)}
+  48% {transform:rotate(-8deg)}
+}
+@keyframes ss-envelope-lift {
+  0%,100% {transform:translateY(0)}
+  43% {transform:translateY(-1.5px)}
+}
+@keyframes ss-glass-light {
+  0%,100% {opacity:.72;transform:translate(0,0)}
+  45% {opacity:1;transform:translate(.8px,-.45px)}
+}
+@keyframes ss-warm-gold {
+  0%,100% {opacity:.82;transform:scale(.9)}
+  52% {opacity:1;transform:scale(1.15)}
+}
+@keyframes ss-seal-glow {
+  0%,100% {opacity:.74;transform:scale(.96)}
+  33%,78% {opacity:.77;transform:scale(.99)}
+  57% {opacity:1;transform:scale(1.14)}
+}
+@keyframes ss-vein-pass {
+  0%,28% {stroke-dashoffset: 23; opacity: 0;}
+  35% {opacity: .95;}
+  57% {stroke-dashoffset: -79; opacity: .98;}
+  64%,100% {stroke-dashoffset: -103; opacity: 0;}
+}
+@keyframes ss-grain-light {
+  0%,39%,69%,100% {opacity: .58; fill: #bb914a;}
+  52% {opacity: 1; fill: #ffdf92;}
+  59% {opacity: .84; fill: #eed18c;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ss-program-applied .ss-envelope-flap {animation:ss-envelope-lift 1.7s ease-in-out 1;}
+  .ss-program-interview .ss-lens-light {animation:ss-glass-light 1.9s ease-in-out 2;}
+  .ss-program-offer .ss-gold-glint {animation:ss-warm-gold 2s ease-in-out 2;}
+  .ss-program-ready:focus-within .ss-ribbon {animation:ss-page-ribbon 1.4s ease-in-out 1;}
+  .ss-school .ss-offer::before {animation:ss-seal-glow 7.8s ease-in-out infinite;}
+  .ss-school .ss-offer::after {animation:ss-warm-gold 7.8s ease-in-out infinite;}
+  .ss-lucky .ss-vein-trace {animation: ss-vein-pass 8.4s ease-in-out infinite;}
+  .ss-lucky .ss-grain {animation: ss-grain-light 9.2s ease-in-out infinite;}
+  .ss-lucky .ss-phase-a > .ss-vein-trace {animation-delay: -3.7s;}
+  .ss-lucky .ss-phase-b > .ss-vein-trace {animation-delay: -1.2s;}
+  .ss-lucky .ss-phase-c > .ss-vein-trace {animation-delay: -5.7s;}
+  .ss-lucky .ss-grain.ss-phase-a {animation-delay: -4.2s;}
+  .ss-lucky .ss-grain.ss-phase-b {animation-delay: -1.4s;}
+  .ss-lucky .ss-grain.ss-phase-c {animation-delay: -6.2s;}
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ss-program-ready:hover .ss-ribbon {animation:ss-page-ribbon 1.4s ease-in-out 1;}
+}
+@media (max-width: 720px) {
+  .dir-pick .ss-emblem > .discipline-badge {width: 34px; height: 34px;}
+  .ss-emblem {margin-inline-start: .09rem; margin-inline-end: .35rem;}
+  .ss-marker {width: 1.25rem; height: 1.25rem;}
+  .ss-backdrop > svg {right:clamp(4.6rem, 20%, 6.15rem); width:min(24%, 4.4rem); opacity:.22;}
+  .ss-program-ready .ss-backdrop > svg {opacity:.16;}
+  .ss-emblem > .ss-marker {inset-inline-end: -.35rem; inset-block-end: -.12rem;}
+  .school-group > summary.ss-school {gap: .42rem;}
+  .ss-offer {width: 2rem; height: 2rem;}
+  .ss-marks {gap: .14rem;}
+}
+@media (max-width: 520px) {
+  .ss-marks:has(.ss-offer):has(.ss-luck-label) {flex-direction: column; gap: .05rem;}
+  .ss-sage-etch {width: min(40%, 8rem); opacity: .76;}
+  .ss-field > .ss-sage-sprigs {opacity:.44;}
+  .wish-panel.ss-lucky .wish-ident {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .28rem .46rem; align-items:start;}
+  .wish-panel.ss-lucky .wish-ident > .ss-marks {grid-column: 2; grid-row: 1 / span 2; align-self:center;}
+  .wish-panel.ss-lucky .wish-ident > .wish-total {grid-column: 1; grid-row: 2; justify-self:start; white-space:normal;}
+  .dir-school-title.ss-lucky {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.32rem .45rem;}
+  .dir-school-title.ss-lucky > div:first-of-type {grid-column:1 / -1; grid-row:1;}
+  .dir-school-title.ss-lucky > .ss-marks {grid-column:1; grid-row:2; justify-self:start; flex-direction:row;}
+  .dir-school-title.ss-lucky > span:last-child {grid-column:2; grid-row:2; align-self:center;}
+  .wish-ident.ss-school {gap: .32rem; padding-inline: .38rem;}
+  .wish-ident.ss-school > .wish-total {white-space: normal; flex: 0 1 auto;}
+}
+/* On a narrow card the complete gift name belongs beneath the school text. This also
+   applies to a small sidebar on a wide display, independently of viewport size. */
+@container sage-school-card (max-width: 24.5rem) {
+  .school-group > summary.ss-lucky {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:.26rem .48rem;
+    align-items:center;
+  }
+  .school-group > summary.ss-lucky > :is(.rank-place,.brew-place) {
+    grid-column:1; grid-row:1; align-self:start; padding-top:.08rem;
+  }
+  .school-group > summary.ss-lucky > .rank-name,
+  .brew-result.school-group > summary.ss-lucky > .brew-place + span {grid-column:2; grid-row:1; min-width:0;}
+  .school-group > summary.ss-lucky > .ss-marks {
+    grid-column:2; grid-row:2; justify-self:start; flex-direction:row; gap:.35rem;
+  }
+  .school-group > summary.ss-lucky > :is(.glyph,.blend-score) {
+    grid-column:3; grid-row:1; margin-inline-start:0; justify-self:end;
+  }
+  .school-group > summary.ss-lucky > .ss-marks > .ss-offer {width:1.65rem; height:1.65rem;}
+}
+@media (forced-colors: active) {
+  .ss-program:not(.ss-program-ready) {border-inline-start: 2px solid Highlight;}
+  .ss-marker, .ss-luck-label {border-color: CanvasText;}
+  .ss-school > .ss-field {background: none; box-shadow: none;}
+  .ss-field::before {border: 1px solid Highlight;}
+  .ss-sage-etch {display: none;}
+  .ss-field > .ss-sage-sprigs,.ss-sage-distant,.ss-backdrop {display:none;}
+  .ss-lucky {outline: 1px dashed Highlight; outline-offset: -2px;}
+  .ss-marker svg, .ss-offer img, .ss-luck-label svg {forced-color-adjust: none;}
+  .ss-luck-label {background: Canvas; color: CanvasText; border: 2px double CanvasText; box-shadow: none;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-program *, .ss-lucky .ss-vein-trace, .ss-lucky .ss-grain,
+  .ss-school .ss-offer::before, .ss-school .ss-offer::after {animation: none !important;}
+}

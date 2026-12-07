@@ -1,0 +1,3443 @@
+{
+  "exam": "eju",
+  "version": "EJU-2026-1",
+  "from": "2026-06-21",
+  "until": null,
+  "verified_on": "2026-12-06",
+  "title": "日本留学試験（EJU）",
+  "overview": {
+    "text": "面向希望进入日本高校本科的留学生，衡量就学所需的日语能力及相应学科基础。",
+    "source": "jasso-guide"
+  },
+  "catalog_note": "按志愿院校指定选考。日语以日语作答，其他学科可选日语或英语。理科与综合科目不能同时选考。2026 年度第 1 回更新的是理科、综合科目和数学，日语继续使用单独公布的大纲。",
+  "catalog_sources": [
+    "jasso-subject",
+    "jasso-index",
+    "jasso-revision",
+    "jasso-calendar"
+  ],
+  "sources": {
+    "jasso-guide": "https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2026.html",
+    "jasso-index": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/index.html",
+    "jasso-subject": "https://www.jasso.go.jp/ryugaku/eju/examinee/procedure/subject.html",
+    "jasso-calendar": "https://www.jasso.go.jp/ryugaku/eju/schedule.html",
+    "jasso-revision": "https://www.jasso.go.jp/ryugaku/eju/about/revision/rev_basic.html",
+    "jasso-jp": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/japanese.html",
+    "jasso-general": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/japan_theworld.html",
+    "jasso-general-aim": "https://www.jasso.go.jp/faq/ryugaku/eju/examinee/1190727_2756.html",
+    "jasso-math": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/mathematics.html",
+    "jasso-phy": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/science_phy.html",
+    "jasso-chem": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/science_chem.html",
+    "jasso-bio": "https://www.jasso.go.jp/ryugaku/eju/examinee/syllabus/science_bio.html",
+    "bls-income": "https://www.bls.gov/cpi/factsheets/income.htm",
+    "stat-age": "https://www.stat.go.jp/data/jinsui/7.html",
+    "diet-powers": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_sankenbunritsu.htm",
+    "moe-3r": "https://policies.env.go.jp/recycle/circular_economy/",
+    "ndl-history": "https://www.ndl.go.jp/constitution/etc/history.html",
+    "aomori-house": "https://www.pref.aomori.lg.jp/soshiki/senkan/50shuugiin_seido.html",
+    "miyazaki-house": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/20211014222636.html",
+    "tsuchiura-council": "https://www.city.tsuchiura.lg.jp/tsuchiurashigikai/page000710.html",
+    "fed-demand": "https://www.federalreserveeducation.org/teaching-resources/economics/markets/demand-video",
+    "imf-stocks-flows": "https://www.imf.org/external/pubs/ft/gfs/manual/2014/gfsfinal.pdf#page=64",
+    "mhlw-bargaining": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb5210&dataType=1&pageNo=1",
+    "mhlw-labor-unions": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/roudoukumiai/index.html",
+    "ipcc-ar6-glossary": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf#page=4",
+    "usno-time-zones": "https://aa.usno.navy.mil/faq/us_tzones",
+    "stat-population-change": "https://www.stat.go.jp/data/jinsui/qa-1.html",
+    "census-population-balance": "https://www.census.gov/content/dam/Census/programs-surveys/international-programs/select-topics-in-international-population-health/population-estimates-and-projections.pdf#page=1",
+    "sim-arkwright": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/richard-arkwright",
+    "unog-league-covenant": "https://www.ungeneva.org/en/about/league-of-nations/covenant",
+    "unog-un-1945": "https://www.ungeneva.org/en/meetings-events/events/observances-special-events/2025/10/united-nations-80",
+    "unog-league-transition": "https://www.ungeneva.org/en/about/league-of-nations/transition",
+    "ipcc-ar6-mitigation": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf#page=18",
+    "jasso-writing": "https://www.jasso.go.jp/ryugaku/eju/about/score/writing.html",
+    "uk-confidence": "https://www.parliament.uk/about/how/elections-and-voting/general/hung-parliament/",
+    "us-separation": "https://www.archives.gov/founding-docs/constitution-transcript",
+    "ndl-constitution": "https://www.ndl.go.jp/constitution/e/etc/c01.html",
+    "ppc-japan": "https://www.ppc.go.jp/files/pdf/APPI_english.pdf#page=2",
+    "unhcr-refugees": "https://www.unhcr.org/about-unhcr/overview/1951-refugee-convention",
+    "un-npt": "https://treaties.un.org/doc/Publication/UNTS/Volume%20729/volume-729-I-10485-English.pdf#page=6",
+    "mofa-security": "https://www.mofa.go.jp/region/n-america/us/q%26a/ref/1.html",
+    "econ-choice": "https://openstax.org/books/principles-economics-3e/pages/2-key-concepts-and-summary",
+    "econ-market": "https://openstax.org/books/principles-economics-3e/pages/3-key-concepts-and-summary",
+    "econ-externality": "https://openstax.org/books/principles-economics-3e/pages/12-key-concepts-and-summary",
+    "econ-public": "https://openstax.org/books/principles-economics-3e/pages/13-key-concepts-and-summary",
+    "econ-information": "https://openstax.org/books/principles-economics-3e/pages/16-key-concepts-and-summary",
+    "econ-circular": "https://openstax.org/books/principles-economics-3e/pages/1-3-how-economists-use-theories-and-models-to-understand-economic-issues",
+    "bea-gdp": "https://www.bea.gov/news/blog/2025-06-03/expenditures-approach-measuring-gdp",
+    "bea-primer": "https://www.bea.gov/sites/default/files/methodologies/nipa_primer.pdf#page=7",
+    "econ-finance": "https://www.boj.or.jp/about/education/oshiete/glossary/market/m01.htm",
+    "boj-bigbang": "https://www.boj.or.jp/en/research/wps_rev/mkr/kmr02e01.htm",
+    "boj-policy": "https://www.boj.or.jp/en/mopo/outline/index.htm",
+    "mof-budget": "https://www.mof.go.jp/tax_policy/summary/condition/002.pdf#page=1",
+    "econ-fiscal": "https://openstax.org/books/principles-economics-3e/pages/30-key-concepts-and-summary",
+    "mhlw-security": "https://www.mhlw.go.jp/content/001268251.pdf#page=15",
+    "meti-history": "https://www.archives.go.jp/exhibition/digital/high-growth/policy.html",
+    "energy-japan": "https://www5.cao.go.jp/keizai3/keizaiwp/wp-je79/wp-je79-02202.html",
+    "esri-japan": "https://www.esri.cao.go.jp/jp/esri/info_sbubble.html",
+    "maff-food": "https://www.maff.go.jp/e/policies/law_plan/attach/pdf/BasicPlan_2025_reference.pdf#page=13",
+    "smea-japan": "https://www.chusho.meti.go.jp/koukai/shingikai/kihonmondai/001/003.pdf#page=5",
+    "imf-exchange": "https://openstax.org/books/principles-economics-3e/pages/29-key-concepts-and-summary",
+    "econ-trade": "https://openstax.org/books/principles-economics-3e/pages/33-key-concepts-and-summary",
+    "wto-rules": "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact2_e.htm",
+    "boj-bop": "https://www.boj.or.jp/en/statistics/outline/exp/exbpsm6.htm",
+    "eu-customs": "https://taxation-customs.ec.europa.eu/customs/eu-customs-union-facts-and-figures/eu-customs-union-major-trading-partner_en",
+    "worldbank-gvc": "https://www.worldbank.org/en/publication/wdr2020",
+    "moe-history": "https://nimd.env.go.jp/english/qa/medicine/",
+    "caa-cooling": "https://www.no-trouble.caa.go.jp/what/mailorder/index.html",
+    "mhlw-hours": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/hourei_seido/jikan2/kihon.html",
+    "stat-labor": "https://www.stat.go.jp/library/faq/faq16/faq16a01.htm",
+    "unesco-media": "https://www.unesco.org/mil4teachers/en/module4/unit5",
+    "who-gm": "https://www.who.int/news-room/questions-and-answers/item/FAQ-genetically-modified-foods",
+    "udhr": "https://www.ohchr.org/en/UDHR/Documents/UDHR_Translations/eng.pdf#page=2",
+    "un-sdgs": "https://sdgs.un.org/2030agenda",
+    "usgs-gis": "https://www.usgs.gov/faqs/what-geographic-information-system-gis",
+    "usgs-maps": "https://pubs.usgs.gov/fs/2002/0015/report.pdf#page=1",
+    "noaa-climate": "https://www.noaa.gov/jetstream/global/climate-vs-weather",
+    "nrcs-soil": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Washington%20Soil%20Atlas.pdf#page=7",
+    "usgs-plates": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+    "usgs-rivers": "https://www.usgs.gov/water-science-school/science/sediment-and-suspended-sediment",
+    "un-urban": "https://population.un.org/wup/glossary-demographic-terms",
+    "unesco-culture": "https://whc.unesco.org/document/219151#page=80",
+    "itu-digital": "https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx",
+    "jma-japan": "https://ds.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_japan.html",
+    "undrr-risk": "https://www.undrr.org/terminology/disaster-risk",
+    "un-regions": "https://unstats.un.org/unsd/methodology/m49/",
+    "worldbank-indicators": "https://data.worldbank.org/indicator/EN.POP.DNST",
+    "wh-ottoman": "https://tile.loc.gov/storage-services/service/ll/llglrd/2018299338/2018299338.pdf#page=12",
+    "us-independence": "https://www.archives.gov/founding-docs/declaration-transcript",
+    "fr-rights": "https://www.elysee.fr/en/french-presidency/the-declaration-of-the-rights-of-man-and-of-the-citizen",
+    "uk-vienna": "https://api.parliament.uk/historic-hansard/commons/1815/mar/20/address-respecting-the-congress-at-vienna",
+    "frus-italy": "https://history.state.gov/countries/italy",
+    "frus-germany": "https://history.state.gov/countries/germany",
+    "us-monroe": "https://history.state.gov/milestones/1801-1829/monroe",
+    "wh-imperialism": "https://openstax.org/books/world-history-volume-2/pages/9-3-colonial-empires",
+    "us-japan-opening": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
+    "ndl-meiji": "https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html",
+    "wh-wwi": "https://openstax.org/books/world-history-volume-2/pages/11-5-the-war-ends",
+    "fed-interwar": "https://history.state.gov/milestones/1921-1936/dawes",
+    "un-league-mandates": "https://www.ungeneva.org/en/about/league-of-nations/covenant",
+    "wh-interwar": "https://openstax.org/books/world-history-volume-2/pages/12-4-old-empires-and-new-colonies",
+    "us-depression": "https://history.state.gov/milestones/1921-1936/great-depression",
+    "wh-wwii": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1939-1941/britain-and-france-declare-war",
+    "un-decolonization": "https://legal.un.org/avl/HA/dicc/dicc.html",
+    "us-bandung": "https://history.state.gov/milestones/1953-1960/bandung-conf",
+    "us-marshall": "https://www.archives.gov/milestone-documents/marshall-plan",
+    "nato-treaty": "https://www.nato.int/cps/en/natohq/official_texts_17120.htm",
+    "us-coldwar-end": "https://history.state.gov/departmenthistory/short-history/berlinwall",
+    "un-icty": "https://www.icty.org/en/about/tribunal/establishment",
+    "phys-restitution": "https://live.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter15.pdf#page=8",
+    "chem-electrophoresis": "https://www.genome.gov/genetics-glossary/Electrophoresis",
+    "chem-products": "https://pubchem.ncbi.nlm.nih.gov/compound/Aspirin",
+    "chem-polymers-material": "https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties",
+    "plant-flower": "https://authors.library.caltech.edu/records/9ckhd-5c180",
+    "math-prepoly": "https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions",
+    "math-joint": "https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php",
+    "mhlw-pensions": "https://www.mhlw.go.jp/stf/nenkin_shikumi_005.html",
+    "energy-origin": "https://www.enecho.meti.go.jp/about/special/johoteikyo/history3shouwa.html",
+    "energy-balance": "https://www.enecho.meti.go.jp/about/whitepaper/2023/pdf/2_1.pdf#page=5",
+    "land-reform": "https://www.archives.go.jp/ayumi/kobetsu/s21_1946_05.html",
+    "econ-organizations": "https://openstax.org/books/principles-economics-3e/pages/1-4-how-to-organize-economies-an-overview-of-economic-systems",
+    "usgs-projections": "https://www.usgs.gov/faqs/how-are-different-map-projections-used",
+    "worldbank-urban": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+    "chem-detergent": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium%20dodecyl%20sulfate",
+    "plant-cold": "https://pubmed.ncbi.nlm.nih.gov/38509854/",
+    "japan-quarterly-gdp": "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263/gdemenuea.html",
+    "regional-australia": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/australian-climate-zones",
+    "regional-asian-rivers": "https://www.icimod.org/who-we-are/the-hindu-kush-himalaya/",
+    "regional-rhine": "https://www.iksr.org/fileadmin/user_upload/DKDM/Dokumente/Broschueren/EN/bro_En_2040_short.pdf#page=7",
+    "regional-nazca": "https://pubs.usgs.gov/publication/ofr20101083E",
+    "regional-sahel": "https://www.fao.org/4/i3084e/i3084e17.pdf#page=1",
+    "china-treaty-ports": "https://history.state.gov/milestones/1830-1860/china-1",
+    "japan-fisheries": "https://www.maff.go.jp/e/data/publish/attach/pdf/index-230.pdf#page=20",
+    "chem-azo": "https://openstax.org/books/organic-chemistry/pages/24-8-reactions-of-arylamines",
+    "solvay-soda": "https://www.solvay.com/en/our-company/history/1863-1885",
+    "usgs-silicon": "https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information",
+    "epa-sulfuric": "https://www.epa.gov/sites/default/files/2020-09/documents/final_background_document_for_sulfuric_acid_section_8.1_1.pdf#page=10",
+    "epa-nitric": "https://www.epa.gov/sites/default/files/2020-09/documents/final_background_document_for_nitric_acid_section_8.8.pdf#page=11",
+    "p1-3": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+    "p1-4": "https://openstax.org/books/university-physics-volume-1/pages/4-summary",
+    "p1-5": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+    "p1-6": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+    "p1-14": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+    "p1-12": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+    "p1-7": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+    "p1-8": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+    "p1-9": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+    "p1-15": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+    "p1-13": "https://openstax.org/books/university-physics-volume-1/pages/13-summary",
+    "p2-1": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+    "p2-3": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+    "p2-4": "https://openstax.org/books/university-physics-volume-2/pages/4-summary",
+    "p2-2": "https://openstax.org/books/university-physics-volume-2/pages/2-summary",
+    "p1-16": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+    "p3-1": "https://openstax.org/books/university-physics-volume-3/pages/1-summary",
+    "p1-17": "https://openstax.org/books/university-physics-volume-1/pages/17-summary",
+    "p3-2": "https://openstax.org/books/university-physics-volume-3/pages/2-summary",
+    "p3-3": "https://openstax.org/books/university-physics-volume-3/pages/3-summary",
+    "p3-4": "https://openstax.org/books/university-physics-volume-3/pages/4-summary",
+    "p2-5": "https://openstax.org/books/university-physics-volume-2/pages/5-summary",
+    "p2-7": "https://openstax.org/books/university-physics-volume-2/pages/7-summary",
+    "p2-8": "https://openstax.org/books/university-physics-volume-2/pages/8-summary",
+    "p2-10": "https://openstax.org/books/university-physics-volume-2/pages/10-summary",
+    "p2-9": "https://openstax.org/books/university-physics-volume-2/pages/9-summary",
+    "p3-9": "https://openstax.org/books/university-physics-volume-3/pages/9-summary",
+    "p2-11": "https://openstax.org/books/university-physics-volume-2/pages/11-summary",
+    "p2-12": "https://openstax.org/books/university-physics-volume-2/pages/12-summary",
+    "p2-13": "https://openstax.org/books/university-physics-volume-2/pages/13-summary",
+    "p2-14": "https://openstax.org/books/university-physics-volume-2/pages/14-summary",
+    "p2-15": "https://openstax.org/books/university-physics-volume-2/pages/15-summary",
+    "p2-16": "https://openstax.org/books/university-physics-volume-2/pages/16-summary",
+    "p3-6": "https://openstax.org/books/university-physics-volume-3/pages/6-summary",
+    "p3-8": "https://openstax.org/books/university-physics-volume-3/pages/8-summary",
+    "p3-10": "https://openstax.org/books/university-physics-volume-3/pages/10-summary",
+    "p3-11": "https://openstax.org/books/university-physics-volume-3/pages/11-summary",
+    "chem-1": "https://openstax.org/books/chemistry-2e/pages/1-summary",
+    "chem-4": "https://openstax.org/books/chemistry-2e/pages/4-summary",
+    "chem-6": "https://openstax.org/books/chemistry-2e/pages/6-summary",
+    "chem-2": "https://openstax.org/books/chemistry-2e/pages/2-summary",
+    "chem-7": "https://openstax.org/books/chemistry-2e/pages/7-summary",
+    "chem-10": "https://openstax.org/books/chemistry-2e/pages/10-summary",
+    "chem-19": "https://openstax.org/books/chemistry-2e/pages/19-summary",
+    "chem-3": "https://openstax.org/books/chemistry-2e/pages/3-summary",
+    "chem-14": "https://openstax.org/books/chemistry-2e/pages/14-summary",
+    "chem-17": "https://openstax.org/books/chemistry-2e/pages/17-summary",
+    "chem-9": "https://openstax.org/books/chemistry-2e/pages/9-summary",
+    "chem-15": "https://openstax.org/books/chemistry-2e/pages/15-summary",
+    "chem-11": "https://openstax.org/books/chemistry-2e/pages/11-summary",
+    "chem-5": "https://openstax.org/books/chemistry-2e/pages/5-summary",
+    "chem-12": "https://openstax.org/books/chemistry-2e/pages/12-summary",
+    "chem-13": "https://openstax.org/books/chemistry-2e/pages/13-summary",
+    "chem-18": "https://openstax.org/books/chemistry-2e/pages/18-summary",
+    "chem-20": "https://openstax.org/books/chemistry-2e/pages/20-summary",
+    "bio-22": "https://openstax.org/books/biology-2e/pages/22-chapter-summary",
+    "bio-23": "https://openstax.org/books/biology-2e/pages/23-chapter-summary",
+    "bio-10": "https://openstax.org/books/biology-2e/pages/10-chapter-summary",
+    "bio-13": "https://openstax.org/books/biology-2e/pages/13-chapter-summary",
+    "bio-14": "https://openstax.org/books/biology-2e/pages/14-chapter-summary",
+    "bio-19": "https://openstax.org/books/biology-2e/pages/19-chapter-summary",
+    "bio-18": "https://openstax.org/books/biology-2e/pages/18-chapter-summary",
+    "bio-20": "https://openstax.org/books/biology-2e/pages/20-chapter-summary",
+    "bio-29": "https://openstax.org/books/biology-2e/pages/29-chapter-summary",
+    "bio-4": "https://openstax.org/books/biology-2e/pages/4-chapter-summary",
+    "bio-5": "https://openstax.org/books/biology-2e/pages/5-chapter-summary",
+    "bio-3": "https://openstax.org/books/biology-2e/pages/3-chapter-summary",
+    "bio-6": "https://openstax.org/books/biology-2e/pages/6-chapter-summary",
+    "bio-9": "https://openstax.org/books/biology-2e/pages/9-chapter-summary",
+    "bio-8": "https://openstax.org/books/biology-2e/pages/8-chapter-summary",
+    "bio-7": "https://openstax.org/books/biology-2e/pages/7-chapter-summary",
+    "bio-15": "https://openstax.org/books/biology-2e/pages/15-chapter-summary",
+    "bio-16": "https://openstax.org/books/biology-2e/pages/16-chapter-summary",
+    "bio-43": "https://openstax.org/books/biology-2e/pages/43-chapter-summary",
+    "bio-17": "https://openstax.org/books/biology-2e/pages/17-chapter-summary",
+    "bio-40": "https://openstax.org/books/biology-2e/pages/40-chapter-summary",
+    "bio-37": "https://openstax.org/books/biology-2e/pages/37-chapter-summary",
+    "bio-35": "https://openstax.org/books/biology-2e/pages/35-chapter-summary",
+    "bio-42": "https://openstax.org/books/biology-2e/pages/42-chapter-summary",
+    "bio-36": "https://openstax.org/books/biology-2e/pages/36-chapter-summary",
+    "bio-38": "https://openstax.org/books/biology-2e/pages/38-chapter-summary",
+    "bio-45": "https://openstax.org/books/biology-2e/pages/45-chapter-summary",
+    "bio-32": "https://openstax.org/books/biology-2e/pages/32-chapter-summary",
+    "bio-30": "https://openstax.org/books/biology-2e/pages/30-chapter-summary",
+    "bio-44": "https://openstax.org/books/biology-2e/pages/44-chapter-summary",
+    "bio-47": "https://openstax.org/books/biology-2e/pages/47-chapter-summary",
+    "bio-46": "https://openstax.org/books/biology-2e/pages/46-chapter-summary",
+    "mext-46": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=46",
+    "mext-53": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=53",
+    "mext-49": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=49",
+    "mext-103": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=103",
+    "mext-108": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=108",
+    "mext-100": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=100",
+    "mext-66": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=66",
+    "mext-69": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=69",
+    "mext-71": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=71",
+    "mext-74": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=74",
+    "mext-114": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=114",
+    "mext-116": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=116",
+    "mext-55": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=55",
+    "mext-129": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=129",
+    "mext-132": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=132",
+    "mext-84": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=84",
+    "mext-88": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=88",
+    "mext-91": "https://www.mext.go.jp/content/20260115-mxt_kyoiku02-100002620_04.pdf#page=91",
+    "nasa-rayleigh": "https://acd-ext.gsfc.nasa.gov/anonftp/acd/daac_ozone/Lecture4/Text/Semifinal/rayleigh.html",
+    "bio-plant-hormones": "https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses",
+    "acs-polyacrylate": "https://www.acs.org/molecule-of-the-week/archive/s/sodium-polyacrylate.html",
+    "nobel-conductive-polymer": "https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2000.pdf#page=1",
+    "tio2-light": "https://pubmed.ncbi.nlm.nih.gov/28367554/",
+    "un-charter-principles": "https://treaties-prod.un.org/doc/Publication/CTC/uncharter.pdf#page=3",
+    "un-charter-assembly": "https://treaties-prod.un.org/doc/Publication/CTC/uncharter.pdf#page=4",
+    "un-charter-council": "https://treaties-prod.un.org/doc/Publication/CTC/uncharter.pdf#page=7",
+    "un-charter-disputes": "https://treaties-prod.un.org/doc/Publication/CTC/uncharter.pdf#page=8",
+    "un-npt-transfer": "https://treaties.un.org/doc/Publication/UNTS/Volume%20729/volume-729-I-10485-English.pdf#page=4",
+    "smith-wealth-iv-2": "https://en.wikisource.org/wiki/The_Wealth_of_Nations/Book_IV/Chapter_2",
+    "keynes-general-theory-3": "https://gutenberg.net.au/ebooks03/0300071h/chap03.html",
+    "uk-geometry-excenters": "https://www.ms.uky.edu/~droyster/courses/spring02/classnotes/Chapter02.pdf#page=14",
+    "uw-geometry-altitudes": "https://sites.math.washington.edu/~king/coursedir/m444a05/notes/orthictri-outline.html",
+    "openstax-gas-processes": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes",
+    "openstax-gas-heat-capacity": "https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas",
+    "mof-fiscal-functions": "https://www.mof.go.jp/zaisei/financial-structure/financial-structure-01.html",
+    "mhlw-pension-financing": "https://www.mhlw.go.jp/nenkinkenshou/manga/05.html",
+    "civil-code-contract-522": "https://laws.e-gov.go.jp/data/Act/129AC0000000089/637374_1/129AC0000000089_20260624_508AC0000000045_h1.pdf#page=43",
+    "openstax-sound-modes": "https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave",
+    "openstax-eddy-currents": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+    "openstax-periodic-properties": "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
+    "openstax-fuel-cells": "https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells",
+    "openstax-electrolysis-refining": "https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis",
+    "harvard-supercooling": "https://sciencedemonstrations.fas.harvard.edu/presentations/supercooling-water",
+    "openstax-colligative": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties",
+    "openstax-neuron-resting": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+    "openstax-pulmonary-systemic": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system",
+    "openstax-discrete-sd": "https://openstax.org/books/statistics/pages/4-2-mean-or-expected-value-and-standard-deviation"
+  },
+  "subjects": {
+    "japanese": {
+      "title": "日本語",
+      "scope": {
+        "text": "衡量学生用日语参与大学学习和生活的能力。理解包括获取明示信息、把握关系、运用信息作出解释。",
+        "source": "jasso-jp"
+      },
+      "topics": {
+        "detail": {
+          "title": "读解 · 明示信息与关系",
+          "scope": {
+            "text": "以说明文、论说文与大学学习或生活中的实用文书为主，也可提供图表或清单。理解任务包括找出明说的句义或主旨、对照信息，以及把材料给出的规则应用到具体事例。",
+            "source": "jasso-jp"
+          },
+          "facts": [],
+          "design": "直接提取明示信息或直接套用明文规则均归细节题，即使要先结合对象、时段与例外。可对照跨句照应、图表行列或条款与个案，确定文中明示的安排或按规定应采取的行动。干扰项可错配对象、漏读例外或把例证当作全文明示的主旨。"
+        },
+        "inference": {
+          "title": "读解 · 证据关系与推断",
+          "scope": {
+            "text": "说明文、论说文和大学实用文书可考用材料得出合乎逻辑的解释，例如推出未明说的结果、概括实例或把文字与图表中的互补线索结合起来。",
+            "source": "jasso-jp"
+          },
+          "facts": [],
+          "design": "推断题须凭文内证据推出原文未明说的结论。可结合转折、措辞或例证推知作者的意图、态度或理由，也可比较前后观察推知未明说的结果。直接套用明文条件归细节题。逐项说明证据和推论，留意把转述当作认同、把假设当作事实或将局部结论泛化的误读。"
+        },
+        "listening": {
+          "title": "聴解",
+          "scope": {
+            "text": "材料全部通过音频呈现，可用讲座、课堂或调查活动的发表和问答、意见交流、学习或生活上的咨询与实用谈话。考理解发话和主旨、抓取关键信息及其关系、应用信息作妥当解释；以选择作答。",
+            "source": "jasso-jp"
+          },
+          "facts": [],
+          "design": "可在意见交换中让第二位说话者修正第一位的安排，也可在讲座中让实例限定适用条件。题面依靠音频，脚本供制作；用说话人调换、旧安排或忽略修正作干扰。"
+        },
+        "integrated": {
+          "title": "聴読解",
+          "scope": {
+            "text": "材料同时使用音频与文字、图表等视觉信息，场景可为讲座、研讨或调查活动、咨询与指导、实务谈话。考识别各媒介的信息，比较对照并结合互补线索作妥当解释；以选择作答。",
+            "source": "jasso-jp"
+          },
+          "facts": [],
+          "design": "可用地图配口头改线、表格配讲解或书面规则配咨询。让可见资料与可听线索各自制约选择。错误项可只照图表执行，或把口头的局部更新套到整张表。"
+        },
+        "writing": {
+          "title": "記述",
+          "scope": {
+            "text": "纸笔开放作文，从两道主题选一题。按切题程度、主张、论据是否妥当有说服力、结构和表达评定；大纲也要求能从多个角度考察问题，使用适合高等教育论述的语言。题干照抄部分以外，与课题相关的日文少于 40 字属于官方评分中 0 分情形之一。",
+            "source": "jasso-writing"
+          },
+          "facts": [],
+          "design": "可给一则议题或相互分歧的观点，要求读者写自己的立场、理由和例证，或者说明现状后论证解决办法。用是否回应指示、证据与结论是否相称、结构和语言是否清楚评阅写作。"
+        }
+      },
+      "catalog_note": "读解 0–200，听解与听读解合计 0–200，记述另计 0–50。",
+      "catalog_sources": [
+        "jasso-subject"
+      ]
+    },
+    "general": {
+      "title": "综合科目（総合科目 / Japan and the World）",
+      "scope": {
+        "text": "衡量理解现代日本与国际社会的基础学力，以及运用常识、材料和图表作出逻辑判断的能力。",
+        "source": "jasso-general-aim"
+      },
+      "topics": {
+        "real-income": {
+          "title": "经济 · 名义收入与实际购买力",
+          "scope": {
+            "text": "属于国民经济中的物价、名义值和实际值。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "若物价指数以基期为 100，基期购买力表示的收入等于名义收入乘 100 再除以该期物价指数。比较两期须使用同一基期和口径。",
+              "source": "bls-income"
+            }
+          ],
+          "design": "使用明确标注为虚构的收入和指数。可比较购买力、核查某项判断或反推条件。写清基期、单位及舍入规则。"
+        },
+        "institutions": {
+          "title": "政治 · 日本统治机构",
+          "scope": {
+            "text": "属于日本统治机构和权力分立，要求区分各机关的职责。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "国会行使立法权，内阁行使行政权，法院行使司法权。三个机关的制衡限制权力滥用。",
+              "source": "diet-powers"
+            }
+          ],
+          "design": "用虚构政策的制定、执行或审理片段检验学生对职权的理解。"
+        },
+        "resources": {
+          "title": "社会 · 环境和资源",
+          "scope": {
+            "text": "环境与资源、实现可持续社会均列入综合科目范围。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "减少材料投入和废物产生属于减量。延长同一物品的使用属于再使用。把废物转成原料属于再生利用。",
+              "source": "moe-3r"
+            }
+          ],
+          "design": "以个人、企业或地方政府的具体决定为材料，要求判别其改变了资源使用的哪个环节。"
+        },
+        "population": {
+          "title": "地理 · 人口年龄结构",
+          "scope": {
+            "text": "人口和地域差异属于现代地理的考查范围。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "按日本统计局口径，年少人口指数的分子为未满 15 岁人口，老年人口指数的分子为 65 岁及以上人口，两者的分母均为 15 至 64 岁人口，乘 100。",
+              "source": "stat-age"
+            }
+          ],
+          "design": "可自拟两个地区的人口资料，给出人数和清楚的分母，让学生区分数量变化与结构变化。"
+        },
+        "postwar": {
+          "title": "历史 · 战后日本制度变迁",
+          "scope": {
+            "text": "综合科目 · 历史 2／两次世界大战及其影响。本条目聚焦战后日本宪法的公布与施行。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本国宪法于 1946 年 11 月 3 日公布，于 1947 年 5 月 3 日施行。公布与生效是两个不同的历史时点。",
+              "source": "ndl-history"
+            }
+          ],
+          "design": "用原创的档案目录或时间线要求定位事件先后及其制度意义。"
+        },
+        "electoral-systems": {
+          "title": "政治 · 小选区与比例代表怎样分配席位",
+          "scope": {
+            "text": "对应大纲 I「现代政治」第 4 项「政治参与」中的选举。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本众议院小选区每区选出一人。无同票时，得票最高且达到该区有效票总数六分之一的候选人当选。",
+              "source": "aomori-house"
+            },
+            {
+              "text": "日本众议院比例代表选举按区块统计投给政党等的票，用顿特法分配席位。把各党票数依次除以 1、2、3 等，从所有商中由大到小取足席位数，每取到一个商就给对应政党一个席位。",
+              "source": "miyazaki-house"
+            }
+          ],
+          "design": "可给一张虚构的候选人得票表和一张政党得票表，让学生区分判断小选区当选人与分配比例席位所用的数据，或依题面规则计算席位。考到比例席位计算时给出定数，设各党名单人数充足，避开末位同商。可把候选人票误作政党票，或把所有比例席位都分给得票最多的党作为干扰。"
+        },
+        "local-government": {
+          "title": "政治 · 日本地方自治中的首长与议会",
+          "scope": {
+            "text": "对应大纲 I「现代政治」第 4 项「政治参与」中的地方自治。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本市一级的二元代表制下，市长和市议会议员都由居民选举产生。",
+              "source": "tsuchiura-council"
+            },
+            {
+              "text": "市长编制并提出预算案。市议会审议并表决预算案及条例案等重要议案，市长依议会通过的预算和条例等开展市政工作。",
+              "source": "tsuchiura-council"
+            }
+          ],
+          "design": "用虚构市政项目的预算案、会议纪要或实施公告，让学生判断某一步该由谁完成，或据文件辨别程序到了哪个阶段。可让干扰项把市长提交预算案当成预算已获议决，或让市议会直接执行项目。"
+        },
+        "demand-curve": {
+          "title": "经济 · 需求曲线移动与沿曲线移动",
+          "scope": {
+            "text": "对应大纲 I「现代经济」第 2 项「市场经济」中的市场机制。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "其他需求条件不变时，商品自身价格变动引起需求量沿原需求曲线移动。对通常向右下倾斜的需求曲线，降价对应需求量增加。",
+              "source": "fed-demand"
+            },
+            {
+              "text": "偏好、买家数量或替代品价格等条件的变化，可改变同一价格下的需求量，使曲线移动。其他条件不变时，替代品降价会使本商品的需求曲线左移。",
+              "source": "fed-demand"
+            }
+          ],
+          "design": "可给出同一商品的两组价格与需求量，或并列两个只改变一项条件的市场情境，让学生判断曲线有无移动及其方向。表格要标清需求量和价格。可把商品自身降价后的需求量上升误判为需求曲线右移。 若同时考沿曲线移动和曲线移动，让两个判断各由不同证据决定，四项分别覆盖两轴的正误组合。"
+        },
+        "stocks-flows": {
+          "title": "经济 · 流量与存量",
+          "scope": {
+            "text": "对应大纲 I「现代经济」第 4 项「国民经济」中的流量与存量。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "存量是某一时点的量，流量记录一段时期内发生的经济变化。例如，年末债务余额是存量，当年发生的利息支出是流量。",
+              "source": "imf-stocks-flows"
+            },
+            {
+              "text": "在同一口径下，期末存量＝期初存量＋该期间影响这项存量的全部净流量。",
+              "source": "imf-stocks-flows"
+            }
+          ],
+          "design": "可给机构的期初与期末余额以及期间的增减记录，让学生分类或反推缺失数。若用金额，交代是否还有估值等其他变化。可把本期净增量当期末余额，或只用新增借款解释债务余额变化，漏掉偿还。"
+        },
+        "collective-bargaining": {
+          "title": "社会 · 劳动者的集体谈判",
+          "scope": {
+            "text": "对应大纲 I「现代社会」第 3 项「雇用与劳动」中的劳动者权利。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "依日本《劳动组合法》第 6 条，工会代表有权就缔结劳动协约等事项与雇主进行集体谈判。",
+              "source": "mhlw-bargaining"
+            },
+            {
+              "text": "依日本《劳动组合法》第 7 条，雇主无正当理由拒绝与其雇用劳动者的代表进行集体谈判，属于不当劳动行为。",
+              "source": "mhlw-labor-unions"
+            }
+          ],
+          "design": "可给虚构民营企业的劳资沟通邮件或会议记录，让学生识别由工会代表与雇主就工资或工时进行的谈判。若考查拒绝谈判，题面交代代表身份和雇主有无正当理由。可把工会内部讨论或单个员工的申诉误判为集体谈判。"
+        },
+        "climate-response": {
+          "title": "社会 · 气候变化的减缓与适应",
+          "scope": {
+            "text": "对应大纲 I「现代社会」第 1 项「环境与资源」中的全球环境问题。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "气候变化减缓指人类采取措施减少温室气体排放或增强温室气体的汇。",
+              "source": "ipcc-ar6-mitigation"
+            },
+            {
+              "text": "在人类社会中，气候变化适应是针对实际或预期的气候及其影响作出调整，以减轻损害或利用有利机会。",
+              "source": "ipcc-ar6-glossary"
+            }
+          ],
+          "design": "可给地方政府、企业或社区的气候行动方案，写清每项措施怎样起作用，让学生按减少净排放或应对气候影响来归类。一项措施有两种作用时，可限定要判断的目标。干扰项可把降低高温伤害误读为降低温室气体排放。"
+        },
+        "time-zones": {
+          "title": "地理 · 时区换算与跨日",
+          "scope": {
+            "text": "对应大纲 II「地理」第 1 项「现代世界的特色与诸问题的地理考察」中的标准时与时差。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "UTC 偏移量按带正负号的时差计算。对同一时刻，B 地当地时间＝A 地当地时间－A 地当时的 UTC 偏移量＋B 地当时的 UTC 偏移量。",
+              "source": "usno-time-zones"
+            },
+            {
+              "text": "换算应同时保留日期和时刻。算过午夜就相应更新为下一天或前一天。若某地采用夏令时，使用事件发生时适用的 UTC 偏移量。",
+              "source": "usno-time-zones"
+            }
+          ],
+          "design": "可给各地在相关时刻的 UTC 偏移与一份活动日程或观测记录，让学生换算同一事件在不同地的日期与时刻。可把时差加减方向写反，或把时刻算对却沿用出发地日期。"
+        },
+        "population-change": {
+          "title": "地理 · 人口自然增减与迁移增减",
+          "scope": {
+            "text": "对应大纲 II「地理」第 1 项「现代世界的特色与诸问题的地理考察」中的人口。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "自然增减＝出生人数－死亡人数，结果为负表示自然减少。",
+              "source": "stat-population-change"
+            },
+            {
+              "text": "迁移增减＝迁入人数－迁出人数，结果为正表示净迁入。",
+              "source": "census-population-balance"
+            },
+            {
+              "text": "按同一地区、时期和人口口径统计，且无其他人口调整时，总人口增减＝自然增减＋迁移增减。",
+              "source": "census-population-balance"
+            }
+          ],
+          "design": "可给两座虚构城市同一时期的出生、死亡、迁入、迁出人数，让学生核算各项变化并判断总人口增加时是否仍可能自然减少。干扰项可直接用总人口增减的方向替代自然增减的方向，或把迁入人数当成净迁入。",
+          "design_by_level": {
+            "3": "原创一个人口流量资料不完整但可以严密推理的情境。保留至少一个只能确定范围的量。第一项判断要求从总增减和一个分量的区间推导另一分量的可行边界，检验「必然」或「可能」，用边界值或反例验算。第二项判断使用独立的假设变化，例如某类迁移记录跨统计期重分配，或固定其他分量后使总人口停止减少所需的最低变化。两项分别需要不同的证据与推理。自拟地点、数字、缺失资料、正反命题和设问，不在材料中公布推导结果。明确上下限、统计口径和是否有其他调整。"
+          }
+        },
+        "factory-system": {
+          "title": "历史 · 工业革命与工厂制",
+          "scope": {
+            "text": "对应大纲 III「历史」第 1 项「近代化的进展及其影响」中的产业革命与资本主义的确立。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "英国工业革命中，阿克莱特的棉纺工厂把原先在家进行的棉纺工作集中到有动力设备的厂房，由受雇工人操作纺纱机。",
+              "source": "sim-arkwright"
+            },
+            {
+              "text": "阿克莱特在克罗姆福德用水轮带动纺纱机械，工厂按固定班次组织劳动，工作节奏受机器运转约束。",
+              "source": "sim-arkwright"
+            }
+          ],
+          "design": "可用标注为改写的工厂记录与家庭生产记录，提供生产场所、动力和工作安排等线索，让学生判断哪一项变化体现了工厂制。可把产量上升单独当成工厂制的依据，或把早期棉纺工厂的动力一概认作蒸汽。"
+        },
+        "league-and-un": {
+          "title": "历史 · 国际联盟与联合国为何成立",
+          "scope": {
+            "text": "对应大纲 III「历史」第 2 项「两次世界大战及其影响」中的凡尔赛体系与战后世界秩序的形成。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "第一次世界大战后，《国际联盟盟约》纳入 1919 年签署的《凡尔赛条约》等和约，国联旨在促进国际合作、维护和平与安全。",
+              "source": "unog-league-covenant"
+            },
+            {
+              "text": "第二次世界大战造成的破坏推动各国建立新的国际组织，以防止重蹈战争覆辙。《联合国宪章》于 1945 年 6 月 26 日签署，于同年 10 月 24 日生效，联合国于生效日成立。",
+              "source": "unog-un-1945"
+            },
+            {
+              "text": "联合国成立时国际联盟仍在运作。国际联盟于 1946 年 4 月正式批准解散，两者曾短期并存。",
+              "source": "unog-league-transition"
+            }
+          ],
+          "design": "可给两份标明时代背景的创设文件摘要，或并列签署、生效与解散的时间线，让学生把战后安排与相应组织配对，或判断两组织是否曾经并存。可用颠倒两次世界大战的对应关系，或把联合国成立日当作国联解散日作为干扰。"
+        },
+        "democratic-systems": {
+          "title": "政治 · 议会制与总统制",
+          "scope": {
+            "text": "综合科目 · 政治 1／民主政治的原理、思想、各国政治体制。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "英国政府要维持下议院的信任才能执政。",
+              "source": "uk-confidence"
+            },
+            {
+              "text": "美国联邦立法权属于国会，行政权属于总统，各权力机关分别拥有宪法职权。",
+              "source": "us-separation"
+            }
+          ],
+          "design": "给新政府产生与不信任表决的两份制度摘要，让学生判断行政存续的条件。可把总统制的固定任期条件混入议会制。"
+        },
+        "constitutional-principles": {
+          "title": "政治 · 日本宪法的主权与基本权利",
+          "scope": {
+            "text": "综合科目 · 政治 3／日本国宪法的原理、基本人权。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本国宪法序文确立国民主权，第 9 条规定放弃战争；第 14 条规定法下平等，第 21 条保障集会、结社及言论出版等自由。",
+              "source": "ndl-constitution"
+            }
+          ],
+          "design": "给公共政策或权利争议的短案例，问应引用哪类宪法条文。可将权利主体、平等或表达自由混淆。"
+        },
+        "privacy-rights": {
+          "title": "政治 · 隐私与个人信息",
+          "scope": {
+            "text": "综合科目 · 政治 3／新的人权。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本个人信息保护法定义了与在世个人相关并能识别特定个人、或含个人识别符号的信息；处理个人信息适用该法中的利用目的等规则。",
+              "source": "ppc-japan"
+            }
+          ],
+          "design": "用匿名调查表、用户档案或学校公布名单，依据题面给的可识别性与使用目的判断。可把删去姓名就视作无法识别。"
+        },
+        "political-parties": {
+          "title": "政治 · 政党、议席与议会支持",
+          "scope": {
+            "text": "综合科目 · 政治 4／政党。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "在英国，下议院未出现单一政党过半时，政府仍可通过联合执政或其他安排取得议会信任。",
+              "source": "uk-confidence"
+            }
+          ],
+          "design": "给席位表与合作声明，问谁能取得多数支持或为什么第一大党不能单靠本党保证过半。可把相对多数和绝对多数互换。"
+        },
+        "un-security": {
+          "title": "政治 · 安理会与联合国大会",
+          "scope": {
+            "text": "综合科目 · 政治 5／联合国、地区冲突、国际法。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "《联合国宪章》第 24 条将维护国际和平与安全的主要责任赋予安理会；第 25 条规定会员国同意接受并执行安理会依宪章作出的决定。",
+              "source": "un-charter-council"
+            },
+            {
+              "text": "《联合国宪章》第 10 条允许联合国大会讨论宪章范围内的问题，并在第 12 条限制下，向会员国、安理会或两者提出建议。",
+              "source": "un-charter-assembly"
+            }
+          ],
+          "design": "给两个经改写的决议或机构职能摘要，区分建议与需执行的决定。可把联合国各机关的决定效力一律看待。"
+        },
+        "peaceful-disputes": {
+          "title": "政治 · 争端的和平解决",
+          "scope": {
+            "text": "综合科目 · 政治 5／国际形势、地区冲突、领土问题、国际法。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "《联合国宪章》第 33 条规定，争端持续可能危及国际和平与安全时，当事方应首先通过谈判、调查、调停、和解、仲裁、司法解决、区域机构或安排等和平方式求取解决。",
+              "source": "un-charter-disputes"
+            },
+            {
+              "text": "《联合国宪章》第 2 条要求会员国以和平方式解决国际争端，并避免以违反联合国宗旨的方式威胁或使用武力。",
+              "source": "un-charter-principles"
+            }
+          ],
+          "design": "用边界争议或海域纠纷的虚构谈判纪要，区分双方直接谈判、第三方调停与有裁断权的程序；题面给出程序特征。"
+        },
+        "refugee-protection": {
+          "title": "政治 · 难民资格与不推回原则",
+          "scope": {
+            "text": "综合科目 · 政治 5／移民与难民。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "《1951 年难民公约》定义涉及因特定原因有充分理由害怕受迫害而身处国籍国以外等条件；不推回原则保护难民免被送往生命或自由受威胁之地，公约第 33 条规定了适用条款。",
+              "source": "unhcr-refugees"
+            }
+          ],
+          "design": "用虚构跨境迁移档案和公约摘要，区分经济动机、迫害风险、是否已跨国境。可把每位跨境迁移者都划为难民。"
+        },
+        "nuclear-disarmament": {
+          "title": "政治 · 不扩散与核裁军承诺",
+          "scope": {
+            "text": "综合科目 · 政治 5／核裁军。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "《不扩散核武器条约》第 I、II 条分别约束核武器缔约国转让核武器、无核武器缔约国获取核武器等行为。",
+              "source": "un-npt-transfer"
+            },
+            {
+              "text": "《不扩散核武器条约》第 VI 条要求缔约方就停止核军备竞赛、核裁军等措施进行善意谈判。",
+              "source": "un-npt"
+            }
+          ],
+          "design": "给不同外交声明，判断所谈的是控制扩散还是裁军谈判。干扰项可把两类义务互换，或把谈判义务读成已完成裁军。"
+        },
+        "japan-diplomacy": {
+          "title": "政治 · 宪法、日美安保条约与条文适用",
+          "scope": {
+            "text": "综合科目 · 政治 5／日本外交与安全保障政策。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日美安保条约第 V 条涉及日本施政下领土内对任一方的武装攻击，双方按各自宪法规定与程序应对共同危险；第 VI 条涉及美方使用日本的设施及区域。",
+              "source": "mofa-security"
+            }
+          ],
+          "design": "给条文摘述与不同地点的假设事件，判断哪条相关。把地域条件或条约与国内宪法程序混同可作干扰。"
+        },
+        "economic-systems": {
+          "title": "经济 · 资源配置、机会成本与经济学说",
+          "scope": {
+            "text": "综合科目 · 经济 1／经济活动的机制、资本主义与经济学说。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "机会成本是所放弃的最佳替代选择的价值。边际比较关注再增加一单位的额外收益与额外成本。",
+              "source": "econ-choice"
+            },
+            {
+              "text": "混合经济结合市场与政府决策。",
+              "source": "econ-organizations"
+            },
+            {
+              "text": "亚当·斯密在《国富论》第四篇第二章讨论投资选择时指出，个人追求自身收益的决策，有时也会无意中增进社会利益。",
+              "source": "smith-wealth-iv-2"
+            },
+            {
+              "text": "凯恩斯在《就业、利息和货币通论》第三章指出，当消费倾向与投资不足导致有效需求不足时，产出与就业可能停在充分就业水平以下。",
+              "source": "keynes-general-theory-3"
+            }
+          ],
+          "design": "可用预算或生产可能性表比较机会成本，也可并列改写的学说材料，辨别个人投资决策的社会效果与总需求不足对整体就业的影响。可用把所有放弃项相加、把个人选择的命题扩大为经济必然充分就业作为干扰。"
+        },
+        "market-equilibrium": {
+          "title": "经济 · 市场均衡与价格管制",
+          "scope": {
+            "text": "综合科目 · 经济 2／市场机制与效率。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "供需均衡价格使供给量与需求量相等；其他条件不变时，低于均衡的有约束力最高价导致需求量大于供给量。竞争模型在不存在外部性等扭曲条件时可用总剩余比较效率。",
+              "source": "econ-market"
+            }
+          ],
+          "design": "用供需表、市场价格或限价调动判断均衡和短缺。可将均衡以上最高价也判为有约束力，或把需求量当成交量。"
+        },
+        "market-failure": {
+          "title": "经济 · 外部性、公共品与信息不对称",
+          "scope": {
+            "text": "综合科目 · 经济 2／市场失灵。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "当交易对未参与者造成成本，社会边际成本可高于私人边际成本，此时无矫正的竞争产量可能偏高。",
+              "source": "econ-externality"
+            },
+            {
+              "text": "公共品具有非排他性和非竞争性，容易出现搭便车。",
+              "source": "econ-public"
+            },
+            {
+              "text": "信息不对称指交易各方掌握的信息不均，可使市场选择失真。",
+              "source": "econ-information"
+            }
+          ],
+          "design": "换用拥堵、环境成本、公共警报或二手交易。给出谁承担成本、谁能被排除或谁掌握信息，分类或读图判断；可混淆私人收益与社会收益。"
+        },
+        "economic-agents": {
+          "title": "经济 · 家庭企业政府之间的经济流转",
+          "scope": {
+            "text": "综合科目 · 经济 3／家庭、企业、政府。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "简化循环流量模型中，家庭向企业供给劳动等要素，在商品市场向企业购买产品。",
+              "source": "econ-circular"
+            },
+            {
+              "text": "政府从税收等取得收入，并把支出用于社会保障等各项用途。",
+              "source": "mof-budget"
+            }
+          ],
+          "design": "给一组资金和实物流向的案例或箭头，判别工资、消费、税收或政府购买；将市场购买与资金转移互换作干扰。"
+        },
+        "gdp-growth": {
+          "title": "经济 · GDP 核算与实际增长",
+          "scope": {
+            "text": "综合科目 · 经济 4／国民经济计算、经济增长。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "在支出法口径下，GDP 为消费、私人投资、政府消费与投资、净出口之和，进口在净出口中减去以剔除已计入其他支出项的进口产出。",
+              "source": "bea-gdp"
+            },
+            {
+              "text": "实际 GDP 排除价格变动的影响，比较实际产出增长要用一致的价格口径。",
+              "source": "bea-primer"
+            }
+          ],
+          "design": "给明细表区分国内生产与转移支付，或依据两个时期同口径的实际值判断增速。误把进口加回或把现价值上涨当实际增长可作干扰。"
+        },
+        "money-banks": {
+          "title": "经济 · 直接融资与间接融资",
+          "scope": {
+            "text": "综合科目 · 经济 5／金融的功能、金融自由化。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "借款人通过发行债券或股票从投资者取得资金属于直接融资；银行吸收存款并发放贷款是金融中介。",
+              "source": "econ-finance"
+            },
+            {
+              "text": "日本金融制度改革以扩大市场竞争和业务选择为方向，包括放宽外汇交易与金融机构业务方面的限制。",
+              "source": "boj-bigbang"
+            }
+          ],
+          "design": "给企业的筹资方式或改革前后规则，让学生判断承担债权风险者与资金渠道。可把银行代销债券误作银行放贷。"
+        },
+        "monetary-policy": {
+          "title": "经济 · 政策利率与货币政策传导",
+          "scope": {
+            "text": "综合科目 · 经济 5／中央银行与货币政策。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本银行以物价稳定为货币政策目标，运用金融市场操作等措施控制市场资金供需并引导利率。政策对实体经济与物价的作用经过金融条件等渠道。",
+              "source": "boj-policy"
+            }
+          ],
+          "design": "提供央行决定、市场利率与借贷情景，考传导方向及政策所属机关。可混淆中央银行利率操作与政府调整税率，或把传导关系当成即时定量保证。"
+        },
+        "fiscal-policy": {
+          "title": "经济 · 税收、支出与财政政策",
+          "scope": {
+            "text": "综合科目 · 经济 6／财政的功能、财政政策、岁出岁入。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本一般会计的经费含社会保障、地方财政转移和国债费用等；预算以税收、非税收入和公债等筹资。",
+              "source": "mof-budget"
+            },
+            {
+              "text": "其他条件不变时，扩张性财政政策可通过提高政府购买或减税提高总需求；赤字表示相应口径下支出超过收入。",
+              "source": "econ-fiscal"
+            },
+            {
+              "text": "日本财务省将财政的主要功能分为资源配置、所得再分配和经济稳定。公共服务供给、税收与转移支付、随景气调整的政策分别可以体现这些功能。",
+              "source": "mof-fiscal-functions"
+            }
+          ],
+          "design": "用预算表、税率调整方案或衰退情景，比较政策方向、收支差及统计口径。用把借款当税收或把赤字当债务余额作干扰。"
+        },
+        "social-insurance": {
+          "title": "经济 · 社会保险、公共扶助与人口老龄化",
+          "scope": {
+            "text": "综合科目 · 经济 7／社会保障的历史、制度与老龄化。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本社会保障含社会保险、社会福利、公共扶助及公共保健等；公共年金与医疗等按制度筹资与给付，公共扶助针对符合条件的生活困难。",
+              "source": "mhlw-security"
+            },
+            {
+              "text": "1961 年日本国民年金全面实施，确立国民皆年金的体制。",
+              "source": "mhlw-pensions"
+            },
+            {
+              "text": "日本公共年金以现役一代缴费支持当期养老金为基础，并使用财政投入和积立金。其他条件相同，缴费者相对领取者减少时，维持既定给付对每名缴费者所需的资金会增加。",
+              "source": "mhlw-pension-financing"
+            }
+          ],
+          "design": "用退休、诊疗或生活困难案例和制度摘要，区分参保给付与公共扶助；若比较老龄化影响，提供参保人与受益人的口径。"
+        },
+        "japan-postwar-economy": {
+          "title": "经济 · 战后日本增长、结构调整与能源冲击",
+          "scope": {
+            "text": "综合科目 · 经济 8／战后改革、高度增长与日本经济现状。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "战后日本经济重建，继而经历高速增长和石油危机后的产业调整。",
+              "source": "meti-history"
+            },
+            {
+              "text": "高速增长期间日本从煤炭转向石油作为主要能源。",
+              "source": "energy-origin"
+            },
+            {
+              "text": "内阁府研究将泡沫形成和破裂、随后的低迷或通缩作为战后后期与高速增长不同的阶段。",
+              "source": "esri-japan"
+            },
+            {
+              "text": "战后农地改革推动地主土地转到实际耕种者手中。",
+              "source": "land-reform"
+            }
+          ],
+          "design": "用政策和产出结构时间线、能源投入表或通缩阶段的数据，匹配主要变化。用把高速增长的趋势平移到泡沫破裂后的错项作干扰。"
+        },
+        "japan-industries": {
+          "title": "经济 · 日本产业结构与食物供给",
+          "scope": {
+            "text": "综合科目 · 经济 9／产业结构、农林水产业与食物、中小企业。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本热量口径的食物自给率以国产供给热量占总供给热量计算，和按生产价值衡量的口径不同。",
+              "source": "maff-food"
+            },
+            {
+              "text": "日本中小企业白皮书按产业与规模分析企业活动、就业和结构；企业数占比与产出或就业占比使用不同分母。",
+              "source": "smea-japan"
+            }
+          ],
+          "design": "给一份农业、林业、水产或其他部门供给表，再给企业或就业规模表。考有界的份额、结构变化或口径比较；可把企业数权重套到就业，或混用热量与价值口径。"
+        },
+        "exchange-rates": {
+          "title": "经济 · 汇率报价与本币升贬值",
+          "scope": {
+            "text": "综合科目 · 经济 10／外汇制度。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "汇率是一种货币以另一种货币表示的价格。若用本币每单位外币报价，报价上升表示本币相对贬值；固定与浮动制度在官方承诺和市场定价方式上不同。",
+              "source": "imf-exchange"
+            }
+          ],
+          "design": "给可比较的双期报价或不同货币制度摘要，核算同一外币支付额与升贬方向。可颠倒基准货币，或忽略数量保持不变。"
+        },
+        "trade-advantage": {
+          "title": "经济 · 比较优势、关税与贸易规则",
+          "scope": {
+            "text": "综合科目 · 经济 10／贸易与国际经济体制。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "比较优势取决于单位产出的机会成本，双方可以在相对成本不同的产品上专业化。",
+              "source": "econ-trade"
+            },
+            {
+              "text": "WTO 最惠国原则一般要求将给予一个成员的贸易待遇给予其他成员，规则允许如符合条件的区域贸易协定等例外。",
+              "source": "wto-rules"
+            }
+          ],
+          "design": "给产能表判断比较优势，或给关税条款判断是否需考虑例外。可把绝对优势与比较优势混淆。"
+        },
+        "balance-of-payments": {
+          "title": "经济 · 国际收支账户与统计口径",
+          "scope": {
+            "text": "综合科目 · 经济 10／国际收支。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "按日本银行公布的 BPM6 口径，经常账户包括货物、服务、初次收入与二次收入，金融账户记录直接投资、证券投资等金融交易。",
+              "source": "boj-bop"
+            }
+          ],
+          "design": "给跨境服务、资产购买、汇款或投资收入记录，按题面的居民原则和账户区分归类。可把收到投资收益与购买外国证券混为一类。"
+        },
+        "integration-global": {
+          "title": "经济 · 区域贸易与全球价值链",
+          "scope": {
+            "text": "综合科目 · 经济 10／区域经济一体化、南北问题、经济全球化与各国产业。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "欧盟关税同盟成员之间货物流通不征内部关税，对来自域外的货物适用共同关税。",
+              "source": "eu-customs"
+            },
+            {
+              "text": "全球价值链将不同生产阶段分布在不同经济体，出口总值可含进口投入；价值链参与的利益与调整成本在国家和劳动者之间可以不同。",
+              "source": "worldbank-gvc"
+            },
+            {
+              "text": "世界银行指出，发展中国家参与全球价值链有助于增加就业和减贫，收益取决于贸易条件、当地配套改革与保障措施。可用各国生产环节和本国增加值的差异分析收益分布。",
+              "source": "worldbank-gvc"
+            }
+          ],
+          "design": "给区域规则表或原料、加工与销售的跨境链条，判断税率适用或区分出口总值与新增价值。可把自由贸易与共同对外关税混同。"
+        },
+        "pollution-energy": {
+          "title": "社会 · 环境污染、能源供给与环境影响",
+          "scope": {
+            "text": "综合科目 · 社会 1／公害、资源与能源。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本公害病的官方记录将水俣病与经食物摄入受到甲基汞污染的鱼贝联系起来。",
+              "source": "moe-history"
+            },
+            {
+              "text": "资源或能源结构应区分一次能源供给与最终消费，一次能源包括投入发电等转换环节的能源。",
+              "source": "energy-balance"
+            }
+          ],
+          "design": "给暴露路径示意或同口径的能源账，考污染物的传递与归因，或识别重复计算转换投入和产出。可把暴露地点直接当排放源。"
+        },
+        "consumer-contracts": {
+          "title": "社会 · 消费者合同与撤回条件",
+          "scope": {
+            "text": "综合科目 · 社会 2／私法、契约与消费者行政。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本的冷静期适用于法律规定的交易类型、期限及条件；通信销售一般不适用该制度，退货要查适用规则与事先标示。",
+              "source": "caa-cooling"
+            },
+            {
+              "text": "日本民法第 522 条规定，一方提出表明合同内容的要约，对方承诺时合同成立。合同成立原则上无需书面等特定形式，法律另有规定的除外。",
+              "source": "civil-code-contract-522"
+            }
+          ],
+          "design": "给购物方式、签收或签约日期与规则摘要，判断是否满足相应条件。可把登门交易的权利直接套到网购，或从错误日期起算。"
+        },
+        "employment-conditions": {
+          "title": "社会 · 工时、劳动条件与就业统计",
+          "scope": {
+            "text": "综合科目 · 社会 3／劳动问题、劳动环境。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本一般法定工时为每天 8 小时、每周 40 小时，法定范围外工作须符合相关协议等条件；特别制度另有规定。",
+              "source": "mhlw-hours"
+            },
+            {
+              "text": "失业率以完全失业人数除以劳动力人口，劳动力人口由就业者与完全失业者构成。",
+              "source": "stat-labor"
+            }
+          ],
+          "design": "可用工作记录和规则摘要辨别是否触及法定工时，或用同口径数据比较就业、失业。可用把劳动年龄人口当分母或把所有延时适用同一例外作干扰。"
+        },
+        "media-literacy": {
+          "title": "社会 · 媒体信息的出处、证据与传播",
+          "scope": {
+            "text": "综合科目 · 社会 4／ICT、媒体素养与信息科学。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "UNESCO 媒体与信息素养课程要求审查出处、内容和传播语境并对信息作批判性判断，包括核验来源、时间和证据。",
+              "source": "unesco-media"
+            }
+          ],
+          "design": "给转发截图、原始公告与数据表，让学生确定哪项可以核实或传播节点如何改变原意；以貌似权威的二次转述、过期或断章取义作干扰。"
+        },
+        "biotech-society": {
+          "title": "社会 · 生物技术产品的比较与风险判断",
+          "scope": {
+            "text": "综合科目 · 社会 4／生物技术及社会判断。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "WHO 介绍基因改造食品的安全评价时，列出毒性、致敏性、营养成分变化等不同评估维度，并说明评估按产品个案进行。",
+              "source": "who-gm"
+            }
+          ],
+          "design": "给虚构的监管摘要或对照结果，问哪条证据支持指定评价维度，避免把单项结果推广到所有产品。"
+        },
+        "rights-and-cooperation": {
+          "title": "社会 · 平等权、可持续发展与贫困指标",
+          "scope": {
+            "text": "综合科目 · 社会 5／人权、民族、贫困、可持续发展、国际合作。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "《世界人权宣言》第 2 条适用于每个人，不因种族、语言、宗教等区别而失去这些权利。",
+              "source": "udhr"
+            },
+            {
+              "text": "联合国 2030 议程的目标 1 涉及消除各种贫困，目标 10 涉及国家内部与国家间的不平等，目标 17 涉及伙伴关系与实施手段。",
+              "source": "un-sdgs"
+            }
+          ],
+          "design": "给社区资源或不同群体同口径指标，用公约或发展目标摘要判断是否关涉平等、贫困或合作。干扰可把全国平均等同每组改善。"
+        },
+        "map-scale-gis": {
+          "title": "地理 · 比例尺、投影与空间叠置",
+          "scope": {
+            "text": "综合科目 · 地理 1／地球仪、地图、距离、方位、GIS。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "GIS 将带地理位置的数据联系到地图，可叠置并比较多个图层；同一区域的分析应核实各层的坐标参考、时间与单位。",
+              "source": "usgs-gis"
+            },
+            {
+              "text": "地图比例尺是图上距离与地面距离之比。",
+              "source": "usgs-maps"
+            },
+            {
+              "text": "投影把曲面转到平面会产生不同类型的变形。",
+              "source": "usgs-projections"
+            }
+          ],
+          "design": "给比例、方向标和两个图层或表格，判断实际距离、方向或空间交集。可让干扰项换错单位、方位或把投影面积认成真实等积。"
+        },
+        "climate-regions": {
+          "title": "地理 · 气候图、自然带与土壤形成",
+          "scope": {
+            "text": "综合科目 · 地理 1／气候、植被与土壤。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "气候用多年观测的分布和平均描述；月气温、降水水平及季节性可帮助区分气候状况。",
+              "source": "noaa-climate"
+            },
+            {
+              "text": "土壤受母质、气候、生物、地形和时间共同影响，植被分布与水热条件有关。",
+              "source": "nrcs-soil"
+            }
+          ],
+          "design": "用月度气候图及两地植被、土壤材料判断水热限制或半球季节。以单次天气代替气候，或凭降雨总量忽略季节性作干扰。"
+        },
+        "landforms": {
+          "title": "地理 · 河流地貌与板块边界",
+          "scope": {
+            "text": "综合科目 · 地理 1／地形。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "板块可相互分离、汇聚或横向错动；俯冲带常见海沟并可伴有火山活动。",
+              "source": "usgs-plates"
+            },
+            {
+              "text": "河流的侵蚀、搬运与沉积可改变地表，沉积物沉积与水流搬运能力有关。",
+              "source": "usgs-rivers"
+            }
+          ],
+          "design": "以地形剖面、震源分布或河流断面问对应过程。干扰可把沉积解释成侵蚀，或把横向错动当作俯冲。"
+        },
+        "culture-settlement": {
+          "title": "地理 · 聚落、文化景观与城市化",
+          "scope": {
+            "text": "综合科目 · 地理 1／生活、文化、宗教、村落与城市。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "城市化指标可指城镇人口占总人口的比例，城市人口增加与城镇人口占比上升是两个可分别检验的量，各国城乡划分不同。",
+              "source": "un-urban"
+            },
+            {
+              "text": "文化景观体现人与自然环境长期相互作用，有些景观还与宗教或文化意义相联系。",
+              "source": "unesco-culture"
+            }
+          ],
+          "design": "用同口径聚落人口表、土地利用图或一处节庆及景观材料，辨别聚落类型与文化景观线索。避免凭宗教标签概括所有居民。"
+        },
+        "industry-transport": {
+          "title": "地理 · 产业区位、运输与通信",
+          "scope": {
+            "text": "综合科目 · 地理 1／资源、产业、交通与通信。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "运输与通信成本会影响生产阶段的区位和跨境联系；产业链图可区分资源来源、加工和消费地。",
+              "source": "worldbank-gvc"
+            },
+            {
+              "text": "ITU 的互联网使用指标衡量使用者，覆盖指标衡量在网络服务范围内的人口，两者分母与所测现象需区分。",
+              "source": "itu-digital"
+            }
+          ],
+          "design": "给港口、工厂、消费地与运输耗时表，或给地区通信指标，按材料判断区位或网络差距。可把有覆盖等同实际使用。"
+        },
+        "japan-geography-risk": {
+          "title": "地理 · 日本自然环境、灾害暴露与防灾",
+          "scope": {
+            "text": "综合科目 · 地理 1／全球课题、日本国土与环境、防灾。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本多地的冬季季风使日本海一侧降雪较多，山地会影响迎风与背风侧降水。",
+              "source": "jma-japan"
+            },
+            {
+              "text": "灾害风险由致灾因子、暴露、脆弱性和应对能力共同决定。",
+              "source": "undrr-risk"
+            }
+          ],
+          "design": "给沿海或山麓剖面、地形与避险图，比较降水、暴露或风险。可把危险性较高直接推为损失一定较大，忽略人口或防护。"
+        },
+        "regional-geography": {
+          "title": "地理 · 区域比较与地理资料口径",
+          "scope": {
+            "text": "综合科目 · 地理 2／世界诸地区的地志。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "联合国 M49 按统计目的将国家和地区归入区域及次区域。",
+              "source": "un-regions"
+            },
+            {
+              "text": "人口密度按人口与陆地面积计算。",
+              "source": "worldbank-indicators"
+            },
+            {
+              "text": "城镇化可按城镇人口占总人口的比重比较；各指标的统计口径和参考年需一致。",
+              "source": "worldbank-urban"
+            }
+          ],
+          "design": "可轮换亚洲、欧洲、非洲、美洲与大洋洲的原创区域材料，给经纬、地形、气候、产业或人口线索进行同口径比较。干扰项可将地区平均套到个别国家，或用面积总量推人口密度。"
+        },
+        "west-asia-empires": {
+          "title": "历史 · 奥斯曼帝国的改革与版图变化",
+          "scope": {
+            "text": "综合科目 · 历史 1／西亚的变迁。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "19 世纪奥斯曼帝国推行坦齐马特改革。",
+              "source": "wh-ottoman"
+            },
+            {
+              "text": "第一次世界大战后奥斯曼帝国解体，1923 年《洛桑条约》是独立土耳其的战后安排。",
+              "source": "wh-interwar"
+            }
+          ],
+          "design": "给改革敕令摘要和疆域时间线，区分帝国内部改革与帝国解体后的制度；可把两阶段倒置。"
+        },
+        "american-independence": {
+          "title": "历史 · 北美独立宣言与建国文献",
+          "scope": {
+            "text": "综合科目 · 历史 1／美利坚合众国独立。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1776 年独立宣言宣布殖民地成为独立的州，主张政府正当权力来自被统治者同意；宣言与后来制定的联邦宪法是不同文献。",
+              "source": "us-independence"
+            }
+          ],
+          "design": "给改写文献的目的、对象及时间信息，让学生识别宣布独立或建立政府制度的文本。以将独立宣言读为宪法结构条款作干扰。"
+        },
+        "french-revolution": {
+          "title": "历史 · 法国革命与权利宣言",
+          "scope": {
+            "text": "综合科目 · 历史 1／法国革命。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1789 年《人权和公民权宣言》主张人在权利上生而且始终自由平等，国家主权的根源在于国民。",
+              "source": "fr-rights"
+            }
+          ],
+          "design": "给旧等级特权与革命宣言的节录式摘要，问原则怎样改变政治正当性。可把法律平等读作财产结果必须相等。"
+        },
+        "vienna-order": {
+          "title": "历史 · 拿破仑战争后的维也纳体系",
+          "scope": {
+            "text": "综合科目 · 历史 1／维也纳体系的成立。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "拿破仑战争后列强在维也纳讨论边界和欧洲秩序的安排，1815 年的英国议会记录讨论了领土与如何维持欧洲均势。",
+              "source": "uk-vienna"
+            }
+          ],
+          "design": "用两张战前战后简图或外交记录，判断是哪场战后的均势安排；可把维也纳与凡尔赛和会的时间和目的混同。"
+        },
+        "europe-unification": {
+          "title": "历史 · 意大利与德国的统一",
+          "scope": {
+            "text": "综合科目 · 历史 1／欧洲重组。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "意大利王国在 1861 年宣告成立，罗马及原教皇国领土在 1871 年之前或当年并入。",
+              "source": "frus-italy"
+            },
+            {
+              "text": "1871 年德意志帝国宣告成立，普鲁士在统一进程中居主导。",
+              "source": "frus-germany"
+            }
+          ],
+          "design": "给多国统一过程的地图或分阶段事件表，判断国家形成与领土纳入之间的关系。可交换领导国或把各阶段当同日完成。"
+        },
+        "latin-america": {
+          "title": "历史 · 拉丁美洲独立与门罗宣言",
+          "scope": {
+            "text": "综合科目 · 历史 1／中南美洲的发展。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "19 世纪初拉丁美洲多国脱离欧洲殖民统治；美国 1823 年门罗宣言反对欧洲再殖民与干涉美洲事务。",
+              "source": "us-monroe"
+            }
+          ],
+          "design": "给殖民地与新国家时间线、贸易或外交文本，判断独立与声明的先后及对象。可把美国表态当成独立的直接法律文件。"
+        },
+        "imperialism-colonies": {
+          "title": "历史 · 帝国主义、殖民与势力范围",
+          "scope": {
+            "text": "综合科目 · 历史 1／帝国主义与殖民地化。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "19 世纪后期欧洲列强争夺非洲殖民地；柏林会议建立列强主张和贸易的一些安排，殖民控制的形式和实施时间各地不同。",
+              "source": "wh-imperialism"
+            }
+          ],
+          "design": "给分期地图和一段通知或贸易材料，辨认直接统治、贸易安排或主张。可把列强会议的程序当成全部地区同日改界。"
+        },
+        "asia-meiji": {
+          "title": "历史 · 东亚开港、明治维新与国家转型",
+          "scope": {
+            "text": "综合科目 · 历史 1／亚洲的变动与日本。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1854 年日美《神奈川条约》开启日本港口对美船补给等安排，1858 年《哈里斯条约》进一步扩大通商。",
+              "source": "us-japan-opening"
+            },
+            {
+              "text": "明治政府发端后实施废藩置县，把藩的统治纳入中央行政体系。",
+              "source": "ndl-meiji"
+            }
+          ],
+          "design": "用港口条约、领地行政或教育时间线，区分被迫对外开放与国内中央集权。可把两种制度变动的作用错配。"
+        },
+        "wwi-russia": {
+          "title": "历史 · 第一次世界大战中的俄国革命",
+          "scope": {
+            "text": "综合科目 · 历史 2／一战与俄罗斯革命。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "第一次世界大战期间，1917 年俄国先有沙皇退位与临时政府，后来布尔什维克掌权。新政府随后签订《布列斯特-立托夫斯克条约》退出战争。",
+              "source": "wh-wwi"
+            }
+          ],
+          "design": "给不同阶段的政府、战争政策与社会诉求，考哪项变化发生在另一事件之后。可把两个革命阶段的执政主体互换。"
+        },
+        "versailles-interwar": {
+          "title": "历史 · 凡尔赛体系、赔款与战间期资本流",
+          "scope": {
+            "text": "综合科目 · 历史 2／凡尔赛体系、欧洲停滞与美国繁荣。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "道威斯计划在 1920 年代重订德国赔款安排，私人美国贷款向德国流入，德国支付赔款与欧洲战债偿还相互联系。",
+              "source": "fed-interwar"
+            }
+          ],
+          "design": "给赔款、债务与贷款箭头，辨认资金流向与依赖，或解释信用收缩为什么可能冲击欧洲。干扰把德国赔款直接当美国对德贷款。"
+        },
+        "interwar-asia-africa": {
+          "title": "历史 · 战间民族运动与托管安排",
+          "scope": {
+            "text": "综合科目 · 历史 2／两战间亚洲、非洲变迁。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "国联盟约第 22 条规定由受任国对部分原属战败国的领土实行委任统治。",
+              "source": "un-league-mandates"
+            },
+            {
+              "text": "战间期亚洲及非洲多地的民族主义运动针对殖民统治，印度不合作运动与独立后的建国属于不同阶段。",
+              "source": "wh-interwar"
+            }
+          ],
+          "design": "给委任统治图和政治运动记录，分辨国际安排、地方反殖自主行动和正式独立。用把委任视为本地立即独立作干扰。"
+        },
+        "depression-wwii": {
+          "title": "历史 · 大萧条、保护主义与二战前的变化",
+          "scope": {
+            "text": "综合科目 · 历史 2／大萧条与第二次世界大战。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "大萧条时期世界产出、贸易收缩，部分国家提高贸易壁垒；经济危机及对策在各国有不同政治后果。",
+              "source": "us-depression"
+            },
+            {
+              "text": "1939 年德国入侵波兰后英法对德宣战是欧洲战争爆发的标志之一。",
+              "source": "wh-wwii"
+            }
+          ],
+          "design": "给贸易或生产指数、政策及战争时间线，以证据辨别危机应对、因果边界和冲突节点。可直接用单项经济数据断定战争的唯一原因作干扰。"
+        },
+        "decolonization": {
+          "title": "历史 · 去殖民化与不结盟",
+          "scope": {
+            "text": "综合科目 · 历史 2／亚洲、非洲独立和第三世界的抬头。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1960 年联合国大会第 1514 号决议强调殖民地人民有自决权。",
+              "source": "un-decolonization"
+            },
+            {
+              "text": "1955 年万隆会议由亚非国家参加，讨论反殖民及合作；不结盟运动后来组织化，有其自身会议和成员。",
+              "source": "us-bandung"
+            }
+          ],
+          "design": "给战后声明或会议成员图，判断某诉求是自决、去殖民还是不加入阵营。可把亚非会议当成有共同防卫条款的军事同盟。"
+        },
+        "cold-war-recovery": {
+          "title": "历史 · 冷战与战后复兴的政策工具",
+          "scope": {
+            "text": "综合科目 · 历史 2／冷战、欧洲及日本经济复兴。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "美国 1948 年欧洲复兴计划为参与的欧洲国家提供经济援助。",
+              "source": "us-marshall"
+            },
+            {
+              "text": "战后日本也经历经济恢复与后来高速增长；经济复兴按地区有不同制度和路径。",
+              "source": "meti-history"
+            },
+            {
+              "text": "北约条约第 5 条规定集体防御，针对的义务与经济复兴援助不同。",
+              "source": "nato-treaty"
+            }
+          ],
+          "design": "给援助、重建计划和联盟文书，分别判断支持经济恢复及集体防御的作用。干扰项可将马歇尔计划的地区或政策手段套到日本。"
+        },
+        "oil-crises": {
+          "title": "历史 · 石油危机与进口国调整",
+          "scope": {
+            "text": "综合科目 · 历史 2／石油危机。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1970 年代石油危机后，日本推进节能并降低对石油的依赖，调整能源来源。",
+              "source": "energy-japan"
+            }
+          ],
+          "design": "给危机前后能源构成、用能强度或产业反应，判断哪类调整降低冲击暴露。可把石油占比下降直接等同能源总消费下降。"
+        },
+        "post-cold-war": {
+          "title": "历史 · 冷战后的制度变动与地区冲突",
+          "scope": {
+            "text": "综合科目 · 历史 3／冷战后的全球化、民族及地区冲突。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "1989 年柏林墙开放与 1991 年苏联解体是冷战结束进程中的不同事件。",
+              "source": "us-coldwar-end"
+            },
+            {
+              "text": "联合国安理会于 1993 年设立前南斯拉夫问题国际刑事法庭，针对自 1991 年以来的严重违法行为。",
+              "source": "un-icty"
+            },
+            {
+              "text": "冷战后时期生产跨境分工深化可通过中间品跨境流动和价值链参与来观察。",
+              "source": "worldbank-gvc"
+            }
+          ],
+          "design": "给经济联系图、分期事件和机构文件，分别判断全球化指标与冲突应对。可把冷战结束等同所有地区冲突终止。"
+        },
+        "japan-current-economy": {
+          "title": "经济 · 日本经济近况的读数与版本",
+          "scope": {
+            "text": "综合科目 · 经济 8／日本经济现状的官方统计。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本内阁府季度 GDP 表区分名义与实际值，季调后环比与年率化变化另列，首次速報与后续修订可有差异。",
+              "source": "japan-quarterly-gdp"
+            }
+          ],
+          "design": "从明确日期的同一版官方表选取实际与名义、季度环比或年率等列，让学生判断哪种说法有相应证据。用把首次速報当终值或混读环比和年率作干扰。"
+        },
+        "regional-asian-basins": {
+          "title": "地理 · 亚洲山地与跨境水系",
+          "scope": {
+            "text": "综合科目 · 地理 2／亚洲地志：山地与跨境河川。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "兴都库什—喜马拉雅山地是亚洲多条主要河流的源区，印度河、恒河—布拉马普特拉水系及湄公河等流域连结不同的上下游地区。",
+              "source": "regional-asian-rivers"
+            }
+          ],
+          "design": "给河网、坡度与下游聚落分布资料，比对哪个流域联系上下游、何处同属一水系；以政治边界代替分水岭作干扰。"
+        },
+        "regional-rhine-basin": {
+          "title": "地理 · 莱茵河流域与区域联系",
+          "scope": {
+            "text": "综合科目 · 地理 2／欧洲地志：跨境水系与低地。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "莱茵河从阿尔卑斯山地流向北海，连接多个欧洲国家；跨境流域的防洪与生态治理需要多地协调。",
+              "source": "regional-rhine"
+            }
+          ],
+          "design": "给河口、国家边界、水位时间序列或生态区资料，按水流方向判断联系。可以误把直线距离最近的地区当作水流首先经过之处。"
+        },
+        "regional-australia-climate": {
+          "title": "地理 · 澳大利亚的气候差异",
+          "scope": {
+            "text": "综合科目 · 地理 2／大洋洲地志：澳大利亚气候区。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "澳大利亚气象局的气候分类体现北部热带、内陆广大干旱区域和南部部分温带地区的差异。",
+              "source": "regional-australia"
+            }
+          ],
+          "design": "给不同位置的月温和雨量资料，比较水热或判断同一月份的季节；以把同一纬度带的降水一概视作相同作干扰。"
+        },
+        "regional-andes": {
+          "title": "地理 · 安第斯山与南美洲西岸的板块",
+          "scope": {
+            "text": "综合科目 · 地理 2／美洲地志：南美洲安第斯山地。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "纳斯卡板块在南美洲西侧向南美洲板块下俯冲，安第斯地区的山地和地震分布可结合这一板块边界解释。",
+              "source": "regional-nazca"
+            }
+          ],
+          "design": "给地区剖面、震源深度或海陆边界示意，识别俯冲与山地的空间对应。可误判为大陆板块向海底板块下俯冲。"
+        },
+        "regional-sahel-climate": {
+          "title": "地理 · 萨赫勒的雨季、农业与牧业",
+          "scope": {
+            "text": "综合科目 · 地理 2／非洲地志：萨赫勒水热与生计。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "萨赫勒农牧生产与降水量及短雨季有关，降水的季节性与年际变化影响雨养农业和放牧条件。",
+              "source": "regional-sahel"
+            }
+          ],
+          "design": "给两地雨量和作息记录或年际产量图，比较哪个变化更直接限制季节劳动。可把一年中的雨量平均分配至各月。"
+        },
+        "china-treaty-ports": {
+          "title": "历史 · 鸦片战争与中国通商口岸",
+          "scope": {
+            "text": "综合科目 · 历史 1／亚洲的变动：清朝开港。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "第一次鸦片战争后《南京条约》开放通商口岸，并将香港岛割让给英国。其后其他国家也同清政府签订通商条约。",
+              "source": "china-treaty-ports"
+            }
+          ],
+          "design": "给条约的时间、缔约者与口岸图，判断贸易开放、领土变更或条约的先后。以把所有通商港口等同领土割让作干扰。"
+        },
+        "japan-fisheries-trends": {
+          "title": "经济 · 日本渔业捕捞与养殖",
+          "scope": {
+            "text": "综合科目 · 经济 9／日本农林水产业中的水产生产。",
+            "source": "jasso-general"
+          },
+          "facts": [
+            {
+              "text": "日本水产统计分别记录海面捕捞、海面养殖以及内水面捕捞和养殖等类别。在同一期间与单位下可合计互斥类别，产量和产值需用相应列判断。",
+              "source": "japan-fisheries"
+            }
+          ],
+          "design": "用同口径生产表要求判断捕捞下降时是否一定总量下降，或判断份额变化。可把养殖产量误作捕捞或从产量直接推出产值。"
+        }
+      },
+      "catalog_note": "大纲分为政治・经济・社会、地理、历史三部分。综合科目 80 分钟，0–200 分。练习目录收录 76 个有事实出处的考点。",
+      "catalog_sources": [
+        "jasso-general",
+        "jasso-subject"
+      ]
+    },
+    "science": {
+      "title": "理科",
+      "scope": {
+        "text": "按院校要求从物理、化学、生物中选两科，整科共 80 分钟，分数范围 0–200。",
+        "source": "jasso-subject"
+      },
+      "topics": {
+        "physics": {
+          "title": "物理",
+          "scope": {
+            "text": "涉及力学、热、波、电磁学及原子物理。",
+            "source": "jasso-phy"
+          },
+          "facts": [],
+          "design": "按材料选相应的 physics- 开头的子条目，取得条件、单位或图表关系后再拟题。"
+        },
+        "chemistry": {
+          "title": "化学",
+          "scope": {
+            "text": "包括物质构成、状态和变化、无机及有机物质等高中化学内容。",
+            "source": "jasso-chem"
+          },
+          "facts": [],
+          "design": "按材料选相应的 chem- 开头的子条目，取得条件、单位或图表关系后再拟题。"
+        },
+        "biology": {
+          "title": "生物",
+          "scope": {
+            "text": "包括演化、代谢、体内环境、动植物反应、生态与环境等。",
+            "source": "jasso-bio"
+          },
+          "facts": [],
+          "design": "按材料选相应的 bio- 开头的子条目，取得条件、单位或图表关系后再拟题。"
+        },
+        "physics-motion": {
+          "title": "物理 · 运动图像与抛体",
+          "scope": {
+            "text": "物理 I.1(1)／位移、速度、加速度、相对运动、自由落体及抛射。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "位置—时间图的斜率是速度，速度—时间图的有向面积是位移。",
+              "source": "p1-3"
+            },
+            {
+              "text": "相对速度按矢量相减。忽略空气阻力且重力均匀时，抛体水平速度不变，竖直加速度为向下的 g。",
+              "source": "p1-4"
+            }
+          ],
+          "design": "换用电梯、移动传送带、水平或斜向抛体材料，给参考系、方向和单位。可把路程当有向位移，或把水平速度视为受重力改变。"
+        },
+        "physics-force": {
+          "title": "物理 · 受力、摩擦与加速度",
+          "scope": {
+            "text": "物理 I.1(2)(3)(5)(6)／各类力、平衡、牛顿定律、摩擦与阻力、单位与量纲。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "在惯性系中合外力为 m a，N＝kg·m/s²；作用与反作用施加于不同物体。弹簧在弹性限度内的恢复力与位移成正比。",
+              "source": "p1-5"
+            },
+            {
+              "text": "静摩擦随平衡需要改变，上限为 μsN，滑动摩擦可用 μkN 近似；下落终端速度处合力为零。",
+              "source": "p1-6"
+            },
+            {
+              "text": "静止流体压力随深度增加，浮力等于所排流体重量。",
+              "source": "p1-14"
+            }
+          ],
+          "design": "给受力图或不同速度下的阻力表，判断对象、方向、平衡或加速度；可把作用反作用画在同一物体上，或把任意静摩擦都设为上限。"
+        },
+        "physics-torque": {
+          "title": "物理 · 刚体平衡与重心",
+          "scope": {
+            "text": "物理 I.1(4)／刚体的力矩、偶力、合力、重心和平衡。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "静力平衡要求合力与对任一点的合力矩同时为零；力矩大小为力乘力臂，单位 N·m。大小相等方向相反而作用线不同的两力构成偶力。",
+              "source": "p1-12"
+            }
+          ],
+          "design": "可用悬杆、支座或配重图，判断保持平衡所需的力或重心位置。干扰项可用斜杆实际长度替代垂直力臂。"
+        },
+        "physics-work": {
+          "title": "物理 · 功与机械能",
+          "scope": {
+            "text": "物理 I.2(1)–(3)／功、功率、动能、重力和弹性势能、机械能守恒。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "恒定力做功 W＝F s cosθ，平均功率为功除以时间；合力做功等于动能改变量。",
+              "source": "p1-7"
+            },
+            {
+              "text": "近地重力势能变化为 mgΔh，线性弹簧从自然长至伸缩量 x 的势能为 kx²/2；仅保守力做功时机械能守恒。",
+              "source": "p1-8"
+            }
+          ],
+          "design": "用斜轨、起重、弹簧或滑块比较能量、速度或功率；明确外力、损耗与零势参考面。可误把支持力或所有摩擦都计作增加动能。"
+        },
+        "physics-collisions": {
+          "title": "物理 · 动量守恒与碰撞能量",
+          "scope": {
+            "text": "物理 I.2(4)(5)／动量、冲量、分裂与合体、弹性与非弹性碰撞、恢复系数。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "冲量等于动量变化；系统总外冲量可忽略时，总动量守恒。弹性碰撞还守恒总动能，完全非弹性碰撞后物体共速。",
+              "source": "p1-9"
+            },
+            {
+              "text": "沿碰撞线的恢复系数为分离相对速率与接近相对速率之比。",
+              "source": "phys-restitution"
+            }
+          ],
+          "design": "用小车缓冲、粘合或反冲的速度记录比较动量与动能；明确研究系统与方向。可将动量守恒错当每个物体速度不变。"
+        },
+        "physics-circular": {
+          "title": "物理 · 圆周运动与参考系",
+          "scope": {
+            "text": "物理 I.3(1)(2)／角速度、周期、向心加速度、非匀速圆周与惯性力。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "圆周运动的径向加速度大小为 v²/r；转速变化还产生切向加速度。匀速时 ω＝2π/T，v＝rω；在旋转参考系描述时可引入离心惯性力。",
+              "source": "p1-6"
+            }
+          ],
+          "design": "换用转盘、车辆弯道或竖直圆轨道，给速度、半径及观察者位置。把向心力视为新增一种力或忘记切向分量可作干扰。"
+        },
+        "physics-oscillation": {
+          "title": "物理 · 简谐运动的周期与相位",
+          "scope": {
+            "text": "物理 I.3(3)／简谐振动、相位、弹簧与摆、能量。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "简谐位移满足 a＝－ω²x，周期 T＝2π/ω；理想弹簧振子 T＝2π√(m/k)，小振幅单摆近似 T＝2π√(L/g)。无阻尼时总机械能恒定，平衡位置速率最大。",
+              "source": "p1-15"
+            }
+          ],
+          "design": "用相位图、单摆数据或弹簧振子比较周期、过零时的速度或势能。可混淆振幅与周期，或把加速度最大处当速度最大处。"
+        },
+        "physics-gravity": {
+          "title": "物理 · 引力与轨道",
+          "scope": {
+            "text": "物理 I.3(4)／万有引力、开普勒定律、引力势能及轨道能量。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "球对称天体外的引力为 GMm/r²，取无穷远为零时势能为－GMm/r。椭圆轨道在相等时间扫过相等面积；绕同一中心体时 T² 与半长轴的三次方成正比。",
+              "source": "p1-13"
+            }
+          ],
+          "design": "用轨道位置或两个卫星的半径与周期资料比较速度或能量；把高度误当地心距离，或把线速度视作始终不变可作干扰。"
+        },
+        "physics-calorimetry": {
+          "title": "物理 · 量热与相变",
+          "scope": {
+            "text": "物理 II.1(1)(2)／温度、热平衡、比热、物态变化、潜热与热膨胀。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "无相变且比热近似恒定时 Q＝mcΔT，相变热量为 mL。绝热混合中各物体交换热量代数和为零。小温差内线膨胀可近似 ΔL＝αL₀ΔT。",
+              "source": "p2-1"
+            }
+          ],
+          "design": "给加热曲线、热交换或材料长度数据，选取对应区段和单位。可把相变平台读为没有吸热，或把热容量与比热混淆。"
+        },
+        "physics-thermal-laws": {
+          "title": "物理 · 热力学能量账与热机效率",
+          "scope": {
+            "text": "物理 II.1(3)／第一与第二定律、不可逆过程、热机效率。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "取吸热、系统对外做功为正时，ΔU＝Q－W；压强—体积图中准静态过程的功为沿路径的积分。",
+              "source": "p2-3"
+            },
+            {
+              "text": "热机效率为净输出功除以从高温热源吸收的热量；两热源间可逆热机的效率上限为 1－Tc/Th，温度用 K。",
+              "source": "p2-4"
+            }
+          ],
+          "design": "用循环图、能量流或不同热源组合，让学生判断净功、效率或自发过程；功热符号翻转、摄氏温度直接相除可作干扰。"
+        },
+        "physics-gases": {
+          "title": "物理 · 理想气体状态图与内能",
+          "scope": {
+            "text": "物理 II.2(1)–(3)／理想气体、分子运动、单原子及双原子、四种过程与摩尔比热。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "理想气体满足 pV＝nRT，分子平均平动动能随绝对温度成正比；单原子理想气体的内能为 3nRT/2。",
+              "source": "p2-2"
+            },
+            {
+              "text": "若分子转动充分参与而振动可忽略，双原子理想气体的定容摩尔热容约为 5R/2；单原子理想气体为 3R/2。对理想气体，定压摩尔热容与定容摩尔热容之差为 R。",
+              "source": "openstax-gas-heat-capacity"
+            },
+            {
+              "text": "给定量的理想气体等压时 p 恒定，体积与绝对温度成正比。准静态等压时，以气体对外做功为正，体积功 W＝p(V₂－V₁)。等容过程体积功为零，理想气体等温时内能不变，绝热过程的 Q＝0。",
+              "source": "openstax-gas-processes"
+            }
+          ],
+          "design": "可给同一气体的压强—体积图或温压数据，判断四种过程，并按给定正负约定计算做功和热量。干扰项可用等压等于等容、等温等于绝热，或把定压热容用于等容过程。"
+        },
+        "physics-waves": {
+          "title": "物理 · 波图中的周期、波长与相位",
+          "scope": {
+            "text": "物理 III.1(1)(2)／横纵波、波形、相位、波速、能量。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "周期波 v＝fλ 且 T＝1/f。空间图上相邻同相点相隔一波长；时间图中相邻同相时刻相隔一周期。横波振动垂直传播方向，纵波振动平行传播方向。",
+              "source": "p1-16"
+            }
+          ],
+          "design": "在同一场景给空间波形或固定点记录，比较相位、传播方向和波速；可把两张图横轴单位互换。"
+        },
+        "physics-superposition": {
+          "title": "物理 · 波叠加与传播边界",
+          "scope": {
+            "text": "物理 III.1(3)／叠加、干涉、驻波、惠更斯原理、反射折射与衍射。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "线性波叠加时位移逐点相加；同频反向波可形成有波节、波腹的驻波，相邻波节相距 λ/2。",
+              "source": "p1-16"
+            },
+            {
+              "text": "惠更斯原理把波阵面各点当次级波源，用以解释反射、折射；开口宽度与波长相近时衍射显著。",
+              "source": "p3-1"
+            }
+          ],
+          "design": "给双波源路径差、驻波图或水波跨界图，让学生判断强弱或传播；可把相邻两波节距离误写为一波长。"
+        },
+        "physics-sound": {
+          "title": "物理 · 声波的共鸣、拍频与多普勒",
+          "scope": {
+            "text": "物理 III.2(1)–(3)／声传播、拍、弦和气柱、共振与多普勒效应。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "近频两音拍频为频率差的绝对值；弦与气柱的谐波取决于端点条件，闭管的一端为空气位移节。声源或听者相对介质运动会改变听到的频率；迎近时通常升高。",
+              "source": "p1-17"
+            },
+            {
+              "text": "忽略管口修正时，两端开口管的基频为 v/(2L)，一端闭口管的基频为 v/(4L)，后一种理想管只有基频的奇数倍谐波。v 为声速，L 为管长。",
+              "source": "openstax-sound-modes"
+            }
+          ],
+          "design": "换用弦长、管长、拍频表或单向声源图；先写明开闭端或运动相对介质。把响度变化当频率变化、混淆两种移动主体可作干扰。"
+        },
+        "physics-optics": {
+          "title": "物理 · 光线、成像与临界角",
+          "scope": {
+            "text": "物理 III.3(1)(2)／光谱、分散、偏振、散射、反射、折射、全反射、透镜与球面镜。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "折射满足 n₁sinθ₁＝n₂sinθ₂；光从高折射率入低折射率且入射角大于临界角时发生全反射。分散源于折射率随波长而异，偏振区分电场振动方向。",
+              "source": "p3-1"
+            },
+            {
+              "text": "近轴薄透镜或球面镜用 1/f＝1/dₒ＋1/dᵢ，须在全题使用同一符号约定。",
+              "source": "p3-2"
+            },
+            {
+              "text": "散射体尺度远小于光的波长且适用瑞利模型时，散射随波长增大而减弱。",
+              "source": "nasa-rayleigh"
+            }
+          ],
+          "design": "用光路图、不同颜色折射数据或焦距成像表；说明角度从法线量起和实虚像约定。用把入射角从界面量起或反向全反射作干扰。"
+        },
+        "physics-interference": {
+          "title": "物理 · 光程差与干涉条纹",
+          "scope": {
+            "text": "物理 III.3(3)／杨氏实验、衍射光栅、薄膜与空气层干涉。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "同相双缝的亮纹满足光程差为整数波长；薄膜反射须同时考虑往返光程和反射相位改变。",
+              "source": "p3-3"
+            },
+            {
+              "text": "正入射光栅极大满足 d sinθ＝mλ；有限孔径的衍射可限制分辨率。",
+              "source": "p3-4"
+            }
+          ],
+          "design": "给双缝、光栅或薄膜示意，变更几何、波长或界面条件，判断条纹间距或亮暗；以漏计反射相变或把缝数当缝距作干扰。"
+        },
+        "physics-electrostatics": {
+          "title": "物理 · 电场、电势与静电平衡",
+          "scope": {
+            "text": "物理 IV.1(1)–(4)／电荷、电场、电势、导体、静电感应、接地与极化。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "电荷守恒；点电荷间的库仑力与电荷量乘积成正比、与距离平方成反比，电场按矢量叠加。静电平衡导体内部电场为零；绝缘材料可发生极化。",
+              "source": "p2-5"
+            },
+            {
+              "text": "电势按标量叠加，电势差为每单位电荷的势能变化；等势面上移动电荷，静电力做功为零。",
+              "source": "p2-7"
+            }
+          ],
+          "design": "给点电荷布局、接地过程或等势线图，判力、场和电势。可把电势零当电场零，或把绝缘体极化当自由电荷整体迁移。"
+        },
+        "physics-capacitors": {
+          "title": "物理 · 电容存储与充放电",
+          "scope": {
+            "text": "物理 IV.1(5)及 IV.2(2)／电容、介质、能量、接法与含电容回路。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "C＝Q/V，理想平板填介质时 C 随介电常数增大；能量 U＝CV²/2。并联各支路电压相同，理想串联中各电容电荷量大小相同。",
+              "source": "p2-8"
+            },
+            {
+              "text": "理想直流 RC 充放电的时间常数为 RC，充分稳态下电容支路直流电流为零。",
+              "source": "p2-10"
+            }
+          ],
+          "design": "比较断开电源与保持接电时插入介质的结果，或读充放电图；把两种情况下固定的 Q 与 V 互换可作干扰。"
+        },
+        "physics-circuits": {
+          "title": "物理 · 直流电路与电学测量",
+          "scope": {
+            "text": "物理 IV.2(1)(2)／欧姆定律、电阻率、焦耳热、功率、直流连接、仪表、基尔霍夫与电池。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "均匀导线 R＝ρL/A，电阻率可随温度变化。欧姆元件 V＝IR，电功率 P＝IV。",
+              "source": "p2-9"
+            },
+            {
+              "text": "节点净电流为零，闭合回路电势降代数和为零。理想电流表串联、电压表并联；放电时有内阻电源端电压常写成 ε－Ir。",
+              "source": "p2-10"
+            }
+          ],
+          "design": "给等效电路或端电压—电流图，判断仪表、内阻或功率分配。可把各并联支路电流相等、或将开路电压视作通电端电压。"
+        },
+        "physics-semiconductors": {
+          "title": "物理 · 半导体与二极管",
+          "scope": {
+            "text": "物理 IV.2(3)／n 型、p 型、pn 结与二极管。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "n 型多数载流子是电子，p 型多数载流子是空穴；pn 结的正反偏导电情况不同，二极管可利用这一特性整流。",
+              "source": "p3-9"
+            }
+          ],
+          "design": "给二极管方向、电源极性或伏安曲线，让学生判断哪半周导通；以把空穴当正离子整体迁移、或认为两方向同样导通作干扰。"
+        },
+        "physics-magnetism": {
+          "title": "物理 · 磁场、安培力与带电粒子轨迹",
+          "scope": {
+            "text": "物理 IV.3(1)–(4)／磁场与磁性、磁通、电流磁场、导线受力、洛伦兹力与霍尔效应。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "磁场对电荷的力为 q v×B，对直导线为 I L×B；磁力与速度垂直时不改变速率，霍尔电压的方向可帮助判载流子符号。",
+              "source": "p2-11"
+            },
+            {
+              "text": "长直导线的场随距离增大而减小，方向用右手定则；同向平行电流相吸。均匀磁场穿过平面的磁通量是 B A cosθ（θ 对法线），介质磁性影响磁响应。",
+              "source": "p2-12"
+            }
+          ],
+          "design": "给电子入射轨迹、霍尔读数、螺线管或两导线图，判断场、力方向和变化。可把正电荷定则套到电子，或角度参考从法线改到平面。"
+        },
+        "physics-induction": {
+          "title": "物理 · 磁通变化和电磁感应",
+          "scope": {
+            "text": "物理 IV.4(1)(2)／法拉第、楞次、动生电动势、涡流、自感互感、变压器。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "线圈感应电动势由磁通变化率决定，电流的磁效应阻碍引起它的磁通变化。垂直切割理想匀强磁场时动生电动势可写 BLv。",
+              "source": "p2-13"
+            },
+            {
+              "text": "理想线圈储能 LI²/2；互感来自另一回路电流变化。",
+              "source": "p2-14"
+            },
+            {
+              "text": "理想变压器的交流电压比等于匝数比。",
+              "source": "p2-15"
+            },
+            {
+              "text": "块状导体内的磁通发生变化时能够形成闭合的涡电流；感应电流的磁效应阻碍相关磁通的变化，例如在涡流制动中反抗相对运动。",
+              "source": "openstax-eddy-currents"
+            }
+          ],
+          "design": "用线圈进入磁区、涡流制动、线圈邻近或变压器铭牌，判断方向或大小。静止恒定磁通、只比磁场强弱或把匝比倒置可作干扰。"
+        },
+        "physics-ac-em": {
+          "title": "物理 · 交流相位、有效值与电磁波",
+          "scope": {
+            "text": "物理 IV.4(3)–(5)／交流、RLC、共振、振荡及电磁波。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "正弦电流有效值为峰值除以 √2；电感电抗为 ωL，电容电抗为 1/(ωC)。理想串联 RLC 在两电抗相等处达到电流共振。",
+              "source": "p2-15"
+            },
+            {
+              "text": "真空电磁波传播速度 c＝fλ，频谱各段由频率或波长区分。",
+              "source": "p2-16"
+            }
+          ],
+          "design": "给相位图、频率扫描或波谱表，比较电流、功率或频谱。峰值当有效值、互换容抗与感抗的频率趋势可作干扰。"
+        },
+        "physics-quanta": {
+          "title": "物理 · 电子、光子与波粒二象性",
+          "scope": {
+            "text": "物理 V.1(1)(2)／电子、电荷与荷质比、光电效应、X 射线、康普顿、布拉格与物质波。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "光子能量 hf；光电效应中 Kmax＝hf－逸出功。康普顿散射改变光子波长；粒子德布罗意波长为 h/p。",
+              "source": "p3-6"
+            },
+            {
+              "text": "晶面间的相干散射满足布拉格条件 2d sinθ＝nλ；角度相对晶面。",
+              "source": "p3-4"
+            },
+            {
+              "text": "电子经电磁偏转可测电荷与质量之比，电子电荷大小为 e。",
+              "source": "p3-8"
+            }
+          ],
+          "design": "给遏止电压、电子束偏转或晶体衍射数据，判断斜率或阈值。用增加光强代替提高频率，或把质量较大单独当波长较短作干扰。"
+        },
+        "physics-atom": {
+          "title": "物理 · 氢能级、吸收与发射",
+          "scope": {
+            "text": "物理 V.2(1)／原子核、玻尔模型、氢谱与能级。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "玻尔模型对氢的束缚能级取 Eₙ＝－13.6 eV/n²；跃迁光子能量为能级差绝对值，从高到低发射、从低到高吸收。",
+              "source": "p3-8"
+            }
+          ],
+          "design": "给能级图、谱线与辐射方向，判断跃迁或比较波长。可把高能级的 n 与光子能量直接同向排序。"
+        },
+        "physics-nuclei": {
+          "title": "物理 · 放射衰变、质量亏损与粒子",
+          "scope": {
+            "text": "物理 V.2(2)(3)／同位素、原子质量、核衰变、半衰期、核反应、质能、基本力与粒子。",
+            "source": "jasso-phy"
+          },
+          "facts": [
+            {
+              "text": "同位素质子数相同而中子数不同；单一放射性核素经历 n 个半衰期后，剩余比例为 (1/2)ⁿ。静质量差 Δm 对应能量 Δmc²，核反应须按守恒量核对。",
+              "source": "p3-10"
+            },
+            {
+              "text": "夸克和轻子是粒子分类；强、弱、电磁和引力是四种基本相互作用。",
+              "source": "p3-11"
+            }
+          ],
+          "design": "用放射源衰变曲线、核素符号或相互作用分类资料，让学生核对半衰期、衰变前后守恒量或分类；以线性减量、把质量数当原子序数作干扰。"
+        },
+        "chem-mixtures": {
+          "title": "化学 · 物质分类与分离",
+          "scope": {
+            "text": "化学 I.1(1)–(3)／纯物质与混合物、分离提纯、元素与同素异形、焰色与沉淀、物态。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "混合物可按溶解性、沸点等物理性质差异分离，化合物含按固定比例结合的元素；同一元素可构成结构不同的单质。",
+              "source": "chem-1"
+            },
+            {
+              "text": "某些离子生成难溶沉淀的观察可用于辨识，需考察共存离子和可能干扰。",
+              "source": "chem-4"
+            },
+            {
+              "text": "特征发射谱来自能级跃迁，可用给定焰色或谱线对照辨识元素。",
+              "source": "chem-6"
+            }
+          ],
+          "design": "用模拟鉴定记录或分离流程，给温度、溶解性、谱线或沉淀对照。可把蒸馏当分解化合物，或把一种阳性信号当绝对唯一证据。"
+        },
+        "chem-atoms": {
+          "title": "化学 · 同位素与周期性质",
+          "scope": {
+            "text": "化学 I.2(1)(2)／原子结构、同位素、电子层、价电子和周期律。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "原子序数为质子数，质量数是质子数与中子数之和；同元素的同位素质子数相同。",
+              "source": "chem-2"
+            },
+            {
+              "text": "主族元素性质与价层电子有关，同周期从左到右原子半径通常减小，具体比较需区分原子和离子。",
+              "source": "chem-6"
+            }
+          ],
+          "design": "给核素、离子符号、电子排布或同周期数据做两类判定。把平均原子量当单一核素质量数或用离子电子数判元素可作干扰。"
+        },
+        "chem-bonding": {
+          "title": "化学 · 成键与结构性质",
+          "scope": {
+            "text": "化学 I.3(1)–(3)／离子、金属与共价键，配位键，电离能与电子亲和能，电解质、晶体及极性。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "离子固体由离子组成；离子可移动时熔体或含自由离子的水溶液导电。共价键共享电子，键的极性和分子的净极性须结合构型判断。",
+              "source": "chem-7"
+            },
+            {
+              "text": "金属晶体的离域电子支持导电，金属键的性质也与展性和延性有关。",
+              "source": "chem-10"
+            },
+            {
+              "text": "配位键形成时，配体给金属中心提供孤电子对。",
+              "source": "chem-19"
+            },
+            {
+              "text": "第一电离能是从基态气态中性原子移除第一个电子所需能量。电子亲和能涉及气态中性原子接受一个电子时的能量变化，数值的正负需依据题面所用的记号约定。",
+              "source": "openstax-periodic-properties"
+            }
+          ],
+          "design": "可用电子式、构型、晶体与导电实测表推断成键，比较熔体与固态。以有极性键必有极性分子或离子固态必导电作干扰。"
+        },
+        "chem-intermolecular": {
+          "title": "化学 · 分子间作用与宏观性质",
+          "scope": {
+            "text": "化学 I.3(4)(5)／分子间力、氢键与熔沸点、密度、溶解、导电导热。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "范德华作用包括色散力等，分子可极化程度影响色散力；氢与 N、O 或 F 以共价键相连时可能与另一电负性部位形成氢键。一定压强下，较强分子间作用通常提高同类分子的沸点。",
+              "source": "chem-10"
+            }
+          ],
+          "design": "给等质量级的化合物性质表或分子结构图，要求结合相互作用判断趋势。可把分子间作用当沸腾时断开的分子内部共价键。"
+        },
+        "chem-amount": {
+          "title": "化学 · 物质的量与化学式",
+          "scope": {
+            "text": "化学 I.4(1)(2)／摩尔、浓度、式量、分子式、实验式、Lewis 与结构式。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "物质的量 n＝m/M；摩尔浓度用 mol/L 溶液，质量摩尔浓度用 mol/kg 溶剂，质量百分比用溶质质量除以溶液质量。实验式给最简整数比，分子式是相应的整数倍。",
+              "source": "chem-3"
+            },
+            {
+              "text": "Lewis 式显示价电子与键连关系。",
+              "source": "chem-7"
+            }
+          ],
+          "design": "用配液记录、组成数据或不同结构表示，选择结论；质量摩尔浓度与摩尔浓度的分母混用可作干扰。"
+        },
+        "chem-stoichiometry": {
+          "title": "化学 · 配平、限量试剂与收率",
+          "scope": {
+            "text": "化学 II.1(1)／反应式与反应的量关系。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "配平反应式时各元素原子数与总电荷守恒；计量系数给物质的量比。限量反应物据可完成的反应量确定，收率为实际产量与理论产量之比。",
+              "source": "chem-4"
+            }
+          ],
+          "design": "用气体体积、质量差或物质的量表比较哪个先耗尽与剩余量。用原料质量较小者必为限量作干扰。"
+        },
+        "chem-acid-titration": {
+          "title": "化学 · 酸碱中和与滴定",
+          "scope": {
+            "text": "化学 II.1(2)／酸碱强弱、pH、中和反应、中和滴定与盐。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "pH＝－log₁₀(aH⁺)，稀溶液教学题中常以浓度的数值近似。中和当量点由计量关系决定；强酸强碱滴定在 25 ℃ 的当量点近 pH 7，弱酸强碱可高于 7。",
+              "source": "chem-14"
+            }
+          ],
+          "design": "给滴定曲线、指示剂变色范围或多质子计量式，分析当量点。干扰可把当量点都设为 7，或把体积相等当成反应物恰好耗尽。"
+        },
+        "chem-redox": {
+          "title": "化学 · 氧化还原与电子守恒",
+          "scope": {
+            "text": "化学 II.1(3)／氧化还原、氧化数、金属活泼性及氧化还原滴定。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "氧化失电子、还原得电子；氧化剂自身被还原。配平时电子供受相等，金属置换要结合物种及条件下的电势。",
+              "source": "chem-17"
+            },
+            {
+              "text": "氧化还原滴定在当量点按配平反应式的计量比计算。",
+              "source": "chem-4"
+            }
+          ],
+          "design": "给半反应表、金属置换记录或滴定终点，判断电子得失、物种和数量。以把电子失去者当作氧化剂作干扰。"
+        },
+        "chem-phase": {
+          "title": "化学 · 相图与蒸气压",
+          "scope": {
+            "text": "化学 II.2(1)／分子热运动、相图、蒸气压、熔沸点及潜热。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "一相区中相态由温度和压力共同决定；相界上两相平衡，三相点三相共存。液体的饱和蒸气压随温度上升而增大，等于外压时可沸腾，相变需吸收或放出潜热。",
+              "source": "chem-10"
+            },
+            {
+              "text": "气体分子速度具有分布，升高温度使平均动能提高。",
+              "source": "chem-9"
+            }
+          ],
+          "design": "给相图或加热数据，改变外压或温度判断跨过哪条线。干扰项可将沸点视为不随外压变化。"
+        },
+        "chem-gas-mixtures": {
+          "title": "化学 · 气体物质的量与分压",
+          "scope": {
+            "text": "化学 II.2(2)／理想及实际气体、分压和混合气体。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "理想气体满足 pV＝nRT，混合理想气体 p总＝Σpᵢ、pᵢ＝xᵢp总；高压或接近液化时实际气体的偏差可能显著。计算须用绝对温度、绝对压强和匹配的 R 单位。",
+              "source": "chem-9"
+            }
+          ],
+          "design": "以气体采集、组分图或两种条件下的 pV/nT 比较，要求扣除水蒸气或识别模型范围。质量分数代替摩尔分数可作干扰。"
+        },
+        "chem-solubility": {
+          "title": "化学 · 溶解平衡与沉淀",
+          "scope": {
+            "text": "化学 II.2(3)／饱和与过饱和、固体和气体溶解度、Ksp 与亨利定律。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "比较按化学式指数计算的离子积 Q 与 Ksp，Q 大于 Ksp 时有生成沉淀的趋势；比较时用混合后的浓度。",
+              "source": "chem-15"
+            },
+            {
+              "text": "一定温度、低浓度等条件适用亨利关系时，溶解气体浓度与其分压成正比；超出平衡浓度的过饱和体系可暂时存在。",
+              "source": "chem-11"
+            }
+          ],
+          "design": "给溶解度曲线、离子混合表或气体压力记录，判断析出、饱和或溶解量；可把溶液总体积或气体总压错作所需量。"
+        },
+        "chem-solutions-colloids": {
+          "title": "化学 · 溶液粒子数和胶体行为",
+          "scope": {
+            "text": "化学 II.2(4)／依数性、过冷、渗透、胶体散射、布朗运动、透析与电泳。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "理想稀溶液中，蒸气压下降、沸点升高、凝固点下降及渗透压的大小与溶质粒子数有关；胶体可产生光散射，粒子可见布朗运动，半透膜可用于分离大小不同的组分。",
+              "source": "chem-11"
+            },
+            {
+              "text": "带电粒子在电场中的迁移可用于电泳分离，方向与有效电荷有关。",
+              "source": "chem-electrophoresis"
+            },
+            {
+              "text": "液体降到平衡凝固点以下仍可暂时保持液态，称为过冷；晶核出现可触发凝固。",
+              "source": "harvard-supercooling"
+            },
+            {
+              "text": "膜只允许溶剂通过且初始无压力差时，溶剂通过渗透向溶质粒子浓度较高的一侧净移动。理想稀溶液可用 π＝iMRT 估算渗透压，i 为范特霍夫因子。",
+              "source": "openstax-colligative"
+            }
+          ],
+          "design": "对照相同溶质质量或相同有效粒子数的溶液，或给光束、膜和电场观察。以忽略解离、把光散射当成透膜证据作干扰。"
+        },
+        "chem-crystals": {
+          "title": "化学 · 晶胞占位与固体结构",
+          "scope": {
+            "text": "化学 II.2(5)／晶体、非晶、晶胞、体心立方、面心立方、六方最密及晶体类型。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "立方晶胞角上粒子计 1/8，面心计 1/2，体心计 1；常见体心和面心立方常规晶胞分别含 2、4 个等效粒子。晶体有长程有序，非晶固体没有同样周期性；面心立方和六方最密堆积的层序不同。",
+              "source": "chem-10"
+            }
+          ],
+          "design": "给晶胞示意、晶格参数或层序图，比较配位、密度或固体类型。把角上粒子每个都计 1 可作干扰。"
+        },
+        "chem-enthalpy": {
+          "title": "化学 · 反应焓与能量路径",
+          "scope": {
+            "text": "化学 II.3(1)／化学热效应、光、反应与生成焓、键能、赫斯定律。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "定压且仅有体积功时，系统热交换为焓变。反应逆写时 ΔH 变号，系数成倍时 ΔH 同倍，分步反应焓可加。",
+              "source": "chem-5"
+            },
+            {
+              "text": "以平均键能估算时，反应焓近似为断键所需能量之和减去成键释放能量之和。",
+              "source": "chem-7"
+            }
+          ],
+          "design": "给有相态标记的能量图、分步反应或键能表，要求用统一基准算反应焓。反向不变号、把断键当放能可作干扰。"
+        },
+        "chem-cells": {
+          "title": "化学 · 电池与电解的电极、电子和电量",
+          "scope": {
+            "text": "化学 II.3(2)(3)／电池、燃料电池、电解与精炼、法拉第定律。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "阳极氧化、阴极还原，原电池与电解池的电极符号不同。电解中 Q＝It，电子物质的量为 Q/F，再按半反应求产物或质量；丹尼尔电池以自发氧化还原供电。",
+              "source": "chem-17"
+            },
+            {
+              "text": "燃料电池在外部连续供给燃料和氧化剂时，把自发氧化还原反应的化学能转为电能。氢氧燃料电池的净反应产物是水。",
+              "source": "openstax-fuel-cells"
+            },
+            {
+              "text": "电解精炼铜时，粗铜接阳极而氧化溶解，铜离子在阴极被还原并沉积为铜。",
+              "source": "openstax-electrolysis-refining"
+            }
+          ],
+          "design": "用原电池示意或电解精炼质量记录，确定电子路径、电极或金属量。用阴极必为正极、直接把电子摩尔数当金属摩尔数作干扰。"
+        },
+        "chem-rates": {
+          "title": "化学 · 反应速率、温度与催化",
+          "scope": {
+            "text": "化学 II.3(4)／反应速率、速率常数与浓度、温度、催化、活化能。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "速率方程的级数由数据或机理确定；催化剂可改变反应路径与速率，不改变给定温度下的平衡常数。温度改变常通过速率常数影响反应速率。",
+              "source": "chem-12"
+            }
+          ],
+          "design": "给初速表、能量图或时间曲线，要求识别哪一变量变化及是否涉及平衡。以从总反应式直接读级数作干扰。"
+        },
+        "chem-equilibrium": {
+          "title": "化学 · 反应商和平衡方向",
+          "scope": {
+            "text": "化学 II.3(4)／可逆反应、平衡常数与移动。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "给定温度时用反应商 Q 与 K 比较。Q<K 时在所写反应方向上正向净反应，Q>K 时反向；平衡时正逆反应速率相等。纯固体通常不出现在平衡常数表达式中。",
+              "source": "chem-13"
+            }
+          ],
+          "design": "用反应前后的浓度、压缩气体或添加固体比较平衡方向。干扰可把平衡当反应停止，或把温度不变时的浓度扰动当 K 改变。"
+        },
+        "chem-buffers": {
+          "title": "化学 · 弱酸碱电离与缓冲",
+          "scope": {
+            "text": "化学 II.3(5)／电离度、水离子积、弱酸碱、盐水解与缓冲。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "25 ℃ 水的 Kw 约为 10⁻¹⁴。弱酸及其共轭碱在同一溶液中可形成缓冲；适用条件下 pH≈pKa＋log₁₀([A⁻]/[HA])。盐溶液的酸碱性取决于离子的水解行为。",
+              "source": "chem-14"
+            }
+          ],
+          "design": "用稀溶液初始浓度、加酸后的组分或水解例，判 pH 方向或是否缓冲。可用弱酸等同稀酸、把任意两种溶液配成缓冲作干扰。"
+        },
+        "chem-main-group": {
+          "title": "化学 · 主族元素的反应和用途",
+          "scope": {
+            "text": "化学 III.1(1)／主族第 1、2、13–18 族代表元素的单质、化合物、反应与用途。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "同族元素共享价层形式而具有相似性，性质也随周期表位置而变。碱金属常形成 +1、碱土金属常形成 +2 离子；卤素常形成卤化物，稀有气体通常反应性低。铝、碳硅、氮磷、氧硫各族的代表化合物可按结构、酸碱性、氧化态或用途区分。",
+              "source": "chem-18"
+            }
+          ],
+          "design": "轮换主族资料，每次给该元素与化合物的反应、溶解或用途证据，判断哪组数据对应。用同族趋势无例外、或把化合物性质套用给单质作干扰。"
+        },
+        "chem-transition": {
+          "title": "化学 · 过渡金属、配合物与离子鉴别",
+          "scope": {
+            "text": "化学 III.1(2)(4)／过渡元素与金属离子分离分析。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "过渡金属常有多种氧化态，络合会改变离子的组成、颜色或溶解性；定性分离可利用不同离子的沉淀条件与络合反应。",
+              "source": "chem-19"
+            },
+            {
+              "text": "分步沉淀利用不同的溶解平衡，是否沉淀还取决于溶液中的离子浓度。",
+              "source": "chem-15"
+            }
+          ],
+          "design": "轮换铁、铜、铬、锰、锌、银等的给定观察记录。要求按条件匹配离子、颜色或分离顺序；可把一种颜色视为唯一证据。"
+        },
+        "chem-industry": {
+          "title": "化学 · 工业无机过程与材料选择",
+          "scope": {
+            "text": "化学 III.1(3)(5)／工业制备与常用金属、无机材料。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "工业过程可按关键反应及分离方式分类，例如氨合成是氮氢的平衡反应，铝制取涉及熔融体系电解，氯碱过程产生氢氧化钠等产品。",
+              "source": "chem-18"
+            },
+            {
+              "text": "铁和铜的工业获得可涉及还原、熔炼或电解精炼；合金和陶瓷等材料用途取决于耐蚀性、热性和机械性质。",
+              "source": "chem-19"
+            },
+            {
+              "text": "二氧化钛可用作光催化材料，活性取决于能否在给定光照和表面条件下有效吸收光。",
+              "source": "tio2-light"
+            }
+          ],
+          "design": "轮换大纲所列生产物与合金、玻璃、陶瓷、光催化材料。给简化流程的投入、产出、性质或能耗资料，判断过程或选材；可把原料与副产物互换。涉及其他具体制法时在题面给出信息并核实出处。"
+        },
+        "chem-hydrocarbons": {
+          "title": "化学 · 烃的结构、反应与异构",
+          "scope": {
+            "text": "化学 IV.1(1)／烷烃烯烃炔烃、石油、构造与立体异构。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "饱和开链烷烃只含 C–C 单键，烯烃和炔烃分别具有双键和三键；不饱和键可参加加成。构造异构体的键连关系不同，顺反或镜像异构的区别在空间结构。",
+              "source": "chem-20"
+            }
+          ],
+          "design": "给结构式、分馏沸程或反应数据，判断不饱和度、异构或产物类型；可把绕单键旋转得到的构象当不同构造异构体。"
+        },
+        "chem-functional": {
+          "title": "化学 · 官能团、芳香性与反应识别",
+          "scope": {
+            "text": "化学 IV.1(2)(3)／含官能团的脂肪族、油脂和肥皂、芳香族。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "醛羰基通常连至少一个氢，酮羰基连两个碳基；羧酸与醇可生成酯，油脂是甘油的脂肪酸酯。苯环有离域 π 电子，常发生保留芳香体系的取代反应。",
+              "source": "chem-20"
+            },
+            {
+              "text": "肥皂与相关表面活性分子具有亲水和疏水部分。",
+              "source": "chem-11"
+            }
+          ],
+          "design": "轮换醇、醚、醛、酮、酯、酸和芳香衍生物，给结构及必要的反应性选择比较；可把酚当脂肪醇或把芳环视为三个独立双键作干扰。"
+        },
+        "chem-biological-molecules": {
+          "title": "化学 · 糖和氨基酸的结构与性质",
+          "scope": {
+            "text": "化学 IV.2(1)／单糖、二糖与氨基酸。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "二糖由两个单糖连接，水解后得到相应单糖；例如蔗糖由葡萄糖与果糖组成。氨基酸含氨基和羧基，其电荷分布随 pH 变化。",
+              "source": "chem-20"
+            }
+          ],
+          "design": "给缩合、检测数据或结构简图，判水解产物、异构或电荷；用两个结构单元必相同、或氨基酸在所有 pH 下恒为中性作干扰。"
+        },
+        "chem-organic-products": {
+          "title": "化学 · 消费品有机成分的结构与功能",
+          "scope": {
+            "text": "化学 IV.2(2)／医药品、染料与洗涤剂的主要成分。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "分子官能团和结构可用于辨识化合物类别。",
+              "source": "chem-20"
+            },
+            {
+              "text": "表面活性剂借助亲水端与疏水端影响水与油的界面和分散。",
+              "source": "chem-11"
+            },
+            {
+              "text": "阿司匹林即乙酰水杨酸，是水杨酸的衍生物。",
+              "source": "chem-products"
+            },
+            {
+              "text": "偶氮染料具有偶氮基（－N＝N－）。",
+              "source": "chem-azo"
+            },
+            {
+              "text": "十二烷基硫酸钠是表面活性剂，由烃链和硫酸酯盐头部组成。",
+              "source": "chem-detergent"
+            }
+          ],
+          "design": "给标签成分、官能团简图、溶解或分散观察辨识用途；可把盐端认作疏水端、或把所有芳香族成分误作同一用途。"
+        },
+        "chem-polymers": {
+          "title": "化学 · 聚合物单体、结构与材料性能",
+          "scope": {
+            "text": "化学 IV.2(3)／合成与天然高分子、功能性高分子及再利用。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "加成聚合与缩合聚合的重复单元形成方式不同；聚乙烯是加成聚合物，某些聚酯和尼龙可通过缩合形成。多糖与蛋白质等也由重复的组成单元连接。",
+              "source": "chem-20"
+            },
+            {
+              "text": "交联程度影响弹性及受热行为；热塑性材料通常能受热软化，充分交联的热固性材料不能用同样的熔融方法重成型。",
+              "source": "chem-polymers-material"
+            },
+            {
+              "text": "交联聚丙烯酸钠是吸水性高分子的实例，吸水后聚合物网络会膨胀。",
+              "source": "acs-polyacrylate"
+            },
+            {
+              "text": "共轭聚合物可表现导电性，聚乙炔经掺杂后电导率可显著提高。",
+              "source": "nobel-conductive-polymer"
+            }
+          ],
+          "design": "给聚合物重复单元、材料试验或回收分类短表，识别结构、用途或流程；以把高聚物分子量当重复单元式量、或把所有塑料当可直接共熔回收作干扰。"
+        },
+        "chem-industrial-pathways": {
+          "title": "化学 · 工业过程的原料和主要转化",
+          "scope": {
+            "text": "化学 III.1(3)／碳酸钠、硅、硫酸、硝酸等工艺的概念比较。",
+            "source": "jasso-chem"
+          },
+          "facts": [
+            {
+              "text": "索尔维氨碱法是生产碳酸钠的工业路线。",
+              "source": "solvay-soda"
+            },
+            {
+              "text": "工业硅可以含二氧化硅的矿料为来源，单质硅与氧化物的组成和用途不同。",
+              "source": "usgs-silicon"
+            },
+            {
+              "text": "接触法硫酸生产的关键转化之一是将二氧化硫氧化为三氧化硫。",
+              "source": "epa-sulfuric"
+            },
+            {
+              "text": "工业硝酸的常见路线以氨为出发原料，经过氮氧化物的形成及吸收。",
+              "source": "epa-nitric"
+            }
+          ],
+          "design": "给工艺资料的原料、主要元素变化或产品用途，分辨产物、关键转化或两条路线不同的氧化对象。可把二氧化硫当成最终产物，或把酸的主要元素来源互换。"
+        },
+        "bio-origins": {
+          "title": "生物 · 早期生命与内共生证据",
+          "scope": {
+            "text": "生物 I.1(1)(2)／化学演化、原核、光合生物、真核和细胞内共生。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "早期地球的化学演化与生命起源属于由证据检验的假说。原核生物早于真核；光合生物的出现与地球氧化环境的改变有关。",
+              "source": "bio-22"
+            },
+            {
+              "text": "线粒体和叶绿体的双层膜、独立遗传物质和与细菌的系统关系是内共生的证据。",
+              "source": "bio-23"
+            }
+          ],
+          "design": "给地球环境时间线或细胞器特征对照，判断哪个观察支持哪个阶段；可把现有实验的一项结果当成早期所有步骤均已证实。"
+        },
+        "bio-inheritance": {
+          "title": "生物 · 染色体、遗传变异与重组",
+          "scope": {
+            "text": "生物 I.2(1)(2)／突变、位点与基因型、性染色体、减数分裂、受精、连锁重组。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "减数分裂产生单倍体细胞，同源染色体可交换片段；受精恢复相应二倍体的染色体数。",
+              "source": "bio-10"
+            },
+            {
+              "text": "相近的同染色体位点容易共同遗传，重组可产生与亲本不同的等位基因组合。",
+              "source": "bio-13"
+            },
+            {
+              "text": "碱基替换、插入和缺失是不同的序列变化，可有不同表型后果。",
+              "source": "bio-14"
+            }
+          ],
+          "design": "用示意染色体、后代比例或抽象的短入门序列比较变异机制。干扰可把所有突变都判为改变表型，或把连锁当无重组。"
+        },
+        "bio-selection": {
+          "title": "生物 · 选择、漂变与种分化",
+          "scope": {
+            "text": "生物 I.3(1)(2)／基因频率、漂变、中性、自然选择、适应与隔离种化。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "自然选择源于有遗传性的性状差异所伴随的繁殖成功差异，漂变则是频率的随机改变，小种群更明显；中性变异可在漂变作用下改变频率。",
+              "source": "bio-19"
+            },
+            {
+              "text": "隔离可减少基因交流，生殖隔离是许多种分化情境的判据。",
+              "source": "bio-18"
+            }
+          ],
+          "design": "给多个种群、不同环境或隔离后杂交记录，按重复趋势及繁殖结果判断。可以把个体适应性变化当成等位基因频率变化。"
+        },
+        "bio-phylogeny": {
+          "title": "生物 · 系统树、三域与人类亲缘",
+          "scope": {
+            "text": "生物 II.1(1)–(3)／分子与形态系谱树、三域、脊椎和人类演化。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "树上亲缘由最近共同祖先判断，节点周围旋转分支不改变拓扑。形态特征与分子序列是构建和检验树的不同证据。",
+              "source": "bio-20"
+            },
+            {
+              "text": "三域框架区分细菌、古菌和真核生物。",
+              "source": "bio-22"
+            },
+            {
+              "text": "人类和其他现生类人猿共享祖先；化石和遗传资料可帮助推断人类演化和迁徙。",
+              "source": "bio-29"
+            }
+          ],
+          "design": "给标出节点的树、形态矩阵或遗传距离表，判断哪个组合由共同祖先支持；用枝尖左右位置或现生物种直接互为祖先作干扰。"
+        },
+        "bio-cell-structures": {
+          "title": "生物 · 细胞器与膜结构",
+          "scope": {
+            "text": "生物 III.1(1)／生物分子、膜、细胞器与细胞骨架。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "细胞器各有位置和功能，例如核糖体合成蛋白，线粒体参与有氧供能；细胞骨架参与形态维持和细胞内运输。",
+              "source": "bio-4"
+            },
+            {
+              "text": "细胞膜由磷脂双层及相关蛋白构成，具有选择通透性。",
+              "source": "bio-5"
+            }
+          ],
+          "design": "给细胞结构简图和物质移动或分泌观察，推断功能所在；以将核糖体、膜系统和供能细胞器的功能互换作干扰。"
+        },
+        "bio-protein-transport": {
+          "title": "生物 · 酶、运输蛋白与受体",
+          "scope": {
+            "text": "生物 III.1(2)／蛋白质、酶、膜运输和受体信号。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "蛋白质的功能与空间构型有关，变性可能使功能丧失。",
+              "source": "bio-3"
+            },
+            {
+              "text": "酶降低反应活化能，促进反应，在固定条件下不改变平衡位置。",
+              "source": "bio-6"
+            },
+            {
+              "text": "促进扩散可借助膜蛋白沿电化学梯度运输；逆梯度运输需要能量。",
+              "source": "bio-5"
+            }
+          ],
+          "design": "用温度—反应率、运输梯度、受体存在与否的对照判断机制。可把膜蛋白参与视作一定消耗 ATP，或把受体结合和跨膜运输混同。"
+        },
+        "bio-signaling": {
+          "title": "生物 · 细胞接收并传递信号",
+          "scope": {
+            "text": "生物 III.1(2)／受体与信息传递。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "细胞信号传递可区分信号与受体的识别、胞内转导和反应；受体存在与转导途径完整都可能影响细胞对同一信号的反应。",
+              "source": "bio-9"
+            }
+          ],
+          "design": "给两种细胞表达受体的资料与信号刺激结果，定位信息在哪一环节中断；可把信号到达等同所有细胞必有相同反应。"
+        },
+        "bio-metabolic-energy": {
+          "title": "生物 · ATP 与代谢耦联",
+          "scope": {
+            "text": "生物 IV.1(1)(2)／同化、异化及 ATP。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "合成较复杂分子的同化途径通常需要能量输入，分解性异化途径可释放可利用能量；ATP 水解可与需要能量的过程耦联。",
+              "source": "bio-6"
+            }
+          ],
+          "design": "给反应流程和 ATP 变化或对照记录，推断合成和分解的功能。可把能量与物质同样循环理解，或把所有放能直接变成 ATP。"
+        },
+        "bio-photosynthesis": {
+          "title": "生物 · 光合作用、能量与固定碳",
+          "scope": {
+            "text": "生物 IV.2(1)(2)／色素、叶绿体、光反应、碳固定及细菌光合作用。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "植物叶绿体的类囊体中光反应生成 ATP 和 NADPH，并由水产生氧；碳固定消耗这些能量载体。",
+              "source": "bio-8"
+            },
+            {
+              "text": "细菌也可进行光合作用；并非所有细菌光合作用都有氧气产生。",
+              "source": "bio-22"
+            }
+          ],
+          "design": "给波长、光照或 CO₂ 条件下的速率表，也可给不同生物的供电子体比较；以把光合氧来源误认成 CO₂ 作干扰。"
+        },
+        "bio-respiration": {
+          "title": "生物 · 呼吸与发酵的能量和产物",
+          "scope": {
+            "text": "生物 IV.3(1)(2)／线粒体、呼吸、乳酸与酒精发酵。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "真核细胞糖酵解在细胞质中进行；有氧呼吸中氧可作电子传递链的末端受体。乳酸或酒精发酵再生 NAD⁺，支持无氧时糖酵解继续，产物不同。",
+              "source": "bio-7"
+            }
+          ],
+          "design": "用培养物的气体、产物或 ATP 变化记录判途径及条件。可把所有无氧条件都判为生成 CO₂，或把糖酵解放在线粒体。"
+        },
+        "bio-dna-expression": {
+          "title": "生物 · 遗传信息的复制与表达",
+          "scope": {
+            "text": "生物 V.1(1)(2)／DNA、复制与细胞周期、转录、剪接、翻译。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "DNA 的互补配对是复制的基础，复制是半保留的；真核细胞周期 S 期复制 DNA。",
+              "source": "bio-14"
+            },
+            {
+              "text": "转录以 DNA 为模板产生 RNA；真核前体 RNA 可剪接去除内含子；翻译在核糖体按 mRNA 信息连接氨基酸，原核可在转录尚未完成时开始翻译。",
+              "source": "bio-15"
+            }
+          ],
+          "design": "给概念流程、细胞周期图或成熟与前体 RNA 的差异，判过程与证据；可把蛋白翻译直接用 DNA 作模板，或把复制和表达混同。"
+        },
+        "bio-development": {
+          "title": "生物 · 基因调控与发育证据",
+          "scope": {
+            "text": "生物 V.2(1)(2)／调控、调节基因、配子受精卵裂、诱导与分化形态建成。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "原核表达可由调节蛋白作用于相关 DNA 区域控制，真核基因也受转录等多层级调控。",
+              "source": "bio-16"
+            },
+            {
+              "text": "受精启动发育，早期卵裂增加细胞数；细胞间诱导与基因表达差异可使遗传信息相同的细胞形成不同类型。",
+              "source": "bio-43"
+            }
+          ],
+          "design": "用不同组织的表达记录、胚胎示意或概念性诱导对照判断原因；以分化需删除不用的基因、或卵裂必伴胚总量同步增长作干扰。"
+        },
+        "bio-genetic-evidence": {
+          "title": "生物 · 遗传检测与应用的证据解读",
+          "scope": {
+            "text": "生物 V.3(1)(2)／遗传技术的原理、表达分析、食物生产和医学应用。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "扩增、分离、读出 DNA 和观察基因表达回答不同的问题；检测到相应序列与观察到相应表达是不同证据。遗传技术有育种、食品生产、医学研究及检测等用途。",
+              "source": "bio-17"
+            }
+          ],
+          "design": "给现成、虚构的对照检测图或简化报告，判断数据可以支持序列存在、表达差异还是应用效果。以检测到序列即证明有表现型作干扰。"
+        },
+        "bio-blood-homeostasis": {
+          "title": "生物 · 凝血与体内稳态",
+          "scope": {
+            "text": "生物 VI.1(1)(2)／体液循环、凝血、自律神经和内分泌。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "凝血过程中血小板及形成的纤维蛋白网帮助止血。",
+              "source": "bio-40"
+            },
+            {
+              "text": "内分泌通过激素调节靶组织，许多稳态调节由负反馈减弱原变化。",
+              "source": "bio-37"
+            },
+            {
+              "text": "交感与副交感是自主神经系统的分支，可不同方向调节器官功能。",
+              "source": "bio-35"
+            },
+            {
+              "text": "人体肺循环从右心室出发，经肺回左心房；体循环从左心室出发，经全身组织回右心房。动脉和静脉按血流相对心脏的方向区分。",
+              "source": "openstax-pulmonary-systemic"
+            }
+          ],
+          "design": "给伤口反应顺序、激素与指标图或自主神经反应表，判断反馈方向或参与环节。干扰项可把调节结果作为初始刺激。"
+        },
+        "bio-immunity": {
+          "title": "生物 · 免疫反应和记忆",
+          "scope": {
+            "text": "生物 VI.1(3)／先天和适应性免疫、抗体与免疫记忆。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "先天免疫可迅速识别广泛的异常模式，适应性免疫具有抗原特异性；B 细胞可分化为产生抗体的细胞，记忆细胞有助于再次应答。",
+              "source": "bio-42"
+            }
+          ],
+          "design": "给初次和再次接触后抗体的示意曲线，判断快慢或特异性，或用细胞功能表查哪一步受影响。可把任意抗体认作对所有抗原同样有效。"
+        },
+        "bio-nerves": {
+          "title": "生物 · 刺激、传导与突触",
+          "scope": {
+            "text": "生物 VII.1(1)(2)／神经元、静息电位、动作电位、跳跃传导、突触可塑性与感觉。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "刺激达到阈值可触发动作电位，髓鞘可支持跳跃传导。化学突触借递质传递信息，突触强度可改变。",
+              "source": "bio-35"
+            },
+            {
+              "text": "感受器把适当类型的刺激转换为神经信号。",
+              "source": "bio-36"
+            },
+            {
+              "text": "神经元静息时，膜内电势相对膜外为负。离子浓度梯度及膜对不同离子的通透性差异共同决定此电位。",
+              "source": "openstax-neuron-resting"
+            }
+          ],
+          "design": "给电位曲线、髓鞘对照或感受器响应记录，判断哪段传导或输入模式变化；把刺激强度直接等同单个动作电位幅度可作干扰。"
+        },
+        "bio-reflex-muscles": {
+          "title": "生物 · 反射弧与肌肉作为效应器",
+          "scope": {
+            "text": "生物 VII.1(3)(4)／脑、脊髓、反射、骨骼肌与收缩。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "脊髓参与某些反射的整合；反射弧包含感觉输入、中枢整合和运动输出。",
+              "source": "bio-35"
+            },
+            {
+              "text": "骨骼肌收缩涉及肌动蛋白与肌球蛋白的相对滑动及 ATP，肌丝本身无须变短。",
+              "source": "bio-38"
+            }
+          ],
+          "design": "给中断位置、反射记录或肌节图，预测保留哪一反应。干扰可把所有反射都视为须先有意识判断，或把肌丝滑动当肌丝变短。"
+        },
+        "bio-behavior": {
+          "title": "生物 · 动物行为与学习证据",
+          "scope": {
+            "text": "生物 VII.2(1)(2)／先天行为、获得性行为与学习。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "先天行为可在未经特定学习机会时出现；习惯化是对反复且无重要后果刺激的反应减弱，联系学习取决于刺激或行为与后果之间的经验。",
+              "source": "bio-45"
+            }
+          ],
+          "design": "给未经训练与训练组、重复刺激或配对记录，判断哪类学习有证据。用疲劳、成熟或先天动作的误判作干扰。"
+        },
+        "bio-flowering-reproduction": {
+          "title": "生物 · 被子植物的双受精与种子形成",
+          "scope": {
+            "text": "生物 VIII.1(1)–(4)／被子植物配子、双受精、胚和种子。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "被子植物的一枚精细胞与卵形成合子，另一枚与中央细胞融合形成通常为三倍体的胚乳；胚珠发育为种子，子房通常发育为果实。",
+              "source": "bio-32"
+            }
+          ],
+          "design": "给授粉流程、组织倍性或胚珠剖面，判组织来源和形成顺序。干扰可把胚乳与胚、胚珠与子房互换。"
+        },
+        "bio-plant-responses": {
+          "title": "生物 · 植物环境应答、开花与成熟",
+          "scope": {
+            "text": "生物 VIII.2(1)–(4)／休眠发芽、光受体、屈性倾性、气孔、光周期及春化、ABC、成熟脱落。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "光受体参与种子光反应和光周期调节；生长素可参与向光、向重力的差异生长。气孔控制气体交换和水分散失；乙烯参与某些果实成熟。",
+              "source": "bio-30"
+            },
+            {
+              "text": "春化指低温经历促进特定植物开花。",
+              "source": "plant-cold"
+            },
+            {
+              "text": "ABC 模型用基因功能组合解释花器官身份。",
+              "source": "plant-flower"
+            },
+            {
+              "text": "乙烯可促进某些果实成熟，也参与叶和果实的脱落，作用受物种和发育阶段影响。",
+              "source": "bio-plant-hormones"
+            }
+          ],
+          "design": "轮换光暗处理、发芽率、茎弯曲、开花与果实数据，或给 ABC 表型对照。错误项可把向光伸长当两侧同步，或把白昼长短与关键暗夜条件互换。"
+        },
+        "bio-populations": {
+          "title": "生物 · 种群曲线与群落相互作用",
+          "scope": {
+            "text": "生物 IX.1(1)(2)／生存、年龄结构、密度、社会行为、捕食寄生共生竞争及生态位。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "年龄结构和生存曲线分别描述分布和各年龄存活。密度相关限制可随密度增强；种内与种间相互作用可影响适合度，捕食、寄生、互利和竞争可按双方效应区分。",
+              "source": "bio-45"
+            }
+          ],
+          "design": "给存活曲线、密度实验或两个物种的单养与共存结果，区分相互作用及生态位；干扰项可把个体存活率错当种群数量。"
+        },
+        "bio-succession": {
+          "title": "生物 · 演替、生物群系与保全",
+          "scope": {
+            "text": "生物 IX.2(1)(3)／演替、生物群系、生物多样性、人类影响与保全。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "温度和降水会影响陆地生物群系的分布。",
+              "source": "bio-44"
+            },
+            {
+              "text": "初生演替初期通常缺少土壤，次生演替可在保留土壤的受扰地发生。",
+              "source": "bio-45"
+            },
+            {
+              "text": "保护和恢复生境可减轻多样性丧失，栖息地破碎化会影响物种。",
+              "source": "bio-47"
+            }
+          ],
+          "design": "给干扰前后的图像描述、降水—温度图或生境监测表，判断演替类型和应采取的保全措施。可把恢复植被覆盖直接等同恢复原群落。"
+        },
+        "bio-energy-cycles": {
+          "title": "生物 · 能量流与碳氮物质循环",
+          "scope": {
+            "text": "生物 IX.2(2)／物质生产、营养级能量与碳氮循环。",
+            "source": "jasso-bio"
+          },
+          "facts": [
+            {
+              "text": "营养级间可用生产量和能量传递效率比较，能量在转移中有损耗；碳经固定、呼吸等过程在不同库间流动。固氮转化大气 N₂，植物同化吸收的无机氮可进入有机物。",
+              "source": "bio-46"
+            }
+          ],
+          "design": "给食物网、生产量和物质流箭头，分析谁贡献、损失或循环。可把能量当可像氮一样在系统中循环。"
+        }
+      }
+    },
+    "math": {
+      "title": "数学",
+      "scope": {
+        "text": "按目标学部要求选择课程 1 或课程 2。两者各为 80 分钟，得分范围为 0–200。",
+        "source": "jasso-subject"
+      },
+      "topics": {
+        "course-1": {
+          "title": "课程 1",
+          "scope": {
+            "text": "现行大纲第 1–7 项，覆盖数与式、集合命题、二次函数、图形计量、计数概率、整数及图形性质。",
+            "source": "jasso-math"
+          },
+          "facts": [],
+          "design": "课程 1 的练习可按第 1–7 项选择独立条目，优先用代数、计数或几何条件定位所需约束。"
+        },
+        "course-2": {
+          "title": "课程 2",
+          "scope": {
+            "text": "现行大纲第 1–20 项，包含课程 1，并扩展到数列、向量、复平面、极限和微积分等。",
+            "source": "jasso-math"
+          },
+          "facts": [],
+          "design": "课程 2 的练习可在第 1–20 项中选独立条目，使用第 8 项及以后内容时先明确所需前提。"
+        },
+        "algebra-real": {
+          "title": "数学 · 实数、根式和绝对值",
+          "scope": {
+            "text": "课程 1、2 · 第 1 项／数与式：多项式、分解、实数、根式、绝对值方程及不等式。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "因式分解将和式改写为乘积，解方程时零积条件给候选根。实数主平方根满足 √(x²)＝|x|；绝对值可看成数轴上到零的距离。",
+              "source": "mext-46"
+            }
+          ],
+          "design": "用因式比较、根式简化或以距离描述绝对值约束；以遗漏负支、把根号随意分配到和式作干扰。"
+        },
+        "sets-logic": {
+          "title": "数学 · 集合包含与逻辑条件",
+          "scope": {
+            "text": "课程 1、2 · 第 2 项／集合与命题、必要和充分条件。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "P⇒Q 时，P 是 Q 的充分条件，Q 是 P 的必要条件；P⇒Q 与逆否命题等价。用反例可否定全称命题。",
+              "source": "mext-46"
+            }
+          ],
+          "design": "用数集、几何约束或规则，比较集合包含与逻辑关系。干扰项可用原命题真推逆命题也真。"
+        },
+        "quadratic-function": {
+          "title": "数学 · 二次图像、区域与最值",
+          "scope": {
+            "text": "课程 1、2 · 第 3 项／二次函数图像、极值、定系数、方程与不等式。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "y＝a(x－h)²＋k 的顶点为 (h,k)。闭区间内比较端点及区间中顶点可找最值；与 x 轴交点可对应方程根，图像在轴上方的区间可用于解正值不等式。",
+              "source": "mext-53"
+            }
+          ],
+          "design": "给图像、点条件或模型区间，求参数、符号或区间最值。可把顶点在区间外时仍用其函数值。"
+        },
+        "triangle-measure": {
+          "title": "数学 · 三角比与测量",
+          "scope": {
+            "text": "课程 1、2 · 第 4 项／三角比、正弦定理、余弦定理、空间计量。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "三角形中 a/sin A＝b/sin B＝c/sin C，余弦定理为 c²＝a²＋b²－2ab cos C；面积可用夹角与两邻边求得。",
+              "source": "mext-49"
+            }
+          ],
+          "design": "用地面测量、立体高度或图上的边角资料，分别明确投影和夹角。可以把非夹角代入余弦定理，或把斜长当投影。"
+        },
+        "counting-methods": {
+          "title": "数学 · 排列、组合与分类计数",
+          "scope": {
+            "text": "课程 1、2 · 第 5 项(1)／加乘原则、计数、排列与组合。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "互斥类别计数相加，分步选择且可连接时按各步计数相乘；从 n 个不同元素无放回选 r 个且不计顺序为组合数，计顺序比相应组合多 r! 倍。",
+              "source": "mext-103"
+            }
+          ],
+          "design": "给排班、限定位置或委员会选法，要求区分互斥分支与连续步骤。可用将所有位置互换仍重复计数作干扰。"
+        },
+        "conditional-probability": {
+          "title": "数学 · 条件概率、独立试验与期望",
+          "scope": {
+            "text": "课程 1、2 · 第 5 项(2)／概率性质、独立反复、条件概率、期待值。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "P(A∣B)＝P(A∩B)/P(B)，要求 P(B)>0。独立试验的联合概率可相乘；二项次数可用组合系数计算。期望是结果按概率加权的和。",
+              "source": "mext-103"
+            }
+          ],
+          "design": "用含筛选条件的列联表、不同抽样方式或有奖规则，判断分母与事件关系。可把不放回试验当独立，或把两个条件概率互换。"
+        },
+        "number-theory": {
+          "title": "数学 · 整数的整除和表示",
+          "scope": {
+            "text": "课程 1、2 · 第 6 项／约数倍数、素因数、除法、欧几里得算法、不定方程与进位制。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "欧几里得算法使用 gcd(a,b)＝gcd(b,a mod b)。整数方程 ax＋by＝c 有整数解的条件是 gcd(a,b) 整除 c；进位制的数位贡献按基数幂计。素因数分解可求最大公因数与最小公倍数。",
+              "source": "mext-108"
+            }
+          ],
+          "design": "可用轮班周期、取整余数、整数组合或进位转换考查。用互质当都为素数、或把余数写入商的位置作干扰。"
+        },
+        "plane-geometry": {
+          "title": "数学 · 三角形与圆中的比例",
+          "scope": {
+            "text": "课程 1、2 · 第 7 项(1)／三角形边比、五心、塞瓦和梅涅劳斯、圆周、切线和幂。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "三角形重心是三条中线交点，内心是三条内角平分线交点，外心是三边垂直平分线交点。塞瓦定理用于判共点，梅涅劳斯定理用于判共线，须选一致的线段比约定。圆内接四边形对角互补，交弦或切割线有幂关系。",
+              "source": "mext-100"
+            },
+            {
+              "text": "垂心是三条高所在直线的交点。作高时，顶点到对边所在直线垂直，高的垂足可以落在边的延长线上。",
+              "source": "uw-geometry-altitudes"
+            },
+            {
+              "text": "每个旁心是一条内角平分线和另外两个顶点的外角平分线的交点，是相应旁切圆的圆心。非退化三角形有三个旁心。",
+              "source": "uk-geometry-excenters"
+            }
+          ],
+          "design": "可给带辅助线的简图、坐标或到边等距的条件，辨认五类中心、判断共点共线或求缺失长度。可用把高当中线、把旁心当内心，或互换塞瓦和梅涅劳斯的使用条件作为干扰。"
+        },
+        "solid-geometry": {
+          "title": "数学 · 空间中的相交、平行和多面体",
+          "scope": {
+            "text": "课程 1、2 · 第 7 项(2)／直线和平面、多面体。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "空间中两直线还可能异面。若一直线垂直于同一平面内通过其垂足的两条相交直线，则垂直于该平面；多面体的面、棱、顶点可由结构逐类计数。",
+              "source": "mext-100"
+            }
+          ],
+          "design": "以正方体截面、多面体展开图或直线关系的文字图，判异面、垂直或邻接。以把不相交都当平行作干扰。"
+        },
+        "polynomial-theorems": {
+          "title": "数学 · 多项式余数、二项展开与方程",
+          "scope": {
+            "text": "课程 2 · 第 8 项(1)(2)／多项式除法、分式、二项式、恒等与证明、复根、高次方程。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "多项式 f(x) 除以 x－a 的余数为 f(a)，f(a)＝0 等价于有因子 x－a。二项展开系数来自组合数，恒等需在定义域内对所有值成立。",
+              "source": "mext-66"
+            },
+            {
+              "text": "实系数多项式的非实根成共轭对；二次式 a x²＋b x＋c 的根和为－b/a，根积为 c/a。",
+              "source": "math-prepoly"
+            }
+          ],
+          "design": "可用余数条件反求参数，或辨识二项式特定项和等式证明。用一个取值成立判恒等、忽略分母为零或忽略重根作干扰。"
+        },
+        "coordinate-geometry": {
+          "title": "数学 · 坐标中的直线、圆和区域",
+          "scope": {
+            "text": "课程 2 · 第 9 项(1)–(3)／点线距离、圆方程、交点、轨迹与不等式区域。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "点到 Ax＋By＋C＝0 的距离为 |Ax₀＋By₀＋C|/√(A²＋B²)。圆由到圆心固定距离定义；直线到圆心距离与半径的比较决定相交、相切或相离。轨迹须双向验证，严格不等式通常排除边界。",
+              "source": "mext-69"
+            }
+          ],
+          "design": "用坐标图、等距条件或不等式确定轨迹或区间，以忘绝对值、把边界当全域或给出多余根作干扰。"
+        },
+        "exponents-logarithms": {
+          "title": "数学 · 指数、对数与定义域",
+          "scope": {
+            "text": "课程 2 · 第 10 项／指数扩张、指数及对数函数图像、常用对数。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "aˣ 与 logₐx 互为反函数，a>0 且 a≠1，x>0 是对数自变量限制。乘积的对数为对数之和；若 0<a<1，函数单调递减。",
+              "source": "mext-71"
+            }
+          ],
+          "design": "给增长衰减表、换底条件或图像，比较量级或解方程。干扰可取负数真数或不等式在小于 1 的底数下不翻向。"
+        },
+        "trig-functions": {
+          "title": "数学 · 三角函数、相位与合成",
+          "scope": {
+            "text": "课程 2 · 第 11 项／弧度、图像、周期、加法定理与合成。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "弧度 θ 对应弧长 rθ。正弦与余弦的基本周期为 2π；同频 A sin x＋B cos x 可合成为振幅 √(A²＋B²) 的正弦波，相位由加法公式确定。",
+              "source": "mext-74"
+            }
+          ],
+          "design": "用圆周角、含相位的图像或叠加波形，考周期和振幅；可把周期与相邻零点距离、把相位号倒转。"
+        },
+        "sequences-induction": {
+          "title": "数学 · 数列与递推",
+          "scope": {
+            "text": "课程 2 · 第 12 项／等差、等比、阶差、递推、求和与归纳。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "等差数列相邻差固定，等比数列相邻比固定；由差分还原第 n 项需从首项加前 n－1 个差。数学归纳法需基例和由 n 到 n＋1 的推导。",
+              "source": "mext-114"
+            }
+          ],
+          "design": "给分段计数、递推表或不完整的归纳证明，让学生找缺项或成立条件。可把 n 个差加到首项上或漏掉初始值。"
+        },
+        "discrete-distribution": {
+          "title": "数学 · 随机变量的期望与方差",
+          "scope": {
+            "text": "课程 2 · 第 13 项(1)(2)(4)(5)／随机变量及分布、期望、方差、标准差、变换与和。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "离散期望按概率加权，方差为偏离期望的平方的期望。E(aX+b)＝aE(X)+b，Var(aX+b)＝a²Var(X)。期望的可加性无需独立。",
+              "source": "mext-116"
+            },
+            {
+              "text": "标准差为方差的非负平方根，与随机变量的单位相同。乘常数 a 时标准差乘 |a|，加常数时标准差不变。",
+              "source": "openstax-discrete-sd"
+            }
+          ],
+          "design": "用奖励、抽样或变换后的分布判断平均、风险和尺度。以把加常数视作改变方差或将标准差乘 a² 作干扰。"
+        },
+        "covariance": {
+          "title": "数学 · 相关、协方差与联合变化",
+          "scope": {
+            "text": "课程 2 · 第 13 项(3)(5)／协方差、相关系数与随机变量之和。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "相关系数等于协方差除以两个正标准差的乘积，可用散点关系理解正负；相关不等于因果。",
+              "source": "mext-55"
+            },
+            {
+              "text": "Var(X+Y)＝Var(X)+Var(Y)+2Cov(X,Y)；独立且方差存在时协方差为零。",
+              "source": "math-joint"
+            }
+          ],
+          "design": "给联合分布、散点图或两个误差来源，判相关方向与总体波动。可把零相关当独立，或略去非零协方差。"
+        },
+        "vector-geometry": {
+          "title": "数学 · 向量、夹角与空间位置",
+          "scope": {
+            "text": "课程 2 · 第 14 项／平面与空间向量、分量、内积、位置和方程。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "内积等于对应分量乘积之和，也等于两向量长度和夹角余弦的乘积；非零向量内积为零时正交。直线可写作基点位置向量加方向向量的实数倍。",
+              "source": "mext-129"
+            }
+          ],
+          "design": "给坐标、平移、空间路径或向量方程，判断夹角、分点或方向。以忽略基点或把零向量视为有确定夹角作干扰。"
+        },
+        "complex-plane": {
+          "title": "数学 · 复数乘法与平面旋转",
+          "scope": {
+            "text": "课程 2 · 第 15 项／复平面、极形式、棣莫弗及图形。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "非零复数相乘时模相乘、辐角相加（模 2π）；整数幂按棣莫弗公式处理。复数到一点的模差形式 |z－a| 表示平面距离。",
+              "source": "mext-132"
+            }
+          ],
+          "design": "给复数轨迹、旋转或根的对称图，让学生辨认模、角度和变换中心。以把实部、虚部各自相乘作干扰。"
+        },
+        "conic-curves": {
+          "title": "数学 · 圆锥曲线与坐标表示",
+          "scope": {
+            "text": "课程 2 · 第 16 项／圆锥曲线、参数表示与极坐标。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "椭圆两焦距和固定，双曲线两焦距差的绝对值固定，抛物线到焦点和准线距离相同；参数方程或极坐标可用来表示同一轨迹的不同部分。",
+              "source": "mext-132"
+            }
+          ],
+          "design": "给焦点性质、参数区间或 r、θ 的限制，让学生判断曲线和被描绘的部分。可用漏限制或将焦距和差互换作干扰。"
+        },
+        "functions-inverses": {
+          "title": "数学 · 函数定义域、复合和反函数",
+          "scope": {
+            "text": "课程 2 · 第 17 项／分式与无理函数、逆函数和复合函数。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "实数分式函数排除分母为零的点，偶次根式要求根号内非负。复合函数还需内层的值落在外层定义域；反函数的定义域和值域与原函数互换，原函数必须在使用区间单射。",
+              "source": "mext-84"
+            }
+          ],
+          "design": "给分段限制或图像判断哪种复合与反转有效。用把反函数当倒数或忽略外层限制作干扰。"
+        },
+        "limits-continuity": {
+          "title": "数学 · 极限、级数与连续",
+          "scope": {
+            "text": "课程 2 · 第 18 项／数列极限、无穷级数、函数极限与连续。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "等比级数在 |r|<1 时收敛为 a/(1－r)；一般级数项趋零是收敛必要条件。函数在一点连续要求左右极限一致并等于函数值。",
+              "source": "mext-84"
+            }
+          ],
+          "design": "用参数区间、图像或无穷求和，确定收敛及可补连续。用已知项趋零便推出级数收敛、或左右极限只查一侧作干扰。"
+        },
+        "derivatives": {
+          "title": "数学 · 导数与局部变化",
+          "scope": {
+            "text": "课程 2 · 第 19 项(1)(2)／微分系数、高阶导数、和积商、复合与反函数、初等函数、切线、单调极值、运动与近似。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "导数是瞬时变化率，切线斜率是点处导数，复合函数用链式法则。可由导数符号判断单调，用端点与临界点比较闭区间最值；位移的一阶、二阶时间导数分别是速度与加速度；线性近似在中心点附近使用。",
+              "source": "mext-88"
+            }
+          ],
+          "design": "用路径图、最优化或切线估计任务，提供定义域、单位与符号；可把 f′＝0 等同必有极值，或用切线斜率替代切线方程。"
+        },
+        "integrals": {
+          "title": "数学 · 积分的量纲与几何应用",
+          "scope": {
+            "text": "课程 2 · 第 20 项(1)(2)／不定和定积分、换元分部、面积、体积与弧长。",
+            "source": "jasso-math"
+          },
+          "facts": [
+            {
+              "text": "用原函数差算定积分，换元时变换积分限或换回变量，分部积分来自乘积求导。面积需用上函数减下函数或分段取绝对值，体积可积截面积；光滑图像 y=f(x) 的弧长为 ∫√(1＋[f′(x)]²)dx。",
+              "source": "mext-91"
+            }
+          ],
+          "design": "用速度—时间图、曲线围成的面积或旋转截面计算。干扰项可将带符号净量当总面积，或漏雅可比因子、截面积的平方。"
+        }
+      }
+    }
+  }
+}

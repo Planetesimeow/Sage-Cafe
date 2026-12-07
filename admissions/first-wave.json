@@ -1,0 +1,134 @@
+{
+  "baseline_release": "jp-undergraduate-2027-nationwide-20261205",
+  "target_intake": "2028-04",
+  "historical_as_of": "2026-12-05",
+  "batches": {
+    "A": [
+      {
+        "scope_id": "utokyo",
+        "kind": "admission",
+        "institution_id": "utokyo",
+        "issuer_ja": "東京大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "外国学校卒業学生特別選考 第1種（私費留学生），核对实际招生科類",
+        "start_urls": [
+          "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_02_04.html",
+          "https://www.u-tokyo.ac.jp/ja/"
+        ]
+      },
+      {
+        "scope_id": "hit",
+        "kind": "admission",
+        "institution_id": "hit",
+        "issuer_ja": "一橋大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "私費外国人留学生選抜，核对招生学部",
+        "start_urls": [
+          "https://juken.hit-u.ac.jp/admission/info/guidelines/index.html",
+          "https://www.hit-u.ac.jp/"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "scope_id": "ycu",
+        "kind": "admission",
+        "institution_id": "ycu",
+        "issuer_ja": "横浜市立大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "外国人留学生特別選抜，分学部与各期",
+        "start_urls": [
+          "https://www.yokohama-cu.ac.jp/admissions/admissions/special_selection/international_students/index.html",
+          "https://www.yokohama-cu.ac.jp/"
+        ]
+      },
+      {
+        "scope_id": "kai",
+        "kind": "admission",
+        "institution_id": "kai",
+        "issuer_ja": "東京海洋大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "私費外国人留学生特別入試，重点覆盖库内两个专业",
+        "start_urls": [
+          "https://www.kaiyodai.ac.jp/entranceexamination/undergraduate/requirements/",
+          "https://www.kaiyodai.ac.jp/news/e_undergraduate/detail/82026_11.html",
+          "https://www.kaiyodai.ac.jp/"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "scope_id": "rit",
+        "kind": "admission",
+        "institution_id": "rit",
+        "issuer_ja": "立命館大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "外国人留学生入試，重点国际关系学部，各轮次分别记录",
+        "start_urls": [
+          "https://admission.ritsumei.ac.jp/admission/international/guidelines.html",
+          "https://www.ritsumei.ac.jp/"
+        ]
+      },
+      {
+        "scope_id": "f134210109804",
+        "kind": "admission",
+        "institution_id": "f134210109804",
+        "issuer_ja": "尾道市立大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "私費外国人留学生選抜，重点核对库内招生单位",
+        "start_urls": [
+          "https://www.onomichi-u.ac.jp/guidance/ryuugakusei_20240815145756.html",
+          "https://www.onomichi-u.ac.jp/"
+        ]
+      }
+    ],
+    "D": [
+      {
+        "scope_id": "waseda",
+        "kind": "admission",
+        "institution_id": "waseda",
+        "issuer_ja": "早稲田大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "政治経済学部 外国学生のための学部入学試験",
+        "start_urls": [
+          "https://www.waseda.jp/inst/admission/undergraduate/change/",
+          "https://www.waseda.jp/inst/admission/undergraduate/system/international/",
+          "https://www.waseda.jp/top/"
+        ]
+      },
+      {
+        "scope_id": "meiji",
+        "kind": "admission",
+        "institution_id": "meiji",
+        "issuer_ja": "明治大学",
+        "entry_year": 2028,
+        "entry_month": 4,
+        "focus": "国際日本学部 外国人留学生入学試験",
+        "start_urls": [
+          "https://www.meiji.ac.jp/cip/prospective/admission_exams/undergraduate.html",
+          "https://www.meiji.ac.jp/nippon/info/2026/qfki0t0000096355.html",
+          "https://www.meiji.ac.jp/cip/prospective/admission_exams/ug_application.html",
+          "https://www.meiji.ac.jp/"
+        ]
+      },
+      {
+        "scope_id": "jasso-eju-2027",
+        "kind": "exam",
+        "institution_id": null,
+        "issuer_ja": "日本学生支援機構 (JASSO)",
+        "exam_year": 2027,
+        "focus": "2027 年度两次 EJU 的报名、考试、出分安排。区分日本国内与海外考区的时间和注明的预计日期。",
+        "start_urls": [
+          "https://www.jasso.go.jp/ryugaku/eju/about/eju_guide/2027.html"
+        ]
+      }
+    ]
+  }
+}

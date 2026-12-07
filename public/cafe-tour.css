@@ -1,0 +1,72 @@
+#cafe-tour-start {
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:.35rem;
+  min-height:2.4rem;padding:.28rem .55rem;border:1px solid transparent;border-radius:.5rem;
+  color:var(--sky-nav,#60456a);font-weight:650;font-size:.88rem;white-space:nowrap;
+}
+#cafe-tour-start:hover {color:var(--sky-accent,#60456a);background:var(--sky-strip,#eee6ee);}
+html.cafe-tour-running {overflow-anchor:none;scroll-behavior:auto;}
+html.cafe-tour-running,html.cafe-tour-running #sheet {overscroll-behavior:none;}
+#cafe-tour {
+  position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;
+  width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;
+  overflow:hidden;border:0;background:transparent;color:#413647;pointer-events:none;
+  font-family:var(--sans,sans-serif);text-align:left;line-height:1.45;
+}
+#cafe-tour::backdrop {background:transparent;pointer-events:none;}
+#cafe-tour:not([data-mounted]) {display:none;}
+#cafe-tour .tour-ring,#cafe-tour .tour-glass,#cafe-tour .tour-shiori,#cafe-tour .tour-coach,
+#cafe-tour .tour-thread {position:absolute;box-sizing:border-box;}
+#cafe-tour .tour-ring {
+  border:2px solid #ffde93;border-radius:8px;
+  box-shadow:0 0 0 2px #775f52,0 0 0 5px #e6cc982d,0 0 0 200vmax #24202fd4;
+}
+#cafe-tour[data-phase="act"] .tour-ring::after {
+  content:"";position:absolute;inset:-4px;border:1px solid #ffdda1;border-radius:11px;
+}
+#cafe-tour .tour-glass {border-radius:8px;}
+#cafe-tour[data-phase="explain"] .tour-glass {pointer-events:auto;}
+#cafe-tour .tour-thread {inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+#cafe-tour .tour-thread path {fill:none;stroke:#ffe3a3;stroke-width:2;stroke-dasharray:3 3;stroke-linecap:round;}
+#cafe-tour .tour-thread circle {fill:#fff2be;stroke:#795a45;stroke-width:.8;}
+#cafe-tour .tour-shiori {display:block;object-fit:contain;filter:drop-shadow(0 2px 1px #443046b0) drop-shadow(0 6px 8px #1f162e66);pointer-events:none;}
+#cafe-tour .tour-coach {
+  pointer-events:auto;padding:12px 15px 10px;border:1px solid #b8a07f;border-radius:12px 15px 13px 6px;
+  color:#423644;background:linear-gradient(145deg,#fffdf4,#f9efdf);box-shadow:inset 0 0 0 3px #fffaf0,0 4px 22px #19112465;
+  max-height:calc(100dvh - 18px);overflow:auto;overscroll-behavior:contain;
+}
+#cafe-tour .tour-coach header {display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:#765e74;font:650 14px/1.3 var(--sans,sans-serif);}
+#cafe-tour .tour-coach header small {font:400 12px var(--serif,serif);}
+#cafe-tour-count {white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;}
+#cafe-tour-heading {margin:5px 0 3px;font:700 clamp(18px,2vw,22px)/1.35 var(--serif,serif);color:#523d58;}
+#cafe-tour-line {margin:0;font:450 16px/1.53 var(--sans,sans-serif);color:#453a38;overflow-wrap:anywhere;}
+#cafe-tour .tour-coach footer {display:flex;align-items:center;justify-content:space-between;gap:5px;margin:7px 0 0;padding:0;}
+#cafe-tour button {font:600 14px/1.3 var(--sans,sans-serif);border-radius:6px;min-height:34px;cursor:pointer;}
+#cafe-tour [data-tour-command="end"] {border:0;padding:3px 1px;background:transparent;color:#695c61;text-decoration:underline;text-decoration-color:#b9a9a7;text-underline-offset:3px;}
+#cafe-tour [data-tour-command="next"] {border:1px solid #695174;padding:4px 13px;color:#fffbef;background:#67516d;}
+#cafe-tour button[hidden] {display:none;}
+#cafe-tour button:focus-visible {outline:2px solid #906825;outline-offset:2px;}
+@media(prefers-reduced-motion:no-preference){
+  #cafe-tour[data-phase="act"] .tour-ring::after {animation:tour-invite 2.25s ease-in-out infinite;}
+  @keyframes tour-invite {0%,100%{opacity:1;}60%{opacity:.18;}}
+}
+@media(max-width:600px){
+  #cafe-tour .tour-coach {padding:8px 10px 6px;}
+  #cafe-tour-line {line-height:1.42;}
+  #cafe-tour .tour-coach footer {margin-top:4px;}
+}
+@media(max-height:450px){
+  #cafe-tour .tour-coach {padding-block:5px;}
+  #cafe-tour-heading {margin-block:2px;font-size:17px;}
+  #cafe-tour-line {font-size:15px;line-height:1.37;}
+  #cafe-tour button {min-height:29px;}
+}
+@media(max-width:1050px) and (min-width:761px){.mast-inner:has(#cafe-tour-start){gap:8px;}}
+@media(max-width:420px){
+  .mast-inner:has(#cafe-tour-start) .brand{gap:5px;}.mast-inner:has(#cafe-tour-start) .brand img{width:31px;height:31px;}
+  .mast-inner:has(#cafe-tour-start) .brand strong{font-size:17px;}#cafe-tour-start{font-size:13px;padding:4px 5px;}
+  .mast-inner:has(#cafe-tour-start) .storage-button{gap:4px;padding-inline:6px;}
+}
+@media(forced-colors:active){
+  #cafe-tour .tour-ring {forced-color-adjust:none;border:3px solid Highlight;box-shadow:0 0 0 200vmax #000c;}
+  #cafe-tour .tour-coach {border:2px solid CanvasText;}
+}

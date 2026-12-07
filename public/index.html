@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#566554"><meta name="description" content="来鼠尾草咖啡厅的窗边坐坐。和栞一起记下标化成绩、挑选志望专业，准备日本考学的下一步。">
+<title>鼠尾草咖啡厅 · 窗边手帐</title>
+<link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="island-day.css">
+<link rel="stylesheet" href="brew.css">
+<link rel="stylesheet" href="directory.css">
+<link rel="stylesheet" href="school-stages.css">
+<link rel="stylesheet" href="cafe-encounter.css">
+<link rel="stylesheet" href="cafe-tour.css">
+<link rel="stylesheet" href="cafe-blackboard.css">
+<link rel="stylesheet" href="practice-journal.css">
+<link rel="stylesheet" href="exam-registration.css">
+<link rel="stylesheet" href="cafe-opening.css">
+<link rel="stylesheet" href="cafe-paper.css">
+</head>
+<body>
+<dialog id="cafe-opening" aria-label="鼠尾草咖啡厅开场" aria-describedby="opening-setting opening-action opening-line">
+  <div class="opening-film">
+    <div class="opening-world" aria-hidden="true">
+      <img class="opening-background" alt="" decoding="async">
+      <div class="opening-sky-fx"><i></i><i></i><i></i></div>
+      <img class="opening-actor opening-first" alt="" decoding="async" hidden>
+      <div class="opening-actor opening-last"><img alt="" decoding="async"><div class="opening-prop-fx"><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="opening-shade" aria-hidden="true"></div>
+    <div class="opening-caption">
+      <p class="opening-setting" id="opening-setting"></p>
+      <p class="sr" id="opening-action"></p>
+      <p class="opening-voice"><span>栞</span><span id="opening-line"></span></p>
+    </div>
+    <button class="opening-skip" type="button" autofocus>跳过开场<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 4 8 6-8 6zM15.5 4v12"/></svg></button>
+  </div>
+</dialog>
+<script src="island-scenes.js"></script><script src="island-hours.js"></script><script src="shiori-motion.js"></script><script src="cafe-opening.js"></script>
+<div id="island-paper" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="#desk" aria-label="鼠尾草咖啡厅首页"><img src="assets/crest.svg" alt="" width="46" height="46"><span><strong>鼠尾草咖啡厅</strong><small>SAGE CAFÉ</small></span></a>
+<nav id="main-nav" aria-label="主导航"></nav>
+<div class="mast-actions"><button id="cafe-tour-start" type="button" class="storage-button guide-entry" aria-label="让栞带我参观咖啡厅"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.7C8.5 4.6 5.4 4.3 2.6 5.1v13c3-.9 6.2-.5 9.4 1.5 3.1-2 6.5-2.4 9.4-1.5v-13c-2.8-.8-5.9-.5-9.4 1.6Zm0 0v12.8"/></svg><span>栞的导览</span></button><button id="archive-button" type="button" class="storage-button" data-action="archive"></button></div>
+</div></header>
+<main id="main" class="shell" tabindex="-1"></main>
+<footer class="footer"><span class="foot-mark"></span><span>鼠尾草咖啡厅</span><i></i><span>浮空岛考学手帐</span><button type="button" data-action="archive">存档与备份</button></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" class="icon-btn" aria-label="关闭" data-action="close"></button></div><div id="sheet-body"></div></dialog>
+<dialog id="sage-encounter" aria-labelledby="encounter-title"></dialog>
+<dialog id="shiori-bookmark" aria-labelledby="bookmark-title">
+  <article class="bookmark-sheet">
+    <button type="button" class="bookmark-dismiss" aria-label="关闭便笺"><span aria-hidden="true">×</span></button>
+    <header class="bookmark-head"><time id="bookmark-date"></time><h2 id="bookmark-title" tabindex="-1" autofocus>栞的今日便笺</h2></header>
+    <div id="bookmark-words"></div>
+    <p class="bookmark-signature">栞</p>
+    <div id="bookmark-links"></div>
+    <button type="button" class="bookmark-stow">收好书签</button>
+  </article>
+</dialog>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以打开考学手帐。</noscript>
+<script src="directory-data.js"></script><script src="directory-routes.js"></script><script src="intake-data.js"></script><script src="discipline-badges.js"></script><script src="directory.js"></script><script src="admission-windows.js"></script><script src="admission-actions.js"></script><script src="directory-schedule.js"></script><script src="admission-english.js"></script>
+<script src="requirements.js"></script><script src="brew-catalog.js"></script><script src="brew-rules.js"></script><script src="model.js"></script><script src="ui.js"></script><script src="english-view.js"></script><script src="school-stages.js"></script><script src="cafe-home.js"></script><script src="brew-advice.js"></script><script src="greeting-stock.js"></script><script src="shiori-greetings.js"></script><script src="blackboard-questions.js"></script><script src="blackboard-art.js"></script><script src="blackboard-practice.js"></script><script src="practice-journal.js"></script><script src="cafe-blackboard.js"></script><script src="island-desk.js"></script><script src="sage-discovery.js"></script><script src="exam-calendar-seed.js"></script><script src="exam-registration.js"></script><script src="cafe-handbook.js"></script><script src="app.js"></script><script src="forms.js"></script><script src="brew-counter.js"></script><script src="directory-ui.js"></script><script src="cafe-tour-layout.js"></script><script src="cafe-tour.js"></script>
+<script src="cafe-bookmark.js"></script>
+</body></html>
