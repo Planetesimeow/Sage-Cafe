@@ -90,7 +90,7 @@ window.BrewAdvice=(()=>{
   let card,key='',base='',spoken=false,seen=false,timer,ending,observer,current=null,quietUntil=0,activeBook='';
   const memory=new Map();
   function history(){
-    const tag='sage-cafe.shiori-asides.v1.'+K.mode;
+    const tag=(window.CafeAccount?.cacheKey('asides.')||'sage-cafe.shiori-asides.v1.')+K.mode;
     if(!memory.has(tag)){
       let v;try{v=JSON.parse(sessionStorage.getItem(tag));}catch{}
       memory.set(tag,{at:Number(v?.at)||0,day:typeof v?.day==='string'?v.day:'',used:Array.isArray(v?.used)?v.used.filter(x=>typeof x==='string'):[]});

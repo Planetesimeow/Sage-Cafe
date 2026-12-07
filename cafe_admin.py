@@ -1,5 +1,7 @@
 """Local owner console for applicant news, exam revisions and the café clock."""
 import argparse
+from getpass import getpass
+import cafe_accounts
 from contextlib import closing
 from pathlib import Path
 import json
@@ -19,9 +21,17 @@ def main():
     action.add_argument('--reject',metavar='ID')
     action.add_argument('--status',action='store_true',help='显示日本时间与队列状态')
     action.add_argument('--school',metavar='SCHOOL_ID',help='读取交接包原始候选及出处')
+    action.add_argument('--reset-password',metavar='USERNAME',help='重设账户密码并注销已有会话')
     args=parser.parse_args()
     if not args.db.is_file():parser.error('找不到本地咖啡厅数据库。')
     with closing(connection(args.db)) as db:
+        if args.reset_password:
+            password=getpass('新密码（至少 12 个字符）：')
+            if password!=getpass('再输入一次：'):parser.error('两次密码不同。')
+            try:cafe_accounts.reset_password(db,args.reset_password,password)
+            except cafe_accounts.AccountError as exc:parser.error(str(exc))
+            print('密码已更新。')
+            return
         if args.status:
             out={'tokyo':hb.local_now().isoformat(timespec='seconds'),'edition':hb.service_day(hb.local_now()),
                  'synced_handbooks':db.execute('SELECT count(*) FROM cafe_handbooks').fetchone()[0],

@@ -48,21 +48,39 @@ window.CafeHandbook=(()=>{
   }
   async function sync(){
     if(!online())return;
-    const scope=K.bookScope,s=state(scope);
+    const scope=K.bookScope,s=state(scope),account=window.CafeAccount;
     if(s.sending)return s.sending;
     s.sending=(async()=>{
       for(let n=0;n<5&&online()&&K.bookScope===scope;n++){
-        const snap=projection(K.read()), body=JSON.stringify(snap);
-        if(s.sent===body){s.dirty=false;return;}
-        const res=await CafePractice.request('sync',{snapshot:snap,revision:s.revision,preference:CafePractice.preference?.()},scope);
+        const doc=K.read(), snap=projection(doc);
+        const extra=account?account.payload(scope,doc):{};
+        const fingerprint=JSON.stringify(account?[snap,doc]:snap);
+        const current=s.sent===fingerprint;
+        if(current&&(!account||document.querySelector('#sheet[open] form')||(!s.failed&&Date.now()-(s.checked||0)<25000))){s.dirty=false;return;}
+        const res=current?await CafePractice.request('book-version',{bookRevision:extra.bookRevision},scope):
+          await CafePractice.request('sync',{...extra,snapshot:snap,revision:s.revision,preference:CafePractice.preference?.()},scope);
+        s.checked=Date.now();
+        if(res.status==='current'){s.dirty=false;s.failed=false;account.healthy(scope);return;}
+        if(account&&res.status==='book_conflict'){
+          if(current&&document.querySelector('#sheet[open] form')){
+            s.checked=0;document.addEventListener('close',schedule,{once:true,capture:true});return;
+          }
+          s.sent='';s.dirty=true;
+          if(!account.reconcile(scope,res))throw Error('unresolved notebook changes');
+          continue;
+        }
         s.revision=res.revision;
         if(res.status==='conflict')continue;
         if(res.status!=='synced')throw Error('sync unavailable');
-        s.sent=body;s.failed=false;
+        if(account)account.accepted(scope,res.bookRevision,doc);
+        s.sent=fingerprint;s.failed=false;
       }
-      if(K.bookScope===scope&&s.sent!==JSON.stringify(projection(K.read())))throw Error('sync pending');
+      if(K.bookScope===scope){
+        const doc=K.read(),snap=projection(doc);
+        if(s.sent!==JSON.stringify(account?[snap,doc]:snap))throw Error('sync pending');
+      }
       s.dirty=false;
-    })().catch(err=>{s.failed=true;throw err;}).finally(()=>{s.sending=null;});
+    })().catch(err=>{s.failed=true;account?.failed(scope);throw err;}).finally(()=>{s.sending=null;});
     return s.sending;
   }
   async function refresh(){
@@ -87,7 +105,9 @@ window.CafeHandbook=(()=>{
   }
   function changed(){
     if(!online())return;
-    state(K.bookScope).dirty=true;schedule();
+    state(K.bookScope).dirty=true;
+    if(window.CafeAccount)void refresh();
+    else schedule();
   }
   function onView(){
     if(!online()||displayed===K.bookScope)return;

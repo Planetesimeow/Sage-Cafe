@@ -1,0 +1,4 @@
+{$CAFE_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy cafe:8080
+}

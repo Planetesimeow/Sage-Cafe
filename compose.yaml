@@ -1,0 +1,30 @@
+services:
+  cafe:
+    build: .
+    restart: unless-stopped
+    environment:
+      CAFE_PUBLIC_ORIGIN: https://${CAFE_DOMAIN:?set CAFE_DOMAIN}
+      EJU_TOEFL_DEEPSEEK_KEY: ${EJU_TOEFL_DEEPSEEK_KEY:-}
+      # The app has no published port. Only the edge proxy shares this network.
+      CAFE_TRUSTED_PROXY: "*"
+    volumes:
+      - cafe-data:/data
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      cafe:
+        condition: service_healthy
+    environment:
+      CAFE_DOMAIN: ${CAFE_DOMAIN:?set CAFE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy-config:/config
+volumes:
+  cafe-data:
+  certificates:
+  caddy-config:

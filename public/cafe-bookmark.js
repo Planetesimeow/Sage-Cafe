@@ -5,7 +5,7 @@ window.CafeBookmark=(()=>{
   let visitDay='',fallbackReady=false,pending=false,openedDay='',openedBook='';
   // Tokyo's four o'clock edition. The selected island scenery has its own clock.
   const edition=(ms=Date.now())=>new Date(ms+5*3600000).toISOString().slice(0,10);
-  const seenKey=()=> 'sage-cafe.bookmark.v1.'+Kazami.bookScope;
+  const seenKey=()=> (window.CafeAccount?.cacheKey('bookmark.')||'sage-cafe.bookmark.v1.')+Kazami.bookScope;
   function seen(key,day){
     try{if(localStorage.getItem(key)===day)return true;}catch{}
     return remembered.get(key)===day;

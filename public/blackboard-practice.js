@@ -7,8 +7,9 @@ window.CafePractice = (() => {
   const reading={detail:'细节理解',inference:'推断'};
   const books=new Map(),letters='ABCD';
   const pick=list=>list[Math.floor(Math.random()*list.length)];
-  const allowed=()=>enabled&&!Kazami.rehearsing;
-  const key=scope=>'sage-cafe.practice.v1.'+scope;
+  const allowed=()=>enabled&&!Kazami.rehearsing&&(!window.CafeAccount||Kazami.mode==='personal');
+  const ownerHeader=()=>({'X-Cafe-Account':window.CafeAccount?.id||'guest'});
+  const key=scope=>window.CafeAccount?.cacheKey('practice.'+scope)||'sage-cafe.practice.v1.'+scope;
   let handshake=null,handshakeDay='',topics={};
 
   function current(){
@@ -37,8 +38,9 @@ window.CafePractice = (() => {
   async function connect(){
     const day=new Date().toDateString();
     if(handshakeDay!==day){handshake=null;handshakeDay=day;}
-    if(!handshake){const start=()=>fetch('/api/practice/session',{credentials:'same-origin',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(10000)}).then(async res=>{
+    if(!handshake){const start=()=>fetch('/api/practice/session',{headers:ownerHeader(),credentials:'same-origin',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(10000)}).then(async res=>{
       const data=await res.json();
+      if(data.status==='account_changed'){location.reload();throw Error('account changed');}
       if(!res.ok||data.service!=='sage-cafe-practice-v1')throw Error('练习服务暂时没有连上。');
       topics=data.general_topics;
       return data;
@@ -50,9 +52,9 @@ window.CafePractice = (() => {
   async function request(name,body,scope=Kazami.bookScope){
     await connect();
     const res=await fetch('/api/practice/'+name,{method:'POST',credentials:'same-origin',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(20000),
-      headers:{'Content-Type':'application/json'},body:JSON.stringify({book:scope,...body})});
+      headers:{'Content-Type':'application/json',...ownerHeader()},body:JSON.stringify({book:scope,...body})});
     const data=await res.json();
-    if(res.status===401)handshake=null;
+    if(res.status===401){handshake=null;if(data.status==='account_changed')location.reload();}
     if(!res.ok)throw Error(data.message||'练习服务暂时没有连上。');
     return data;
   }

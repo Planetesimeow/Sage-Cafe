@@ -3,7 +3,7 @@
 window.ShioriGreetings = (() => {
   const stock=window.ShioriGreetingStock || {};
   const banks=new Map(), attempts=new Map(), books=new Map();
-  const prefix='sage-cafe.greetings.v1.';
+  const prefix=window.CafeAccount?.cacheKey('greetings.')||'sage-cafe.greetings.v1.';
   let visit=null;
 
   function recall(key) {
@@ -61,7 +61,7 @@ window.ShioriGreetings = (() => {
     const key=[scope,date,period.id,index,scene.follows?scene.segment:'manual',reply].join('|');
     if (visit?.key===key) return visit.line;
     const memory=history(scope), cached=bankFor(period);
-    if (!window.CafePractice?.allowed() && !document.hidden && !document.querySelector('dialog[open]')) topUp(period,date);
+    if (!window.CafeAccount && !window.CafePractice?.allowed() && !document.hidden && !document.querySelector('dialog[open]')) topUp(period,date);
     const daily=window.CafeHandbook?.lines(period.id)||[];
     const poseLines=[fixed,...(cached?.poses[index]||[]),...(stock[period.id]?.[index]||[])];
     let chosen=fixed;
