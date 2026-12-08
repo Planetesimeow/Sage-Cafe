@@ -41,7 +41,10 @@
 }
 .opening-skip:hover {background:#302b29e0;}
 .opening-skip:focus-visible,.opening-replay:focus-visible {outline:2px solid #efc66e;outline-offset:3px;}
-#cafe-opening[data-state="loading"] :is(.opening-actor,.opening-caption,.opening-sky-fx) {visibility:hidden;}
+.opening-loading {display:none;margin:0;font:500 clamp(16px,1.3vw,20px)/1.5 var(--serif);}
+#cafe-opening[data-state="loading"] .opening-world {visibility:hidden;}
+#cafe-opening[data-state="loading"] .opening-caption > :not(.opening-loading) {display:none;}
+#cafe-opening[data-state="loading"] .opening-loading {display:block;}
 .opening-sky-fx,.opening-prop-fx {pointer-events:none;}
 .opening-sky-fx i,.opening-prop-fx i {position:absolute;display:none;margin:0;}
 .opening-prop-fx {position:absolute;inset:0;}
