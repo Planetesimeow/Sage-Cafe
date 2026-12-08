@@ -67,6 +67,13 @@ window.IslandDesk = (() => {
     motifs.dataset.period = period.id;
   }
 
+  function syncDescription(scene = H.view()) {
+    const node=document.querySelector('#island-window .scene-description');
+    if (!node) return;
+    const text=ShioriGreetings.description(scene);
+    if (node.textContent!==text) node.textContent=text;
+  }
+
   function sync(scene = H.view()) {
     const {period,state,index,follows} = scene;
     const root = document.documentElement;
@@ -78,12 +85,12 @@ window.IslandDesk = (() => {
     const frame = document.getElementById('island-window');
     if (!frame) { ShioriGreetings.leave(); idle(null,''); ShioriMotion.detach(); BrewAdvice.detach(); return; }
     CafeBlackboard.sync(period);
+    syncDescription(scene);
     if (frame.dataset.period !== period.id) {
       const art = frame.querySelector('.scene-art');
       art.src = period.image;
       art.alt = period.scenery;
       frame.querySelector('#hero-title').textContent = period.title;
-      frame.querySelector('.scene-description').textContent = period.description;
       frame.querySelector('.scene-place').textContent = period.place;
       frame.querySelector('.scene-name').textContent = period.name;
       frame.querySelector('.scene-range').textContent = period.range;
@@ -143,5 +150,5 @@ window.IslandDesk = (() => {
     const {period,state} = H.view();
     return '<p class="note-scene">' + icon(period.icon,16) + esc(period.name + ' · ' + state.name) + '</p>';
   }
-  return {windowPanel,readerPanel,sync,talk,change,noteIntro};
+  return {windowPanel,readerPanel,sync,syncDescription,talk,change,noteIntro};
 })();

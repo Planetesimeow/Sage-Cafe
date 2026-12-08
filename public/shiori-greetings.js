@@ -4,7 +4,7 @@ window.ShioriGreetings = (() => {
   const stock=window.ShioriGreetingStock || {};
   const banks=new Map(), attempts=new Map(), books=new Map();
   const prefix=window.CafeAccount?.cacheKey('greetings.')||'sage-cafe.greetings.v1.';
-  let visit=null;
+  let visit=null, descriptionVisit=null;
 
   function recall(key) {
     try { return JSON.parse(localStorage.getItem(prefix+key)); } catch { return null; }
@@ -43,7 +43,30 @@ window.ShioriGreetings = (() => {
         if (!validBank(data,period)) return;
         banks.set(id,data); save('bank.'+id,data);
         if (data.day!==date) attempts.set(id,Date.now()+3600000);
+        window.dispatchEvent(new Event('shiori-greetings-updated'));
       }).catch(()=>{});
+  }
+  function description(scene) {
+    const {period,date,time}=scene;
+    if (Kazami.rehearsing) return period.description;
+    const hosted=!window.CafeAccount && !window.CafePractice?.allowed();
+    const day=hosted || time>='04:00' ? date : Kazami.shift(date,-1);
+    const key=[Kazami.bookScope,day,period.id].join('|');
+    if (descriptionVisit?.key===key) return descriptionVisit.text;
+    descriptionVisit=null;
+    const bank=hosted ? bankFor(period) : window.CafeHandbook?.current();
+    const lines=hosted ? bank?.descriptions : bank?.descriptions?.[period.id];
+    if (bank?.day!==day || !Array.isArray(lines) || !lines.length) return period.description;
+    const choices=[...new Set([period.description,...lines.filter(s=>typeof s==='string' && s.trim())])];
+    const storageKey=prefix+'description.'+Kazami.bookScope+'.'+period.id;
+    let last;
+    try { last=sessionStorage.getItem(storageKey); } catch {}
+    const fresh=choices.filter(text=>text!==last);
+    const pool=fresh.length?fresh:choices;
+    const text=pool[Math.floor(Math.random()*pool.length)];
+    try { sessionStorage.setItem(storageKey,text); } catch {}
+    descriptionVisit={key,text};
+    return text;
   }
   const normalize = text => text.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
   function select(lines,recent) {
@@ -81,5 +104,5 @@ window.ShioriGreetings = (() => {
     visit={key,line:chosen};
     return visit.line;
   }
-  return {line,leave(){visit=null;}};
+  return {line,description,leave(){visit=null;descriptionVisit=null;}};
 })();

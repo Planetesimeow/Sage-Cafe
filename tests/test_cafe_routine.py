@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from sage_cafe import cafe_handbook as hb
 from sage_cafe import cafe_exam_news as exam_news
+from sage_cafe import shiori_daily
 from sage_cafe.cafe_routine import CafeRoutine, office
 from cafe_server import connection, prepare_database, request_progress, run_action, ROOT
 from practice_engine import bank
@@ -110,6 +111,29 @@ class RoutineTests(unittest.TestCase):
         self.assertFalse(self.r.execute_one('note'))
         tries=self.db.execute("SELECT tries FROM cafe_jobs WHERE kind='note' AND slot='2026-12-07'").fetchone()[0]
         self.assertEqual(tries,1)
+
+    def test_daily_job_serves_scene_descriptions_with_the_greetings(self):
+        calls = []
+        def generate(system, payload):
+            calls.append(payload)
+            return {'note': '窗边的小桌替你留着呢。',
+                    'greetings': {k: [shiori_daily.STOCK[k][0]] for k in shiori_daily.SCENES},
+                    'descriptions': {k: [scene] for k, scene in shiori_daily.SCENES.items()}}
+        self.r.call = generate
+        self.sync()
+        self.assertTrue(self.r.execute_one('note'))
+        self.assertFalse(self.r.execute_one('note'))
+        self.raw['tasks'] = [{'id':'a','title':'还书','due':'2026-12-07'}]
+        self.sync(rev=1)
+        card = self.r.wake(self.db, self.user, self.scope, 'daily', {})
+        self.assertEqual(card['descriptions']['morning'], [shiori_daily.SCENES['morning']])
+        self.assertEqual(card['quality'], 'ai')
+        self.assertIn('还书', card['note'])
+        self.assertEqual(len(calls), 1)
+        self.now += timedelta(days=1)
+        self.r.plan(self.db, self.now)
+        self.r.execute_one('note')
+        self.assertEqual(calls[-1]['上期场景描述'], card['descriptions'])
 
     def test_pinned_topic_without_a_reviewed_reserve_keeps_the_request(self):
         from practice_engine.items import skills_for
