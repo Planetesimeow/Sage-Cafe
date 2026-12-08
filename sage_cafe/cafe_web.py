@@ -15,6 +15,7 @@ from string import Template
 from urllib.parse import parse_qs, urlsplit
 
 from . import cafe_accounts as accounts
+from . import cafe_artwork as artwork
 from . import cafe_handbook as hb
 from . import cafe_monitor as monitor
 from . import cafe_monitor_view as monitor_view
@@ -92,9 +93,10 @@ class CafeWeb:
         self.routine=routine
         self.practice=practice
         self.origin=origin_value(public_origin) if public_origin else None
-        self.account_template=Template((self.root/'sage_cafe/templates/account.html').read_text(encoding='utf-8'))
-        self.monitor_template=Template((self.root/'sage_cafe/templates/monitor.html').read_text(encoding='utf-8'))
-        self.review_template=Template((self.root/'sage_cafe/templates/reviews.html').read_text(encoding='utf-8'))
+
+    def page_template(self,name):
+        text=(self.root/'sage_cafe/templates'/name).read_text(encoding='utf-8')
+        return Template(artwork.version_urls(self.public,text))
 
     def __call__(self,env,start_response):
         path=env.get('PATH_INFO') or '/'
@@ -199,7 +201,7 @@ class CafeWeb:
             can_review=reviews.allowed(db,user)
         if path=='/api/admin/monitor':
             return api(data)
-        html=monitor_view.render(self.monitor_template,data,source,level,can_review)
+        html=monitor_view.render(self.page_template('monitor.html'),data,source,level,can_review)
         return reply(200,html,'text/html; charset=utf-8',PRIVATE)
 
     def review_page(self,env,db,path,method,user,token,local_test):
@@ -220,7 +222,7 @@ class CafeWeb:
             with db:
                 db.execute('BEGIN')
                 listing=reviews.queue(db,domain,history,int(page))
-            html=review_view.queue(self.review_template,listing,domain,history,can_monitor)
+            html=review_view.queue(self.page_template('reviews.html'),listing,domain,history,can_monitor)
             return reply(200,html,'text/html; charset=utf-8',PRIVATE)
         match=re.fullmatch(r'/admin/reviews/(notice|exam)/([a-f0-9]{32}|[a-f0-9]{64})(?:/source/(current|previous))?',path)
         if not match:return api({},404)
@@ -250,7 +252,7 @@ class CafeWeb:
         with db:
             db.execute('BEGIN')
             record=reviews.detail(db,kind,key)
-        html=review_view.detail(self.review_template,record,token,can_monitor,message)
+        html=review_view.detail(self.page_template('reviews.html'),record,token,can_monitor,message)
         return reply(status,html,'text/html; charset=utf-8',PRIVATE)
 
     def static(self,env,path):
@@ -263,7 +265,14 @@ class CafeWeb:
         # HTML is always rendered with the correct account context.
         if resource.suffix.lower()=='.html':
             return api({},404)
-        headers=[('Content-Type',mimetypes.guess_type(resource.name)[0] or 'application/octet-stream'),
+        mime=mimetypes.guess_type(resource.name)[0] or 'application/octet-stream'
+        if resource.parent==self.public/'assets' and resource.suffix in artwork.IMAGE_SUFFIXES:
+            return artwork.image_response(resource,env,mime)
+        if resource.suffix in ('.css','.js'):
+            source=artwork.source_with_artwork(resource,artwork.file_signature(resource))
+            if source is not None:
+                return reply(200,artwork.version_urls(self.public,source),mime,[('Cache-Control','no-cache')])
+        headers=[('Content-Type',mime),
                  ('Content-Length',str(resource.stat().st_size)),('Cache-Control','no-cache')]
         if env['REQUEST_METHOD']=='HEAD':
             return 200,headers,[]
@@ -326,7 +335,7 @@ class CafeWeb:
                       '<a href="/account/register">第一次来？注册一个账户</a>')+'</p>')
             if not self.origin:
                 controls+='<p class="account-switch"><a href="/#desk">打开本机访客手帐</a></p>'
-        html=self.account_template.substitute(principal=user['id'] if user else 'guest',title=escape(title),intro=escape(intro),controls=controls,
+        html=self.page_template('account.html').substitute(principal=user['id'] if user else 'guest',title=escape(title),intro=escape(intro),controls=controls,
               error='<p class="account-error" role="alert">'+escape(error)+'</p>' if error else '')
         return reply(status,html,'text/html; charset=utf-8',PRIVATE)
 
@@ -337,7 +346,8 @@ class CafeWeb:
                             separators=(',',':'),allow_nan=False).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
             boot='<script type="application/json" id="cafe-account-data">'+data+'</script>'
         marker='<meta name="cafe-practice-api" content="v1"><meta name="cafe-principal" content="'+(user['id'] if user else 'guest')+'">'+boot
-        html=(self.public/'index.html').read_text(encoding='utf-8').replace('<!--cafe-account-data-->',marker)
+        source=(self.public/'index.html').read_text(encoding='utf-8')
+        html=artwork.version_urls(self.public,source).replace('<!--cafe-account-data-->',marker)
         label='我的账户' if user else '登录 / 注册'
         html=html.replace('<!--cafe-account-link-->','<a href="/account" class="storage-button account-link">'+label+'</a>')
         return reply(200,html,'text/html; charset=utf-8',PRIVATE)
