@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import cafe_handbook as hb
-import cafe_exam_news as exam_news
-from cafe_routine import CafeRoutine, office
+from sage_cafe import cafe_handbook as hb
+from sage_cafe import cafe_exam_news as exam_news
+from sage_cafe.cafe_routine import CafeRoutine, office
 from cafe_server import connection, prepare_database, request_progress, run_action, ROOT
 from practice_engine import bank
 from practice_engine.deepseek import ServiceError

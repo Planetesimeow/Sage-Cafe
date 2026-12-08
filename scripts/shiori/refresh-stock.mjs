@@ -1,7 +1,7 @@
 // Refresh the offline dialogue bank explicitly, using a key file outside this project.
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
-import {periods,generateBatch} from '../../worker/greetings.mjs';
+import {periods,generateBatch} from '../../hosting/sites/worker/greetings.mjs';
 const {values} = parseArgs({options:{'key-file':{type:'string'},out:{type:'string'}}});
 if (!values['key-file'] || !values.out) throw new Error('Use --key-file <private file> --out <greeting-stock.js>');
 const key=(await readFile(values['key-file'],'utf8')).trim().replace(/^(?:export )?DEEPSEEK_API_KEY=/,'').replace(/^["']|["']$/g,'');

@@ -8,12 +8,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && install -d -m 0700 -o cafe -g cafe /data
 COPY requirements-cloud.txt ./
 RUN pip install --no-cache-dir -r requirements-cloud.txt
-COPY *.py ./
+COPY cafe_server.py cafe_admin.py ./
 COPY public/ public/
-COPY templates/ templates/
+COPY sage_cafe/ sage_cafe/
 COPY practice_engine/ practice_engine/
 COPY admissions/ admissions/
-COPY --chown=10001:10001 ["2028入学季/", "2028入学季/"]
+# Keep a private-umask checkout readable by the unprivileged application user.
+RUN chmod -R a+rX /app
 USER 10001:10001
 VOLUME ["/data"]
 EXPOSE 8080

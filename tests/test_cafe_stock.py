@@ -9,9 +9,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import cafe_handbook as hb
-import cafe_stock as stock
-from cafe_routine import CafeRoutine
+from sage_cafe import cafe_handbook as hb
+from sage_cafe import cafe_stock as stock
+from sage_cafe.cafe_routine import CafeRoutine
 from cafe_server import connection, prepare_database, request_progress, run_action
 from practice_engine import bank, journal
 
@@ -175,7 +175,7 @@ class StockTests(unittest.TestCase):
         self.assertEqual(requests[0],requests[1])
 
     def test_empty_shelf_does_not_schedule_bulk_on_a_daytime_wake_or_for_demo(self):
-        from cafe_routine import office
+        from sage_cafe.cafe_routine import office
         from cafe_server import ROOT
         office(self.db,ROOT)
         hb.sync(self.db,'demo-owner','demo.2028',self.raw,0,self.clock)

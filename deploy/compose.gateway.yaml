@@ -1,0 +1,16 @@
+services:
+  cafe:
+    command: []
+    environment:
+      CAFE_PUBLIC_ORIGIN: "https://${CAFE_DOMAIN:?set the public cafe hostname}"
+      CAFE_TRUSTED_PROXY: "${CAFE_TRUSTED_PROXY:-}"
+      EJU_TOEFL_DEEPSEEK_KEY: "${EJU_TOEFL_DEEPSEEK_KEY:-}"
+    networks:
+      default:
+      gateway:
+        aliases:
+          - sage-cafe-app
+networks:
+  gateway:
+    external: true
+    name: "${CAFE_GATEWAY_NETWORK:?set the existing gateway network}"

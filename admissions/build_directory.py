@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Sage Café offline directory from a release ZIP and its handoff Markdown.
 
-Usage: python3 build_directory.py RELEASE.zip HANDOFF.md directory-data.js
+Usage: python3 -m admissions.build_directory RELEASE.zip HANDOFF.md directory-data.js
 The release is read as data. Nothing from the archive is executed or extracted.
 """
 import argparse

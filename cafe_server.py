@@ -12,15 +12,15 @@ import webbrowser
 from urllib.parse import urlsplit
 from wsgiref.simple_server import WSGIServer, make_server
 
-import cafe_accounts
-import cafe_monitor as monitor
-import cafe_reviews as reviews
-from cafe_web import CafeWeb, SERVICE, origin_value
-from exam_calendar import ExamCalendar
-from cafe_exam_news import ExamNews
-from cafe_db import connection
-import cafe_handbook as hb
-from cafe_routine import CafeRoutine, office
+from sage_cafe import __version__, cafe_accounts
+from sage_cafe import cafe_monitor as monitor
+from sage_cafe import cafe_reviews as reviews
+from sage_cafe.cafe_web import CafeWeb, SERVICE, origin_value
+from sage_cafe.exam_calendar import ExamCalendar
+from sage_cafe.cafe_exam_news import ExamNews
+from sage_cafe.cafe_db import connection
+from sage_cafe import cafe_handbook as hb
+from sage_cafe.cafe_routine import CafeRoutine, office
 from practice_engine import bank, journal
 from practice_engine.items import Invalid, compact, skills_for
 
@@ -165,6 +165,7 @@ class LocalServer(ThreadingMixIn,WSGIServer):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version',action='version',version=f'鼠尾草咖啡厅 {__version__}')
     parser.add_argument('--port',type=int,default=None)
     parser.add_argument('--db',type=Path,default=Path(os.environ.get('CAFE_PRACTICE_DB',ROOT/'var/practice.sqlite3')))
     parser.add_argument('--open',action='store_true',help='在浏览器打开本机咖啡厅')

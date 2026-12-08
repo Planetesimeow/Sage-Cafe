@@ -12,9 +12,9 @@ import time
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
-from cafe_accounts import BOOK_YEARS
-from cafe_db import connection
-from cafe_editorial import EditorialError
+from .cafe_accounts import BOOK_YEARS
+from .cafe_db import connection
+from .cafe_editorial import EditorialError
 
 TOKYO = ZoneInfo('Asia/Tokyo')
 BEIJING = ZoneInfo('Asia/Shanghai')
@@ -184,12 +184,12 @@ def diagnostic(exc):
 
 def location(exc):
     """Identify the deepest application frame without paths, locals, messages or source text."""
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     frame = exc.__traceback__
     where = None
     while frame:
         path = Path(frame.tb_frame.f_code.co_filename)
-        if path.parent in (root,root/'practice_engine') and re.fullmatch(r'[a-z_][a-z0-9_]*\.py',path.name):
+        if path.parent in (root,root/'sage_cafe',root/'admissions',root/'practice_engine') and re.fullmatch(r'[a-z_][a-z0-9_]*\.py',path.name):
             where = f'{path.relative_to(root)}:{frame.tb_lineno}'
         frame = frame.tb_next
     return where

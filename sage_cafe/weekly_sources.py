@@ -365,7 +365,7 @@ def _pdf(raw):
 def _sina(raw, url):
     # These pages include replies and other accounts' recommendations. Only
     # the verified testing agency's own text can serve as exam evidence.
-    import exam_sources_cn as china
+    from . import exam_sources_cn as china
 
     root = china._Page(raw).root
     if url == china.FEED:
@@ -766,7 +766,7 @@ def _read_one(db, scope, url, hosts, fetch, extract, when, cutoff, programs, for
         digest = sha256(body.encode()).hexdigest()
         changed = previous['digest'] != digest
         dated_new = bool(published and cutoff < published)
-        from exam_sources_cn import FEED as china_exam_feed
+        from .exam_sources_cn import FEED as china_exam_feed
 
         eligible = (
             url != china_exam_feed

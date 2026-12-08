@@ -2,6 +2,8 @@
 
 和浮空岛咖啡厅的店员栞一起准备日本本科考学。窗边手帐可以记录 EJU、托福、雅思和 JLPT N1 成绩，搜索大学与专业、调配志望顺位，并把已选路线的正式日程放进日历。
 
+当前版本为 **1.0.0**。[版本记录](CHANGELOG.md)
+
 ## 在本机开店
 
 需要 Python 3.10 或更新版本和日本时区数据。在项目根目录运行下面的命令。macOS 也可以双击「启动咖啡厅练习.command」。
@@ -14,39 +16,9 @@ python3 cafe_server.py --open
 
 DeepSeek 服务从环境变量 `EJU_TOEFL_DEEPSEEK_KEY` 或本机专用密钥文件读取凭据。首次配置可运行 `python3 -m practice_engine.configure_key`。公告 PDF 可使用系统的 `pdftotext` 或 Python 的 `pypdf` 提取正文。
 
-## 在服务器开店
+## 部署与备份
 
-单台服务器运行一个应用实例和一个 HTTPS 入口。需要 Docker Engine、Compose，以及一条指向这台服务器的域名解析。开放 80 和 443 端口。在仓库根目录的本机 `.env` 写入实际域名，启用 AI 时再提供服务端密钥。Git 已忽略这个文件。
-
-```dotenv
-CAFE_DOMAIN=cafe.example.com
-EJU_TOEFL_DEEPSEEK_KEY=
-```
-
-```sh
-docker compose up -d --build
-docker compose ps
-```
-
-打开自己的域名，选择「第一次来？注册一个账户」。用户名可以用中日文、字母和数字，密码至少 12 个字符。Caddy 负责 HTTPS，Waitress 提供网页服务，SQLite 和任务队列在 `cafe-data` 持久卷中。更新时再次运行上面的启动命令并继续使用同一个卷。上线前可用 `GET /healthz` 检查实例。日常备份应从数据库的 SQLite 在线备份接口或停机后的完整数据卷取得。
-
-两台设备同时修改不同记录时，手帐会合并改动。两边改到同一个字段时，页面会让本人选择。忘记密码时，可由运营者核实本人后通过终端重置，新密码由交互式提示读取，旧会话随即失效。
-
-```sh
-docker compose exec cafe python cafe_admin.py --reset-password 用户名
-```
-
-已有外部 HTTPS 代理时也可以直接运行应用镜像。提供 `CAFE_PUBLIC_ORIGIN=https://自己的域名`，将 `/data` 挂载为持久卷，只通过代理转发给应用。只有部署在受控代理内网时才配置 `CAFE_TRUSTED_PROXY`；Compose 内的应用端口只在该栈内可达。本机可用下列方式验收要求登录的云端模式。
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-cloud.txt
-CAFE_PUBLIC_ORIGIN=http://127.0.0.1:8080 .venv/bin/python cafe_server.py --cloud --port 8080 --db var/cloud-preview.sqlite3 --no-jobs
-```
-
-`--no-jobs` 用于验收账户与持久化，正式启动命令会同时运行日本时间的便笺、公告核对和补题任务。
-
-在已有 Docker 引擎的机器或 CI 上运行 `python3 scripts/check_cloud.py`，可以构建正式镜像、注册临时账号并保存待办，再更换容器，用同一数据卷登录和读回记录。脚本会清理自己的临时容器、卷和测试账号。
+生产版使用 Docker、HTTPS 网关和 SQLite 持久卷。独立域名、共用网关、更新镜像和恢复手帐的操作都从仓库根目录执行。[部署与备份](docs/deployment.md)
 
 ## 运营监控
 
@@ -83,25 +55,31 @@ CAFE_PUBLIC_ORIGIN=http://127.0.0.1:8080 .venv/bin/python cafe_server.py --cloud
 
 | 位置 | 内容 |
 | --- | --- |
-| `public/` | 网页、插画、字体授权、学校名录和当届资料索引 |
-| `practice_engine/` | 自适应命题、双审、判分与练习记录 |
-| `cafe_stock.py`、`cafe_routine.py` | 个人题目库存、便笺、东京时钟和持久化任务队列 |
-| `admissions/`、`2028入学季/` | 发布清单、核对规则，以及清单按摘要验证的两份全国原始交接包 |
-| `worker/`、`app/` | 托管前端和轻量问候服务 |
+| `cafe_server.py`、`cafe_admin.py` | 启动服务和管理账号、公告复核、定时任务 |
+| `sage_cafe/` | 账户、手帐、考试、调度、监控和服务端页面模板 |
+| `public/` | 网页、插图、字体授权，以及考生使用的学校和专业索引 |
+| `practice_engine/` | 小黑板命题、审题、判分和练习记录 |
+| `admissions/` | 名录及日程的编译工具、发布清单和核对规则。两份全国交接包在 `admissions/sources/2028/` |
+| `deploy/`、`scripts/` | 网关配置、数据库备份恢复、容器验收和离线版生成 |
+| `hosting/sites/` | 可选的 Sites 托管工程，复用 `public/` 中的同一套网页和插图 |
+| `tests/` | Python 与 JavaScript 测试 |
+| `docs/` | AI 接入说明和插图创作资料 |
+| `var/`、`artifacts/` | 本机手帐数据库和生成的离线页面、预览素材，均由所在设备保管 |
 
-原始招生核对结果保留来源和适用范围。学校尚未公布的 2028 日期继续显示为待公布。更多运行细节见 [AI 接入说明](AI接入.md)。
+原始招生核对结果保留来源和适用范围。学校尚未公布的 2028 日期继续显示为待公布。更多运行细节见 [AI 接入说明](docs/AI接入.md)。
 
 ## 校验与离线版
 
 ```sh
-python3 -B -m unittest discover -s tests -p 'test_*.py'
-node --test tests/*.test.mjs
-python3 make_offline.py 鼠尾草咖啡厅.html
+python3 scripts/check_release.py
+python3 scripts/make_offline.py
 ```
 
-JavaScript 测试使用 Node.js 22.13 或更新版本。自动测试通过模拟服务验证出题与故障恢复。生成的离线网页可用于查看手帐和样题，现场出题与定时补库由本机 Python 服务执行。
+发布检查运行 Python 和前端测试、核对招生索引，并在临时目录生成离线页面。加上 `--container` 可在 Docker 中验证注册、更换容器和备份恢复。JavaScript 测试使用 Node.js 22.13 或更新版本。自动测试通过模拟服务验证出题与故障恢复。生成的离线网页可用于查看手帐和样题，现场出题与定时补库由本机 Python 服务执行。
 
-单独构建原有 Sites 前端时，先从 `.openai/hosting.example.json` 复制出本机的 `.openai/hosting.json`，再按项目的 `npm run install:ci` 和 `npm run build` 构建。连接既有托管项目时使用该项目自己的绑定。
+离线版默认写入 `artifacts/offline/鼠尾草咖啡厅.html`。重建招生索引可在根目录运行 `python3 -m admissions.build_intakes`，程序会核对两份原始交接包的 SHA-256。
+
+构建可选的 Sites 前端时，在 `hosting/sites/` 内从 `.openai/hosting.example.json` 复制出本机的 `.openai/hosting.json`。然后在仓库根目录运行 `npm run install:ci` 和 `npm run build`。连接既有托管项目时使用该项目自己的绑定。
 
 
 ## 留待后续讨论

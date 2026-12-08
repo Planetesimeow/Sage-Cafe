@@ -7,17 +7,17 @@ import json
 import logging
 import threading
 
-import cafe_accounts
-import cafe_handbook as hb
-import cafe_exam_news
-import cafe_monitor as monitor
-import cafe_reviews as reviews
-import cafe_stock
-import intake_evidence
-import shiori_daily
-import weekly_sources
-from cafe_db import connection
-from cafe_editorial import EditorialError, call_json, extract_news
+from . import cafe_accounts
+from . import cafe_handbook as hb
+from . import cafe_exam_news
+from . import cafe_monitor as monitor
+from . import cafe_reviews as reviews
+from . import cafe_stock
+from admissions import intake_evidence
+from . import shiori_daily
+from . import weekly_sources
+from .cafe_db import connection
+from .cafe_editorial import EditorialError, call_json, extract_news
 from practice_engine import bank, journal
 
 EXAM_SOURCES={
@@ -32,7 +32,7 @@ def office(db,root):
     intake_evidence.setup(db,root)
     weekly_sources.setup(db)
     cafe_exam_news.setup(db)
-    from exam_calendar import SEED_PREFIX
+    from .exam_calendar import SEED_PREFIX
     seed=(root/'public/exam-calendar-seed.js').read_text(encoding='utf-8').strip()
     feeds=json.loads(seed.removeprefix(SEED_PREFIX).rstrip(';'))['feeds']
     for key,item in feeds.items():

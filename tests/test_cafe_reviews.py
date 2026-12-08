@@ -9,17 +9,17 @@ from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import urlencode, urlsplit
 
-import cafe_accounts as accounts
-import cafe_exam_news as exams
-import cafe_handbook as hb
-import cafe_monitor as monitor
-import cafe_reviews as reviews
-from cafe_db import connection
-from cafe_routine import CafeRoutine, office
+from sage_cafe import cafe_accounts as accounts
+from sage_cafe import cafe_exam_news as exams
+from sage_cafe import cafe_handbook as hb
+from sage_cafe import cafe_monitor as monitor
+from sage_cafe import cafe_reviews as reviews
+from sage_cafe.cafe_db import connection
+from sage_cafe.cafe_routine import CafeRoutine, office
 from cafe_server import ROOT, prepare_database, request_progress, run_action
-from cafe_web import CafeWeb
-from exam_calendar import ExamCalendar
-import weekly_sources as news
+from sage_cafe.cafe_web import CafeWeb
+from sage_cafe.exam_calendar import ExamCalendar
+from sage_cafe import weekly_sources as news
 from test_weekly_sources import SCOPE, PROGRAM, ROUTE, NOTICE, SCOPE_QUOTE, candidate, guide, html, moment, quote
 
 

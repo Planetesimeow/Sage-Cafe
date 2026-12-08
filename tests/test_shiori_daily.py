@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import Mock
 
-import shiori_daily as daily
+from sage_cafe import shiori_daily as daily
 
 
 def card_input():
