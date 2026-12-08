@@ -8,14 +8,14 @@ import json
 import re
 import unittest
 
-import cafe_accounts
-import cafe_handbook as hb
-import cafe_monitor as monitor
-import cafe_stock
-from cafe_db import connection
-from cafe_routine import CafeRoutine, office
+from sage_cafe import cafe_accounts
+from sage_cafe import cafe_handbook as hb
+from sage_cafe import cafe_monitor as monitor
+from sage_cafe import cafe_stock
+from sage_cafe.cafe_db import connection
+from sage_cafe.cafe_routine import CafeRoutine, office
 from cafe_server import ROOT, prepare_database, request_progress, run_action
-from cafe_web import CafeWeb, origin_value
+from sage_cafe.cafe_web import CafeWeb, origin_value
 
 
 def notebook(title=None):
@@ -87,7 +87,7 @@ class AccountsTest(unittest.TestCase):
         self.assertIn('错误日志'.encode(),raw)
         report=json.loads(self.call('/api/admin/monitor?days=1&source=web',token=operator)[2])
         self.assertEqual((report['errors']['rows'][0]['http'],report['activity']['active']),(500,2))
-        self.assertRegex(report['errors']['rows'][0]['location'],r'^cafe_web\.py:[1-9][0-9]*$')
+        self.assertRegex(report['errors']['rows'][0]['location'],r'^sage_cafe/cafe_web\.py:[1-9][0-9]*$')
         self.assertNotIn(b'private detail',raw)
         self.assertEqual(self.call('/api/admin/monitor?days=999',token=operator)[0],400)
         self.assertEqual(self.call('/admin/monitor',method='POST',token=operator)[0],405)

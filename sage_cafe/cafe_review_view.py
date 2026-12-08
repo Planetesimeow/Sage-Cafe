@@ -3,9 +3,9 @@ from datetime import datetime
 from html import escape
 from urllib.parse import urlencode, urlsplit
 
-import cafe_exam_news as exams
-import cafe_reviews as reviews
-import weekly_sources as news
+from . import cafe_exam_news as exams
+from . import cafe_reviews as reviews
+from . import weekly_sources as news
 
 ROOT='/admin/reviews'
 KINDS={'news':'公告','schedule':'日程','deadline':'截止日期','change':'变更','eligibility':'报考资格','stop':'停招','conflict':'来源冲突'}

@@ -4,8 +4,8 @@ from datetime import datetime, timedelta
 import hashlib
 import json
 
-import cafe_handbook as hb
-from cafe_db import connection
+from . import cafe_handbook as hb
+from .cafe_db import connection
 from practice_engine import bank
 
 FIELDS=('date','open','openTime','regular','regularTime','close','closeTime')

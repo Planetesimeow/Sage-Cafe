@@ -1,6 +1,6 @@
 import unittest
 
-import exam_sources_jp as source
+from sage_cafe import exam_sources_jp as source
 
 
 ETS_TABLE = """<table><thead><tr><td>2026年-2027年 TOEFL iBT 会場実施日</td></tr></thead>

@@ -1,18 +1,18 @@
 """Local owner console for applicant news, exam revisions and the café clock."""
 import argparse
 from getpass import getpass
-import cafe_accounts
+from sage_cafe import cafe_accounts
 from contextlib import closing
 from pathlib import Path
 import json
 import os
-import cafe_monitor as monitor
-import cafe_reviews as reviews
+from sage_cafe import cafe_monitor as monitor
+from sage_cafe import cafe_reviews as reviews
 
 from cafe_server import ROOT, connection
-import cafe_exam_news
-import cafe_handbook as hb
-import weekly_sources
+from sage_cafe import cafe_exam_news
+from sage_cafe import cafe_handbook as hb
+from sage_cafe import weekly_sources
 
 
 def main():

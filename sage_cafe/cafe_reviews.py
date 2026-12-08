@@ -4,9 +4,9 @@ import hmac
 import json
 import zlib
 
-import cafe_accounts as accounts
-import cafe_exam_news as exams
-import weekly_sources as news
+from . import cafe_accounts as accounts
+from . import cafe_exam_news as exams
+from . import weekly_sources as news
 from practice_engine import bank
 
 PAGE_SIZE = 20

@@ -4,7 +4,7 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
-import weekly_sources as w
+from sage_cafe import weekly_sources as w
 
 SCOPE = 'hokudai'
 PROGRAM = 'dept-hokudai-a6058517879394'
@@ -227,7 +227,7 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(w.news_for(self.db, {SCOPE: [PROGRAM]}, [], '2026-12-08'), [])
 
     def test_secondary_platform_comments_do_not_become_evidence(self):
-        import exam_sources_cn as china
+        from sage_cafe import exam_sources_cn as china
 
         text = '2027年全年托福考试官方报名事项于今天公布。'
         source = html(

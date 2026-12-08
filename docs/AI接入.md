@@ -6,7 +6,7 @@
 
 托管版的浏览器请求同源的 `POST /api/shiori/greetings/<period>`，只发送固定的时段 ID。服务端读取自己保存的店内地点及动作，调用 DeepSeek 的 `deepseek-flash` 生成三个动作的候选句，校验长度、用词、格式和近似重复。请求需要 Sites 登录身份。D1 只存七个时段共用的台词及更新日期。有人打开对应时段时才补货，同一时段、同一日本日期全站最多尝试生成一次，包括失败和并发访问。服务端密钥用 Sites 的 secret 环境变量 `DEEPSEEK_API_KEY`。首批 63 句经生成和人工修订后随页面发布。离线或供应商不可用时，首页可直接使用本机缓存、随包问候和固定台词。
 
-本地前端源文件在 `public/`。离线版通过 `python3 make_offline.py 输出路径.html` 生成。服务端测试运行 `node --test tests/shiori-greetings.test.mjs`，使用内存数据库和模拟模型响应。维护者若要替换随包问候，可运行 `node scripts/shiori/refresh-stock.mjs --key-file <私有文件> --out <候选文件>`，核对每个动作的语气后再更新首批台词。该命令会实际调用模型。
+本地前端源文件在 `public/`。离线版通过 `python3 scripts/make_offline.py 输出路径.html` 生成。服务端测试运行 `node --test tests/shiori-greetings.test.mjs`，使用内存数据库和模拟模型响应。维护者若要替换随包问候，可运行 `node scripts/shiori/refresh-stock.mjs --key-file <私有文件> --out <候选文件>`，核对每个动作的语气后再更新首批台词。该命令会实际调用模型。
 
 ## 本机小黑板
 
@@ -48,4 +48,4 @@
 - 模型超时、限流或输出未通过校验时，事实与本地台词会先组成便笺，后台按持久化的退避时间重试。题目优先保留当前未提交的一道。若需要首题且 DeepSeek 暂不可用，会从相同科目和匹配难度挑一题已经审过、本人没见过的题，明确标为备用题。缺少合适备用题时保留请求，稍后再试。官方来源失败时保留已核实版本，按 1、6、24 小时重查。电脑休眠期间由恢复后的本地服务补跑。
 - 全国逐专业回包按内容摘要导入。校验后的候选、来源、名录建议、核对日期和专业覆盖分别保存。学校详情可查看当届资料状态和原文。月份预告或相对期限停留在核对记录里。
 
-本地负责人可运行 `python3 cafe_admin.py --status` 查看时钟和队列，`python3 cafe_admin.py --reviews` 查看新旧依据。核对原件后使用 `python3 cafe_admin.py --approve ID` 或 `--reject ID`。按学校读取回包候选可用 `python3 cafe_admin.py --school utokyo`。重建随包的目录核对索引使用 `python3 build_intakes.py`。
+本地负责人可运行 `python3 cafe_admin.py --status` 查看时钟和队列，`python3 cafe_admin.py --reviews` 查看新旧依据。核对原件后使用 `python3 cafe_admin.py --approve ID` 或 `--reject ID`。按学校读取回包候选可用 `python3 cafe_admin.py --school utokyo`。重建随包的目录核对索引使用 `python3 -m admissions.build_intakes`。

@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent / "public"
+SOURCE = Path(__file__).resolve().parents[1] / "public"
 
 
 def data_uri(path):
@@ -36,9 +36,10 @@ def build(target):
     html = re.sub(r"assets/[A-Za-z0-9_.-]+\.(?:webp|svg|woff2)\b", embed, html)
     font_license = (SOURCE / "licenses/LXGW-WenKai-OFL.txt").read_text(encoding="utf-8")
     html = html.replace("</body>", '<script type="text/plain" id="chalk-font-license">' + font_license + "</script></body>")
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    destination = Path(sys.argv[1]) if len(sys.argv) == 2 else Path("鼠尾草咖啡厅.html")
+    destination = Path(sys.argv[1]) if len(sys.argv) == 2 else SOURCE.parent / "artifacts/offline/鼠尾草咖啡厅.html"
     build(destination)

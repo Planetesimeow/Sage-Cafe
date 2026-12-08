@@ -14,13 +14,13 @@ import sqlite3
 from string import Template
 from urllib.parse import parse_qs, urlsplit
 
-import cafe_accounts as accounts
-import cafe_handbook as hb
-import cafe_monitor as monitor
-import cafe_monitor_view as monitor_view
-import cafe_reviews as reviews
-import cafe_review_view as review_view
-from cafe_db import connection
+from . import cafe_accounts as accounts
+from . import cafe_handbook as hb
+from . import cafe_monitor as monitor
+from . import cafe_monitor_view as monitor_view
+from . import cafe_reviews as reviews
+from . import cafe_review_view as review_view
+from .cafe_db import connection
 from practice_engine.items import Invalid, skills_for
 
 SERVICE = 'sage-cafe-practice-v1'
@@ -92,9 +92,9 @@ class CafeWeb:
         self.routine=routine
         self.practice=practice
         self.origin=origin_value(public_origin) if public_origin else None
-        self.account_template=Template((self.root/'templates/account.html').read_text(encoding='utf-8'))
-        self.monitor_template=Template((self.root/'templates/monitor.html').read_text(encoding='utf-8'))
-        self.review_template=Template((self.root/'templates/reviews.html').read_text(encoding='utf-8'))
+        self.account_template=Template((self.root/'sage_cafe/templates/account.html').read_text(encoding='utf-8'))
+        self.monitor_template=Template((self.root/'sage_cafe/templates/monitor.html').read_text(encoding='utf-8'))
+        self.review_template=Template((self.root/'sage_cafe/templates/reviews.html').read_text(encoding='utf-8'))
 
     def __call__(self,env,start_response):
         path=env.get('PATH_INFO') or '/'

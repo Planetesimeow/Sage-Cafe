@@ -10,11 +10,11 @@
         "batch_id": "JP-2028-04",
         "baseline_release": "jp-undergraduate-2027-nationwide-20261205",
         "assignment": {
-          "path": "../2028入学季/2028日本大学出愿数据库_全国一次性交接包.zip",
+          "path": "sources/2028/2028日本大学出愿数据库_全国一次性交接包.zip",
           "sha256": "ca66261a8c5dd6476af5da51eb87961978d808307e9ef581fe884db3ea2c9883"
         },
         "return": {
-          "path": "../2028入学季/2028全国核对回包_逐专业复核版.zip",
+          "path": "sources/2028/2028全国核对回包_逐专业复核版.zip",
           "sha256": "18b54dd4386586f525ee7d6fb685e459b90dd655a363b77b261c3f766270b249"
         }
       }

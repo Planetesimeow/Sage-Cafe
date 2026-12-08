@@ -8,8 +8,8 @@ import threading
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
-from exam_sources_cn import ChinaScheduleUnavailable, fetch_toefl_cn
-from exam_sources_jp import fetch_eju, fetch_jlpt, fetch_toefl
+from .exam_sources_cn import ChinaScheduleUnavailable, fetch_toefl_cn
+from .exam_sources_jp import fetch_eju, fetch_jlpt, fetch_toefl
 
 SOURCES = {'eju-jp': fetch_eju, 'jlpt-jp': fetch_jlpt, 'toefl-jp': fetch_toefl, 'toefl-cn': fetch_toefl_cn}
 PUBLIC_HOSTS = {

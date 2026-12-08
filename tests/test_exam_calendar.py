@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from exam_calendar import ExamCalendar, public_url
+from sage_cafe.exam_calendar import ExamCalendar, public_url
 
 SEED = Path(__file__).resolve().parents[1] / 'public/exam-calendar-seed.js'
 
@@ -32,7 +32,7 @@ class CalendarCacheTests(unittest.TestCase):
             service.providers['eju-jp'] = lambda fetch, old: old
             service.refresh_one('eju-jp')
             self.assertEqual(json.loads(cache.read_text())['feeds']['eju-jp']['state'], 'current')
-            with patch('exam_calendar.threading.Thread') as thread:
+            with patch('sage_cafe.exam_calendar.threading.Thread') as thread:
                 service.refresh_due()
                 thread.assert_not_called()
 

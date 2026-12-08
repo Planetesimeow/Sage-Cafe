@@ -3,7 +3,7 @@ from datetime import datetime
 from html import escape
 from urllib.parse import urlencode
 
-import cafe_monitor as m
+from . import cafe_monitor as m
 
 PERIODS = {1:'今天',7:'近 7 天',30:'近 30 天'}
 

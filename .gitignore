@@ -1,5 +1,5 @@
 # Dependencies
-/node_modules/
+node_modules/
 /var/
 /.venv/
 *.sqlite3*
@@ -16,15 +16,15 @@ __pycache__/
 !/.yarn/versions/
 
 # Generated builds and framework state
-/dist/
-/.next/
-/.vinext/
-/out/
+dist/
+.next/
+.vinext/
+out/
 next-env.d.ts
 *.tsbuildinfo
 
 # Test output
-/coverage/
+coverage/
 
 # Package-manager logs
 npm-debug.log*
@@ -37,15 +37,16 @@ yarn-error.log*
 .dev.vars*
 *.pem
 *.key
-/.openai/hosting.json
+**/.openai/hosting.json
 
 # Checkout-local tool state
-/.wrangler/
-/.sites-runtime/
+.wrangler/
+.sites-runtime/
 
 # Workspace scaffolding and publication archives
 /.agents/
 /.codex/
+/artifacts/
 /outputs/
 /work/
 /展示素材/

@@ -4,7 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from intake_evidence import public_coverage, school_sources, setup
+from admissions.intake_evidence import public_coverage, school_sources, setup
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'admissions/intakes.json'

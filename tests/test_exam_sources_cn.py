@@ -4,7 +4,7 @@ from hashlib import sha256
 from unittest import TestCase, main
 from unittest.mock import patch
 
-import exam_sources_cn as cn
+from sage_cafe import exam_sources_cn as cn
 
 
 RULES = '考前2天停止报名。考试日为8月8日，常规报名将在8月1日零时截止。8月6日零时起停止报名。'.encode()

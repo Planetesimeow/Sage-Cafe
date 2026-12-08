@@ -7,7 +7,7 @@ import sqlite3
 import time
 import unicodedata
 
-import cafe_handbook as hb
+from . import cafe_handbook as hb
 from practice_engine import bank
 from practice_engine.items import Invalid
 

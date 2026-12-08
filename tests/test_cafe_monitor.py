@@ -7,11 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-import cafe_monitor as m
-import weekly_sources
-from cafe_db import connection
-from cafe_editorial import EditorialError, call_json
-from cafe_routine import CafeRoutine
+from sage_cafe import cafe_monitor as m
+from sage_cafe import weekly_sources
+from sage_cafe.cafe_db import connection
+from sage_cafe.cafe_editorial import EditorialError, call_json
+from sage_cafe.cafe_routine import CafeRoutine
 from cafe_server import prepare_database, request_progress, run_action
 from practice_engine import bank, journal
 from practice_engine.deepseek import Flash
@@ -69,7 +69,7 @@ class MonitorTests(unittest.TestCase):
                 'usage':{'prompt_tokens':120,'completion_tokens':15,'prompt_cache_hit_tokens':20}}
         connections = [response(200,clipped),response(200,valid),response(429,{}),response(200,chat),
                        response(200,{**chat,'choices':[{'finish_reason':'stop','message':{'content':'bad private content'}}]})]
-        with patch('practice_engine.deepseek.read_key',return_value='not-a-real-key'), patch('cafe_editorial.read_key',return_value='not-a-real-key'), \
+        with patch('practice_engine.deepseek.read_key',return_value='not-a-real-key'), patch('sage_cafe.cafe_editorial.read_key',return_value='not-a-real-key'), \
              patch('http.client.HTTPSConnection',side_effect=connections):
             flash = Flash(max_calls=2,observer=m.observe(self.path,'question'))
             self.assertEqual(flash.ask('integrity','private material',{}),{})

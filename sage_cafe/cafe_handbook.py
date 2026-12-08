@@ -7,7 +7,7 @@ import time
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-import cafe_stock
+from . import cafe_stock
 from practice_engine import bank
 from practice_engine.items import Invalid, skills_for
 

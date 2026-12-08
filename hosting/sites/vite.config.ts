@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import vinext from "vinext";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
@@ -46,6 +47,7 @@ export default defineConfig(async ({ command }) => {
 
   return {
     server: {
+      fs: { allow: [fileURLToPath(new URL(".", import.meta.url)), fileURLToPath(new URL("../../public", import.meta.url))] },
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
         : {}),
