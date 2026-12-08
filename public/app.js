@@ -292,9 +292,11 @@ window.Desk = (() => {
   });
   window.addEventListener('cafe-daily-updated',()=>{
     if(page()!=='desk')return;
+    Island.syncDescription();
     const slip=document.querySelector('#shiori-daily');if(slip)slip.outerHTML=dailyNote();
     updateCal();const a=document.querySelector('.agenda');if(a)a.outerHTML=taskPanel();
   });
+  window.addEventListener('shiori-greetings-updated',()=>Island.syncDescription());
   window.addEventListener('exam-calendar-updated',()=>{if(page()==='desk'){updateCal();const agenda=document.querySelector('.agenda');if(agenda)agenda.outerHTML=taskPanel();}tick();});
   window.addEventListener('pageshow',tick);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
