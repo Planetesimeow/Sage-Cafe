@@ -21,7 +21,7 @@ from sage_cafe.cafe_exam_news import ExamNews
 from sage_cafe.cafe_db import connection
 from sage_cafe import cafe_handbook as hb
 from sage_cafe.cafe_routine import CafeRoutine, office
-from practice_engine import bank, journal
+from practice_engine import bank, journal, library
 from practice_engine.items import Invalid, compact, skills_for
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +45,7 @@ def prepare_database(path):
                 row['review'] = compact(row['review']) if row['review'] is not None else None
                 db.execute('INSERT OR IGNORE INTO items(id,track,skill,level,body,source,state,review,created) '
                            'VALUES(:id,:track,:skill,:level,:body,:source,:state,:review,:created)', row)
+            library.load_starters(db)
 
 
 def checked_id(value, pattern):

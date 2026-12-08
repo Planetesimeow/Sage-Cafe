@@ -71,7 +71,7 @@ def mistake(db, learner, item_id):
     return {**bank.student_view(item,item_id,row['band'],order),'track':row['track'],
             'skill_label':skill_title(row['track'],row['skill']),'answered':row['answered'],
             'first_choice':order.index(row['choice']),
-            'result':bank.answer_feedback(item,json.loads(row['review'])['blind_review'],order,row['choice']),
+            'result':bank.answer_feedback(item,json.loads(row['review']),order,row['choice']),
             'latest_review':{'choice':order.index(latest['choice']),'correct':latest['choice']==item['answer_index'],
                              'answered':latest['answered']} if latest else None}
 
@@ -90,7 +90,7 @@ def review(db, learner, item_id, attempt_id, displayed):
                        (learner,attempt_id,item_id,choice,bank.now()))
         elif (prior['item_id'],prior['choice'])!=(item_id,choice):
             raise Invalid('这次重做已经保存。')
-    return bank.answer_feedback(json.loads(row['body']),json.loads(row['review'])['blind_review'],order,choice)
+    return bank.answer_feedback(json.loads(row['body']),json.loads(row['review']),order,choice)
 
 
 def performance(db, learner, days, today=None):

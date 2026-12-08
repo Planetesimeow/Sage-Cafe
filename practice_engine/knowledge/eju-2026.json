@@ -89,7 +89,7 @@
     "stat-labor": "https://www.stat.go.jp/library/faq/faq16/faq16a01.htm",
     "unesco-media": "https://www.unesco.org/mil4teachers/en/module4/unit5",
     "who-gm": "https://www.who.int/news-room/questions-and-answers/item/FAQ-genetically-modified-foods",
-    "udhr": "https://www.ohchr.org/en/UDHR/Documents/UDHR_Translations/eng.pdf#page=2",
+    "udhr": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
     "un-sdgs": "https://sdgs.un.org/2030agenda",
     "usgs-gis": "https://www.usgs.gov/faqs/what-geographic-information-system-gis",
     "usgs-maps": "https://pubs.usgs.gov/fs/2002/0015/report.pdf#page=1",
@@ -108,6 +108,7 @@
     "us-independence": "https://www.archives.gov/founding-docs/declaration-transcript",
     "fr-rights": "https://www.elysee.fr/en/french-presidency/the-declaration-of-the-rights-of-man-and-of-the-citizen",
     "uk-vienna": "https://api.parliament.uk/historic-hansard/commons/1815/mar/20/address-respecting-the-congress-at-vienna",
+    "senato-rome": "https://www.senato.it/legislature/regno/italia/11/resoconti-elenco-cronologico",
     "frus-italy": "https://history.state.gov/countries/italy",
     "frus-germany": "https://history.state.gov/countries/germany",
     "us-monroe": "https://history.state.gov/milestones/1801-1829/monroe",
@@ -379,7 +380,7 @@
           "facts": [
             {
               "text": "国会行使立法权，内阁行使行政权，法院行使司法权。三个机关的制衡限制权力滥用。",
-              "source": "diet-powers"
+              "source": "ndl-constitution"
             }
           ],
           "design": "用虚构政策的制定、执行或审理片段检验学生对职权的理解。"
@@ -574,7 +575,7 @@
           ],
           "design": "可给两座虚构城市同一时期的出生、死亡、迁入、迁出人数，让学生核算各项变化并判断总人口增加时是否仍可能自然减少。干扰项可直接用总人口增减的方向替代自然增减的方向，或把迁入人数当成净迁入。",
           "design_by_level": {
-            "3": "原创一个人口流量资料不完整但可以严密推理的情境。保留至少一个只能确定范围的量。第一项判断要求从总增减和一个分量的区间推导另一分量的可行边界，检验「必然」或「可能」，用边界值或反例验算。第二项判断使用独立的假设变化，例如某类迁移记录跨统计期重分配，或固定其他分量后使总人口停止减少所需的最低变化。两项分别需要不同的证据与推理。自拟地点、数字、缺失资料、正反命题和设问，不在材料中公布推导结果。明确上下限、统计口径和是否有其他调整。"
+            "3": "两项判断各用不同资料与推理。例如推导未知分量的区间并核对独立的漏报订正，或先按行政边界辨别内部迁移，再用期初期末存量反推自然增减。也可结合跨期收支和不同人口基数比较增长率。按本次给定的资料选择合适的推理，明确时期、单位、区域和是否另有调整。"
           }
         },
         "factory-system": {
@@ -1347,8 +1348,12 @@
           },
           "facts": [
             {
-              "text": "意大利王国在 1861 年宣告成立，罗马及原教皇国领土在 1871 年之前或当年并入。",
+              "text": "意大利王国在 1861 年宣告成立。",
               "source": "frus-italy"
+            },
+            {
+              "text": "1870 年罗马并入意大利王国，1871 年意大利王国把首都从佛罗伦萨迁往罗马。",
+              "source": "senato-rome"
             },
             {
               "text": "1871 年德意志帝国宣告成立，普鲁士在统一进程中居主导。",
@@ -1360,7 +1365,7 @@
         "latin-america": {
           "title": "历史 · 拉丁美洲独立与门罗宣言",
           "scope": {
-            "text": "综合科目 · 历史 1／中南美洲的发展。",
+            "text": "综合科目 · 历史 1／南北美洲的发展（南北アメリカの発展）。本卡聚焦拉丁美洲独立及美国对美洲事务的政策。",
             "source": "jasso-general"
           },
           "facts": [

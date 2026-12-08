@@ -5,6 +5,7 @@ import json
 import time
 
 from practice_engine import bank
+from practice_engine.library import REVIEWED
 from practice_engine.items import skills_for
 
 
@@ -13,12 +14,6 @@ CAPACITY = 10
 
 def refill_window(tokyo_time):
     return 4 <= tokyo_time.hour < 7
-
-
-# A published level can differ from the author's original draft level.
-REVIEWED = """i.state='approved' AND json_type(i.review,'$.blind_review')='object'
-              AND json_extract(i.review,'$.integrity.sound')=1
-              AND json_extract(i.review,'$.published_level')=i.level"""
 
 
 def setup(db):
