@@ -10,10 +10,10 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 
-from . import curriculum
+from . import curriculum, library
 from .deepseek import (INTEGRITY_VERSION, REVIEW_ORDER_SALT, VERSION, Flash, ServiceError, TruncatedOutput,
                       audit_material, option_order, review_item, write_item)
-from .items import ACADEMIC_OPERATIONS, GENERAL_OPERATIONS, LIVE_OPERATIONS, TEXT_KINDS, TRACKS, Invalid, check_item, compact, digest, duplicate, item_id, neighbors, population_figures, public, skills_for
+from .items import ACADEMIC_OPERATIONS, GENERAL_OPERATIONS, LIVE_OPERATIONS, POPULATION_DESIGNS, TEXT_KINDS, TRACKS, Invalid, check_item, compact, digest, duplicate, item_id, neighbors, population_figures, public, skills_for
 
 
 SCALES = {
@@ -41,6 +41,9 @@ def open_bank(path):
             id TEXT PRIMARY KEY, track TEXT NOT NULL, skill TEXT NOT NULL, level INTEGER NOT NULL,
             body TEXT NOT NULL, source TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'draft'
             CHECK (state IN ('draft','approved','rejected')), review TEXT, created TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS item_catalog (
+            item_id TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+            text_kind TEXT NOT NULL, retirement TEXT);
         CREATE INDEX IF NOT EXISTS selection ON items(track,skill,level,state);
         CREATE TABLE IF NOT EXISTS scores (
             id INTEGER PRIMARY KEY, learner TEXT NOT NULL, track TEXT NOT NULL, scale TEXT NOT NULL,
@@ -232,9 +235,9 @@ def next_from_bank(db, learner, track, skill):
     """Exercise reference-bank delivery in the offline bank and import diagnostics."""
     with transaction(db):
         band = target(db, learner, track, skill)["level"]
-        row = db.execute("""
+        row = db.execute(f"""
             SELECT i.id,i.body FROM items i WHERE i.track=? AND i.skill=? AND i.level=?
-              AND i.state='approved' AND NOT EXISTS
+              AND {library.REVIEWED} AND NOT EXISTS
                  (SELECT 1 FROM exposures e WHERE e.learner=? AND e.item_id=i.id)
             ORDER BY (SELECT COUNT(*) FROM exposures e WHERE e.item_id=i.id),i.rowid LIMIT 1
         """, (track, skill, band, learner)).fetchone()
@@ -365,14 +368,19 @@ def next_question(db, learner, track, skill=None, *, request_id=None, client_fac
     band, theme, operation, skill = plan["level"], plan["theme"], plan["operation"], plan["skill"]
     tried_themes, tried_operations = {theme}, {operation}
     failures, previous, hint, client = [], [], "", None
-    pair_subject_claims = track == "eju-general" and band == 3 and plan["resumed"]
     try:
+        population_plans = []
+        if (track, skill, band) == ("eju-general", "population-change", 3):
+            counts = dict(db.execute("""SELECT COALESCE(json_extract(review,'$.generation.fictional_figures.design'),
+                'bounds_and_correction') AS design,COUNT(*) FROM items WHERE track=? AND skill=? AND level=?
+                AND json_type(review,'$.generation.fictional_figures')='object' GROUP BY 1""", (track, skill, band)))
+            population_plans = sorted(POPULATION_DESIGNS, key=lambda name: (counts.get(name, 0), digest(owner + name)))
         packet = curriculum.for_item(track, skill, plan["text_kind"], level=band)
         client = (client_factory or Flash)(max_calls=12)
-        anchors = [r[0] for r in db.execute("SELECT json_extract(body,'$.pattern') FROM items "
-                    "WHERE track=? AND skill=? AND level=? AND state='approved' "
-                    "AND (track!='toefl' OR json_extract(review,'$.blind_review.text_kind')=?) "
-                    "ORDER BY rowid DESC LIMIT 2", (track, skill, band, plan["text_kind"]))]
+        anchors = [r[0] for r in db.execute(f"""SELECT json_extract(i.body,'$.pattern') FROM items i
+            WHERE i.track=? AND i.skill=? AND i.level=? AND {library.REVIEWED}
+            AND (i.track!='toefl' OR {library.TEXT_KIND}=?) ORDER BY i.rowid DESC LIMIT 2""",
+            (track, skill, band, plan["text_kind"]))]
         for attempt in range(1, 4):
             if attempt > 1:
                 # A rejected draft should lead to a new idea, including a different domain and task.
@@ -388,12 +396,12 @@ def next_question(db, learner, track, skill=None, *, request_id=None, client_fac
                      "Use the history only to avoid past scenarios and reasoning patterns.")
             if hint:
                 brief += " Use a different premise and correct the last issue: " + hint[:550]
-            numbers = (population_figures(f"{owner}/{attempt}")
-                       if track == "eju-general" and skill == "population-change" and band == 3 else None)
+            numbers = (population_figures(f"{owner}/{attempt}", population_plans[attempt - 1])
+                       if population_plans else None)
             try:
                 item = write_item(client, track, skill, band, list(avoid.values()), brief,
                                   design=operation, text_kind=plan["text_kind"], anchors=anchors, packet=packet,
-                                  pair_subject_claims=pair_subject_claims, fictional_figures=numbers)
+                                  fictional_figures=numbers)
                 repeated_attempt = any(duplicate(item, earlier) for earlier in previous)
                 previous.append(item)
                 if repeated_attempt:
@@ -411,7 +419,6 @@ def next_question(db, learner, track, skill=None, *, request_id=None, client_fac
                     failures.append(reason)
                     hint = f"{reason}; blind {blind['skill']} level {blind['level']}, genre {blind.get('text_kind')}. {detail}"
                     if track == "eju-general" and band == 3 and "difficulty_mismatch" in decision["reasons"]:
-                        pair_subject_claims = True
                         # Give actionable failure categories without teaching the writer the discarded solution.
                         hint = (f"{reason}. Independent review found level {blind['level']}. Choose a fresh subject "
                                 "case and make two independent judgments necessary. Check all four choices against "
@@ -506,16 +513,17 @@ def answer(db, learner, key, displayed_choice):
             db.execute("UPDATE exposures SET choice=?,answered=? WHERE learner=? AND item_id=?",
                        (choice, now(), learner, key))
         item = json.loads(row["body"])
-        reviewed = json.loads(row["review"])["blind_review"]
+        reviewed = json.loads(row["review"])
     return answer_feedback(item, reviewed, order, choice)
 
 
 def answer_feedback(item, reviewed, order, choice):
     """Render either a first answer or a later review in the learner's option order."""
+    notes = item if "editorial_review" in reviewed else reviewed.get("blind_review", reviewed)
     return {"correct": choice == item["answer_index"],
             "correct_option": "ABCD"[order.index(item["answer_index"])],
-            "evidence": reviewed["evidence"],
-            "choice_notes_zh": student_choice_notes(item, reviewed["choice_notes_zh"], order)}
+            "evidence": notes["evidence"],
+            "choice_notes_zh": student_choice_notes(item, notes["choice_notes_zh"], order)}
 
 
 def calibration(db):

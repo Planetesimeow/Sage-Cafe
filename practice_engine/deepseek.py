@@ -11,11 +11,11 @@ from pathlib import Path
 
 from . import curriculum
 from .configure_key import read_key
-from .items import BLUEPRINTS, FIELDS, GENERAL_LEVELS, GENERAL_OPERATIONS, LEVELS, SKILLS, TEXT_KINDS, TRACKS, Invalid, check_item, chinese_note, compact, neighbors, normalized, public, skills_for
+from .items import BLUEPRINTS, FIELDS, GENERAL_LEVELS, GENERAL_OPERATIONS, LEVELS, SKILLS, TEXT_KINDS, TRACKS, Invalid, check_item, chinese_note, compact, foundation_load_issue, neighbors, normalized, public, skills_for
 
 
 MODEL = "deepseek-flash"
-VERSION = "curriculum-live-1"
+VERSION = "curriculum-live-2"
 INTEGRITY_VERSION = "material-1"
 REVIEW_ORDER_SALT = "independent-review-v1"
 
@@ -43,12 +43,9 @@ implication from one local clue can be level 1, even when the skill is inference
 the actual difficulty using the supplied rubric. Judge difficulty by the shortest valid solution,
 not the amount of text or the author's apparent ambition. A single nearby explicit statement
 without a needed qualification is level 1. Level 2 requires relating two clues or resolving
-one qualification to reach ONE decision. A level-3 item can require two independently testable
-decisions: the correct option gives both judgments, a plausible foil gets only the first right,
-and another foil gets only the second right. If the two decisions require separate evidence and
-neither evidence span alone picks the key, rate this level 3. Interacting restrictions and
-competing viewpoints can also qualify. Check the actual options before rating; if one sentence
-is sufficient to eliminate all distractors it cannot be level 3. Evaluate naturalness, exam fit and whether the text
+one qualification to reach ONE decision. Level 3 requires two independent judgments, each supported
+by different evidence. Test the options with each clue hidden in turn: two plausible choices
+must remain in either case. Several restrictions that settle only one action are level 2. Evaluate naturalness, exam fit and whether the text
 stands alone. Mark exam_fit false if the distractors address a different question or the answer
 is apparent without reading the passage. A level-1 detail may legitimately be directly stated.
 For duplication compare the candidate with each reference's evidence, decision
@@ -71,7 +68,7 @@ REVIEW_EXAMPLE = {
 }
 
 
-def output_contract(stage, *, paired_detail=False, track=None, skill_ids=None, source_lines=()):
+def output_contract(stage, *, paired_choices=False, track=None, skill_ids=None, source_lines=()):
     string = {"type": "string"}
     integer = {"type": "integer"}
     strings = {"type": "array", "items": string}
@@ -90,9 +87,8 @@ def output_contract(stage, *, paired_detail=False, track=None, skill_ids=None, s
                       evidence={**evidence, "minItems": 1}, choice_notes_zh=four)
         if source_lines:
             del fields["passage"]
-            fields["research_context"] = string
             fields["evidence"]["items"] = {"type": "string", "enum": list(source_lines)}
-        if paired_detail:
+        if paired_choices:
             pair = {**strings, "minItems": 2, "maxItems": 2}
             del fields["options"]
             fields["option_axes"] = {"type": "object", "properties": {"first": pair, "second": pair},
@@ -188,7 +184,7 @@ class Flash:
         assignment = payload.get("assignment", {})
         track = assignment.get("track") or payload.get("track")
         skill_ids = [assignment["skill"]] if "skill" in assignment else payload.get("skill_rubric")
-        contract = output_contract(stage, paired_detail=stage == "write" and payload.get("option_layout") == "cross_axes",
+        contract = output_contract(stage, paired_choices=stage == "write" and payload.get("option_layout") == "cross_axes",
                                    track=track, skill_ids=skill_ids,
                                    source_lines=payload.get("fictional_figures", {}).get("student_source_lines", ()))
         if "exam_context" in payload:
@@ -260,40 +256,22 @@ def localize(client, notes):
 
 
 def write_item(client, track, skill, level, avoid, brief="", *, design=None, text_kind=None, anchors=(), packet=None,
-               pair_subject_claims=False, fictional_figures=None):
+               fictional_figures=None):
     general = track == "eju-general"
     packet = packet or curriculum.for_item(track, skill, text_kind, level=level)
     operations = design or (GENERAL_OPERATIONS[level][0] if general else BLUEPRINTS[skill, level])
-    paired_choices = bool(design) and level == 3 and (skill == "detail" or (general and pair_subject_claims))
-    if paired_choices and general:
-        operations += (" 另选一个场景。用本考点的学科知识分别判断两个不同的对象、主张或资料。"
-                       "每个判断都需要属于自己的证据，第一项的真假不能决定第二项的真假。"
-                       "对每项判断各写两种合理的日语说法，一种正确，一种对应具体误读。"
-                       "系统会按 X1+Y1、X1+Y2、X2+Y1、X2+Y2 组成四个选项。"
-                       "按这个组合顺序给出 answer_index 和四条中文解析，学生看到一个自然的学科问题。")
-    elif level == 3 and design and not general:
-        operations += (" Choose two independently testable facts or conclusions X and Y. Place their "
-                       "decisive evidence in separate sentences or paragraphs. All four options should "
-                       "give a judgment about BOTH X and Y: right/right, right/wrong, wrong/right and "
-                       "wrong/wrong, in mixed order. The alternatives may be complete plans, candidate "
-                       "records, timelines or interpretations; ask about both decisions naturally. A single action that just "
-                       "satisfies two eligibility conditions is level 2. Each evidence span alone must leave "
-                       "two live options. Invent a new factual mechanism and plausible alternatives.")
-    elif level == 3 and not general:
-        operations += (" Build the choices as a two-by-two set: all four pair one conclusion about X "
-                       "and one about Y. Alternatives vary X only, Y only, or both. Separate the decisive "
-                       "evidence for X and Y. Reading just the final sentence, longest option, or one "
-                       "evidence span must still leave two options. Do not explicitly summarize the "
-                       "correct pair anywhere. Use natural paired choices of similar length and certainty.")
+    paired_choices = level == 3
+    if paired_choices:
+        operations += (" 设计两项独立判断，各用不同的决定性证据。每项都给出一种正确解读和一种可信误读；"
+                       "写成意思完整且自然的短句，不能从一个判断推出另一判断。系统交叉组合两对说法，"
+                       "按 X1+Y1、X1+Y2、X2+Y1、X2+Y2 的顺序生成选项。依此填写答案与四项解析。")
     if fictional_figures is not None:
-        operations += (" student_source_lines 是学生实际看到的日语资料，由程序按行原样展示。两份资料属于不同地区和年度。"
-                       "用日语给 research_context 写一两句原创的调查目的、待检验的看法或决策背景，勿增添地名、期间、数字或其他统计假设。"
-                       "自主设计学生需要判断的主张、反例或临界条件，避免重复之前的问题。题干与选项沿用原资料中的地区与假设。"
-                       "用 editor_checks_only 验算，不公布推导结果。evidence 从 student_source_lines 中挑选与答案直接相关的完整原句。")
+        operations += (" student_source_lines 将原样作为全部日语材料。使用其中的统计范围与单位，"
+                       "依据本次实际给出的数据拟两个判断，无需另造数字、情境或前提。"
+                       "用 editor_checks_only 核算，evidence 从原始资料中挑选与答案相关的完整行。")
     example = {**EXAMPLE, "track": track, "skill": skill, "level": level}
     if fictional_figures is not None:
         del example["passage"]
-        example["research_context"] = "<one or two Japanese sentences about the investigation>"
         example["evidence"] = [fictional_figures["student_source_lines"][1]]
     if paired_choices:
         del example["options"]
@@ -314,14 +292,7 @@ def write_item(client, track, skill, level, avoid, brief="", *, design=None, tex
     if isinstance(result.get("item"), dict) and not FIELDS.issubset(result):
         result = result["item"]
     if fictional_figures is not None:
-        passage = "\n".join(fictional_figures["student_source_lines"])
-        context = result.get("research_context", "")
-        # Place names, dates, quantities and scope belong exclusively to the verified records.
-        if (isinstance(context, str) and 0 < len(context.strip()) <= 240
-                and re.search(r"[ぁ-んァ-ン]", context)
-                and not re.search(r"[\d市町村県郡年月日]|同じ|同一|地域|自治体|期間|時期|地区", context)):
-            passage += "\n\n" + context.strip()
-        result = {**result, "passage": passage}
+        result = {**result, "passage": "\n".join(fictional_figures["student_source_lines"])}
     if paired_choices:
         axes = result.get("option_axes")
         for key in ("first", "second"):
@@ -342,6 +313,8 @@ def write_item(client, track, skill, level, avoid, brief="", *, design=None, tex
         check_item(result)
     except Invalid as exc:
         raise DraftError(str(exc), raw) from None
+    if level == 1 and (issue := foundation_load_issue(result)):
+        raise DraftError(issue, raw)
     if (result["track"], result["skill"], result["level"]) != (track, skill, level):
         raise DraftError("writer changed the assignment", raw)
     return result
@@ -393,6 +366,10 @@ def review_item(client, item, references, *, preselected=False, packet=None, exa
     guide = packet or curriculum.for_item(track, skill)
     skill_rubric = {skill: skills_for(track)[skill], "outside_scope": "题目未实际考查本知识点。"} if general else SKILLS
     editor = GENERAL_EDITOR if general else EDITOR
+    editor += (" 基础题还要能用常见词、短句和短选项顺畅作答。必需的专门词应在附近解释，"
+               "非考点语言过重的一步题请标 exam_fit=false 并说明缘由。"
+               "挑战题要求两项可分别验证的判断，遮住任一项证据都应留下至少两个合理选项。"
+               "同一动作的多个资格条件或重复做同一种运算，只能支撑进阶。")
     example = {**REVIEW_EXAMPLE, "skill": "<observed skill or outside_scope>"} if general else REVIEW_EXAMPLE
     payload = {"track": track, "track_description": TRACKS[track], "skill_rubric": skill_rubric, "level_rubric": GENERAL_LEVELS if general else LEVELS,
                "exam_context": curriculum.model_context(guide, blind=True),
@@ -411,6 +388,8 @@ def review_item(client, item, references, *, preselected=False, packet=None, exa
         reasons.append("answer_not_unique_or_disagrees")
     if not evidence or any(q not in item["passage"] for q in evidence):
         reasons.append("unsupported_evidence")
+    if report["level"] == 1 and foundation_load_issue(item):
+        reasons.append("foundation_language_load")
     if report["level"] != item["level"]:
         reasons.append("difficulty_mismatch")
     if report["skill"] != item["skill"]:

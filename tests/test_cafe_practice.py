@@ -26,7 +26,7 @@ class CafePracticeTests(unittest.TestCase):
     def test_repeated_startup_keeps_reference_rows_and_empty_student_history(self):
         prepare_database(self.path)
         self.assertEqual(dict(self.db.execute('SELECT state,COUNT(*) FROM items GROUP BY state')),
-                         {'approved': 15, 'draft': 6})
+                         {'approved': 37, 'draft': 6})
         for table in ('exposures', 'scores', 'generation_requests'):
             self.assertEqual(self.db.execute('SELECT COUNT(*) FROM '+table).fetchone()[0], 0)
 

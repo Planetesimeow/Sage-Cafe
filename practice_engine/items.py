@@ -32,14 +32,14 @@ GENERAL_LEVELS = {
     1: "Recognize one basic subject concept in one straightforward source or observation.",
     2: "Make one judgment by applying a subject concept to a comparison, sequence, or short calculation. "
        "Adjusting a nominal value for a price change and interpreting the result is level 2.",
-    3: "Resolve two independent constraints or compare competing substantive explanations. "
-       "One direct substitution or one local observation should leave a plausible alternative.",
+    3: "Make two independent subject judgments using different evidence and reasoning. Each alone leaves two choices. "
+       "Repeating one calculation twice or applying several conditions to a single decision is level 2.",
 }
 GENERAL_OPERATIONS = {
     1: ("Identify an example of the concept.", "Classify one piece of evidence.", "Identify a single relationship."),
     2: ("Use a concept to interpret a comparison.", "Check a claimant's conclusion against the evidence.",
         "Find which application of the concept fits the given case."),
-    3: ("Compare two interpretations using separate pieces of evidence.", "Reconcile a general claim with a limiting case.",
+    3: ("Test two claims against separate sources.", "Judge a general claim and an independent counterfactual.",
         "Distinguish two independently consequential conditions in the source."),
 }
 TEXT_KINDS = {
@@ -58,19 +58,16 @@ TEXT_KINDS = {
 LEVELS = {
     1: "One local clue, familiar wording and a direct match or an immediate implication.",
     2: "Combine two clues to reach ONE decision, or apply one qualification to rule out a plausible misreading.",
-    3: "Reconcile a contrast, scope restriction or exception across the text; competing readings "
-       "must be plausible until the decisive evidence is combined. Two separate judgments also "
-       "qualify if each has its own decisive clue and each alone leaves at least two options.",
+    3: "Two independent judgments about the text. Each requires its own evidence and each alone leaves "
+       "two plausible choices. An action governed by several conditions is one decision.",
 }
 BLUEPRINTS = {
     ("detail", 1): "Ask for a single explicitly named detail: for example the collection point. "
                    "Use four alternatives of the exact same kind. Include one decisive sentence.",
     ("detail", 2): "Apply one explicitly stated qualification to a named case. Put the general "
                    "rule and its qualifying fact in different places. All choices describe the same action.",
-    ("detail", 3): "Apply a written policy or reported result to a case with two interacting "
-                   "qualifications. Put base rule, restriction and exception in separate places. "
-                   "Design alternatives that would each win if exactly one fact were ignored. "
-                   "All required facts must be explicitly given.",
+    ("detail", 3): "Ask about two explicitly reported facts or instructions. Each must have its own "
+                   "decisive evidence; each half on its own leaves two options.",
     ("inference", 1): "Use a very short original notice or message. Ask who its intended audience "
                       "or sender most likely is. One highly diagnostic clue points to that role, "
                       "but neither the role nor its synonym appears in the passage. All four choices "
@@ -78,10 +75,8 @@ BLUEPRINTS = {
     ("inference", 2): "Two observations in different sentences jointly reveal an unstated motive "
                       "or attitude. Neither clue alone distinguishes the key from every distractor. "
                       "Ask what the observations suggest, without writing the inferred conclusion.",
-    ("inference", 3): "Present competing interpretations of an observation, plus a later contrast "
-                      "or counterexample that distinguishes them. The target inference must require "
-                      "both the comparison and its limitation. Make attractive foils for ignoring "
-                      "either fact. Keep the conclusion implicit and as narrow as the evidence warrants.",
+    ("inference", 3): "Derive two unstated conclusions from independent observations. Use plausible "
+                      "misreadings for each one and keep both conclusions as narrow as the evidence warrants.",
 }
 
 # Broad reasoning tasks, not question stems. The writer invents the facts and the solution.
@@ -92,16 +87,16 @@ LIVE_OPERATIONS = {
     ("detail", 2): ("Apply one stated eligibility or threshold rule to a specific case.",
                     "Link an earlier instruction with a later amendment to recover one current detail.",
                     "Use a stated comparison or classification to identify which case fits."),
-    ("detail", 3): ("Resolve two interacting exceptions to choose the valid course of action.",
+    ("detail", 3): ("Identify two different actions governed by separate instructions.",
                     "Recover two separately specified facts; missing either supports a different distractor.",
-                    "Combine a revision, its scope and a separate condition to interpret a concrete case."),
+                    "Recover a revised arrangement and an independent requirement."),
     ("inference", 1): ("Infer an unstated recipient or speaker role from one diagnostic clue.",
                        "Infer a person's immediate, unstated purpose from one concrete action.",
                        "Infer one directly implied circumstance from a brief message or observation."),
     ("inference", 2): ("Combine two observations to infer one motive that neither alone establishes.",
                        "Use a contrast between an expectation and an outcome to infer one conclusion.",
                        "Connect an author's example and response to infer an unstated stance."),
-    ("inference", 3): ("Discriminate competing explanations using a comparison and a counterexample.",
+    ("inference", 3): ("Infer one explanation and an independent implication from different observations.",
                        "Derive two independent claims and require both to choose the answer.",
                        "Use multiple observations to identify both what an explanation supports and its limit."),
 }
@@ -123,7 +118,7 @@ ACADEMIC_OPERATIONS = {
     ("inference", 2): ("Combine two observations to infer one explanation.",
                        "Use the contrast between an expectation and a finding to infer an unstated conclusion.",
                        "Use an example and its context to infer the author's point."),
-    ("inference", 3): ("Use a comparison and a counterexample to distinguish competing explanations.",
+    ("inference", 3): ("Infer two conclusions from a comparison and a separate counterexample.",
                        "Infer two independent conclusions from different parts of the exposition.",
                        "Infer what a set of observations supports and where that interpretation stops."),
 }
@@ -149,10 +144,51 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def population_figures(seed):
+POPULATION_DESIGNS = ("bounds_and_correction", "boundary_and_balance", "timing_and_rates")
+
+
+def population_figures(seed, design="bounds_and_correction"):
     """Create internally consistent, fictional source data for advanced population-balance tasks."""
     rng = random.Random(seed)
     unit = rng.choice((5, 10, 20, 25))
+    regions = rng.sample(("若葉市", "柊町", "星見町", "滝野市", "川辺町", "南岡市", "北浦町", "松森市"), 2)
+    years = rng.sample(range(2016, 2026), 2)
+    scopes = [f"{region}（{year}年度）" for region, year in zip(regions, years)]
+    if design == "boundary_and_balance":
+        internal = unit * rng.randint(4, 12)
+        arrivals = unit * rng.randint(2, 8)
+        departures = arrivals + unit * rng.choice((-2, -1, 1, 2, 3))
+        start = 10000 + unit * rng.randint(20, 60)
+        net = unit * rng.randint(3, 9)
+        growth = net + unit * rng.choice((-4, -2, -1, 1, 2, 4))
+        lines = [
+            "以下は架空の記録である。人口の変動要因は出生、死亡、転入、転出のみとする。",
+            f"{scopes[0]}では東西の二地区が自治体の区域の全体を占める。東から西へ{internal}人が移った。",
+            f"自治体の区域の外から入った人は{arrivals}人、外へ出た人は{departures}人だった。他の移動はなかった。",
+            f"一方、{scopes[1]}では年度初めの人口が{start}人、年度末が{start + growth}人だった。",
+            f"転入者は転出者より{net}人多かった。",
+        ]
+        return {"design": design, "statistical_scopes": scopes, "student_source_lines": lines,
+                "editor_checks_only": {"whole_area_net": arrivals - departures,
+                                       "natural_change": growth - net}}
+    if design == "timing_and_rates":
+        loss = unit * rng.randint(4, 9)
+        recovery = loss + unit * rng.choice((-3, -2, 1, 3, 5))
+        base = 1000 * rng.randint(3, 9)
+        increase = unit * rng.randint(2, 6)
+        south_factor = rng.choice((2, 4))
+        lines = [
+            "次の人口資料は架空のもので、人口は出生・死亡と移動だけで変化する。",
+            f"{scopes[0]}の人口は上半期に{loss}人減った。下半期は自然増減がゼロで、転入超過は{recovery}人だった。",
+            f"{scopes[1]}では北地区と南地区の期首人口がそれぞれ{base}人と{base * 3}人だった。",
+            f"一年間の人口増加は北地区で{increase}人、南地区で{increase * south_factor}人だった。増加率は期首人口を基準にする。",
+        ]
+        return {"design": design, "statistical_scopes": scopes, "student_source_lines": lines,
+                "editor_checks_only": {"annual_change": recovery - loss, "larger_absolute_gain": "南地区",
+                                       "higher_growth_rate": "北地区" if south_factor < 3 else "南地区"}}
+    if design != "bounds_and_correction":
+        raise ValueError("unknown population design")
+
     component = rng.choice(("自然増減", "純移動"))
     other = "純移動" if component == "自然増減" else "自然増減"
     total = unit * rng.choice((-1, 1)) * rng.randint(4, 20)
@@ -166,9 +202,6 @@ def population_figures(seed):
     recorded_net = -deficit - natural
     corrected_net = recorded_net + direction * missing
     corrected_total = natural + corrected_net
-    regions = rng.sample(("若葉市", "柊町", "星見町", "滝野市", "川辺町", "南岡市", "北浦町", "松森市"), 2)
-    years = rng.sample(range(2016, 2026), 2)
-    scopes = [f"{region}（{year}年度）" for region, year in zip(regions, years)]
     scenario = rng.choice(("omission", "projection"))
     if scenario == "omission":
         change = f"後日の照合で、{missing_flow}{missing}人分が集計から漏れていたことが分かった。訂正はこの一件だけである。"
@@ -182,7 +215,7 @@ def population_figures(seed):
         change,
     ]
     return {
-        "statistical_scopes": scopes, "student_source_lines": lines,
+        "design": design, "statistical_scopes": scopes, "student_source_lines": lines,
         "range_record": {"total_change": total, "reported_component": component,
                          "inclusive_range_people": [low, high]},
         "correction_record": {"recorded_natural_change": natural, "recorded_net_migration": recorded_net,
@@ -223,6 +256,21 @@ def chinese_note(value):
     return bool(chinese) and kana < han
 
 
+def foundation_load_issue(item):
+    """Upper bounds for a new foundation item; the independent reader also checks vocabulary and syntax."""
+    if item["track"] == "toefl":
+        length = lambda text: len(re.findall(r"[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*", text))
+        limits = (85, 18, 14)
+    else:
+        length = lambda text: len(re.sub(r"\s", "", text))
+        limits = (160, 48, 36)
+    for field, limit in zip(("passage", "question", "options"), limits):
+        texts = item[field] if field == "options" else [item[field]]
+        if any(length(text) > limit for text in texts):
+            return f"基础题的 {field} 超出语言负担上限，请精简。"
+    return None
+
+
 def check_item(item):
     if not isinstance(item, dict):
         raise Invalid("expected a flat JSON object")
@@ -252,7 +300,7 @@ def check_item(item):
         raise Invalid("options must contain four distinct choices")
     if any(quote not in item["passage"] for quote in item["evidence"]):
         raise Invalid("evidence must consist of exact substrings of the passage")
-    if item["track"] == "eju-general" and item["skill"] in ("real-income", "population"):
+    if item["track"] == "eju-general" and item["skill"] in ("real-income", "population", "population-change"):
         stem = unicodedata.normalize("NFKC", item["question"])
         rounding = re.search(r"小数(?:点)?(?:以下)?\s*第?\s*([1-9])\s*位(?:を|で)四捨五入", stem)
         if rounding:

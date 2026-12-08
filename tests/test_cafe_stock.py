@@ -154,6 +154,8 @@ class StockTests(unittest.TestCase):
         self.assertEqual(self.r.wake(self.db,other,self.scope,'stock',{})['ready'],10)
 
     def test_restarts_respect_quota_and_outage_stops_at_end_of_window(self):
+        # This outage fixture starts with an empty reusable pool for the pinned topic.
+        self.db.execute("UPDATE items SET state='draft' WHERE track='eju-general' AND skill='population-change'")
         self.raw['range']=['eju-general'];self.raw['practiceFocus']={'track':'eju-general','skill':'population-change'}
         self.update(1)
         stock.schedule(self.db,self.learner,hb.service_day(self.clock))

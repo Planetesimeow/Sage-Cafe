@@ -158,13 +158,13 @@ def select(exam, subject_id, topic_id=None, on=None, *, level=None):
     return result
 
 
-def for_item(track, skill, text_kind=None, *, level=None):
+def for_item(track, skill, text_kind=None, *, level=None, on=None):
     if track == "eju-general":
-        return select("eju", "general", skill, level=level)
+        return select("eju", "general", skill, on, level=level)
     if track == "eju":
-        return select("eju", "japanese", skill, level=level)
+        return select("eju", "japanese", skill, on, level=level)
     if track == "toefl":
-        return select("toefl", "reading", text_kind, level=level if text_kind else None)
+        return select("toefl", "reading", text_kind, on, level=level if text_kind else None)
     raise ValueError("该练习科目还没有知识路由。")
 
 
