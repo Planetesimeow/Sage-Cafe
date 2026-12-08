@@ -1,4 +1,4 @@
-"""SQLite question bank, score priors, exposure history and first-attempt adaptation."""
+"""SQLite question bank, exposure history and first-attempt adaptation."""
 
 import json
 import math
@@ -10,21 +10,20 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 
-from . import curriculum
+from . import curriculum, difficulty
 from .deepseek import (INTEGRITY_VERSION, REVIEW_ORDER_SALT, VERSION, Flash, ServiceError, TruncatedOutput,
                       audit_material, option_order, review_item, write_item)
 from .items import ACADEMIC_OPERATIONS, GENERAL_OPERATIONS, LIVE_OPERATIONS, TEXT_KINDS, TRACKS, Invalid, check_item, compact, digest, duplicate, item_id, neighbors, population_figures, public, skills_for
 
 
 SCALES = {
-    "eju-general-200": ("eju-general", 0, 200, 1, (90, 150)),
-    # track, lower bound, upper bound, increment, internal level-2 and level-3 boundaries
-    "eju-reading-200": ("eju", 0, 200, 1, (90, 150)),
-    "eju-japanese-400": ("eju", 0, 400, 1, None),
-    "toefl-reading-6": ("toefl", 1, 6, 0.5, (3.5, 5)),
-    "toefl-reading-30": ("toefl", 0, 30, 1, (12, 24)),
-    "toefl-overall-6": ("toefl", 1, 6, 0.5, None),
-    "toefl-total-120": ("toefl", 0, 120, 1, None),
+    "eju-general-200": ("eju-general", 0, 200, 1),
+    "eju-reading-200": ("eju", 0, 200, 1),
+    "eju-japanese-400": ("eju", 0, 400, 1),
+    "toefl-reading-6": ("toefl", 1, 6, 0.5),
+    "toefl-reading-30": ("toefl", 0, 30, 1),
+    "toefl-overall-6": ("toefl", 1, 6, 0.5),
+    "toefl-total-120": ("toefl", 0, 120, 1),
 }
 
 
@@ -49,6 +48,7 @@ def open_bank(path):
         CREATE TABLE IF NOT EXISTS exposures (
             learner TEXT NOT NULL, item_id TEXT NOT NULL REFERENCES items(id), shown TEXT NOT NULL,
             band INTEGER NOT NULL, option_order TEXT NOT NULL, choice INTEGER, answered TEXT,
+            target_level INTEGER CHECK(target_level BETWEEN 1 AND 3),
             PRIMARY KEY(learner,item_id));
         CREATE TABLE IF NOT EXISTS generation_requests (
             learner TEXT NOT NULL, request_id TEXT NOT NULL, track TEXT NOT NULL, skill TEXT NOT NULL,
@@ -65,6 +65,12 @@ def open_bank(path):
         with transaction(db):
             if not any(r["name"] == "prepared_item_id" for r in db.execute("PRAGMA table_info(generation_requests)")):
                 db.execute("ALTER TABLE generation_requests ADD COLUMN prepared_item_id TEXT REFERENCES items(id)")
+    if not any(r["name"] == "target_level" for r in db.execute("PRAGMA table_info(exposures)")):
+        with transaction(db):
+            if not any(r["name"] == "target_level" for r in db.execute("PRAGMA table_info(exposures)")):
+                # Old exposures retain their served band; the target at delivery was not recorded.
+                db.execute("ALTER TABLE exposures ADD COLUMN target_level INTEGER CHECK(target_level BETWEEN 1 AND 3)")
+    difficulty.setup_item_calibration(db)
     return db
 
 
@@ -165,7 +171,7 @@ def generate(db, client, track, skill, level, brief=""):
 def set_score(db, learner, scale, score, exam_date):
     if scale not in SCALES:
         raise Invalid("unknown score scale")
-    track, low, high, step, _ = SCALES[scale]
+    track, low, high, step = SCALES[scale]
     if not math.isfinite(score) or not low <= score <= high or (score - low) % step:
         raise Invalid(f"score must be between {low} and {high} in steps of {step:g}")
     try:
@@ -178,47 +184,26 @@ def set_score(db, learner, scale, score, exam_date):
                (learner, track, scale, score, day.isoformat()))
 
 
+def target_levels(db, learner, track):
+    """Read the subject's first answers once when selecting among multiple topics."""
+    subject, topics = difficulty.progress_by_subject(db, learner, track)
+    return {skill: topics.get(skill, subject).level for skill in skills_for(track)}
+
+
 def target(db, learner, track, skill):
     if track not in TRACKS or skill not in skills_for(track):
         raise Invalid("unknown track or skill")
-    scores = db.execute("SELECT * FROM scores WHERE learner=? AND track=? "
-                        "ORDER BY exam_date DESC,id DESC", (learner, track))
-    score = next((r for r in scores if SCALES[r["scale"]][4] is not None), None)
-    band, cutoff = 2, ""
-    if score:
-        middle, upper = SCALES[score["scale"]][4]
-        band = 1 + int(score["score"] >= middle) + int(score["score"] >= upper)
-        cutoff = score["exam_date"]
-    window = []
-    diagnostic = score is None
-    counted = 0
-    attempts = db.execute("""
-        SELECT e.choice,e.band,i.body FROM exposures e JOIN items i ON i.id=e.item_id
-        WHERE e.learner=? AND i.track=? AND i.skill=? AND e.answered IS NOT NULL AND e.shown>=?
-        ORDER BY e.answered,e.rowid
-    """, (learner, track, skill, cutoff))
-    for row in attempts:
-        if row["band"] != band:
-            continue
-        window.append(row["choice"] == json.loads(row["body"])["answer_index"])
-        counted += 1
-        size = 3 if diagnostic else 5
-        if len(window) == size:
-            wins = sum(window)
-            if wins >= (3 if diagnostic else 4):
-                band = min(3, band + 1)
-            elif wins <= (1 if diagnostic else 2):
-                band = max(1, band - 1)
-            window.clear()
-            diagnostic = False
-    return {"level": band, "prior": score["scale"] if score else "diagnostic",
-            "diagnostic": diagnostic, "counted_attempts": counted, "current_window": len(window)}
+    subject, topics = difficulty.progress_by_subject(db, learner, track)
+    state = topics.get(skill, subject)
+    return {"level": state.level, "prior": "first_attempts", "diagnostic": not state.established,
+            "counted_attempts": state.counted, "current_window": len(state.recent)}
 
 
 def show_item(db, learner, key, item, band):
     order = option_order(item, "practice:" + learner)
-    db.execute("INSERT INTO exposures(learner,item_id,shown,band,option_order) VALUES(?,?,?,?,?)",
-               (learner, key, now(), band, compact(order)))
+    wanted = target(db, learner, item["track"], item["skill"])["level"]
+    db.execute("INSERT INTO exposures(learner,item_id,shown,band,target_level,option_order) VALUES(?,?,?,?,?,?)",
+               (learner, key, now(), band, wanted, compact(order)))
     return student_view(item, key, band, order)
 
 
@@ -233,10 +218,10 @@ def next_from_bank(db, learner, track, skill):
     with transaction(db):
         band = target(db, learner, track, skill)["level"]
         row = db.execute("""
-            SELECT i.id,i.body FROM items i WHERE i.track=? AND i.skill=? AND i.level=?
+            SELECT i.id,i.body FROM practice_items i WHERE i.track=? AND i.skill=? AND i.serving_level=?
               AND i.state='approved' AND NOT EXISTS
                  (SELECT 1 FROM exposures e WHERE e.learner=? AND e.item_id=i.id)
-            ORDER BY (SELECT COUNT(*) FROM exposures e WHERE e.item_id=i.id),i.rowid LIMIT 1
+            ORDER BY (SELECT COUNT(*) FROM exposures e WHERE e.item_id=i.id),i.item_sequence LIMIT 1
         """, (track, skill, band, learner)).fetchone()
         if not row:
             return {"gap": {"track": track, "skill": skill, "level": band}}
@@ -303,14 +288,14 @@ def claim_request(db, learner, track, skill, key, owner, prepare_new=None):
                 return {"request_id": key, "status": "in_progress"}
         allowed_kinds = available_text_kinds(db, learner, track, key)
         text_kind = row["text_kind"] if row and row["text_kind"] in allowed_kinds else min(allowed_kinds, key=lambda k: digest(key + k))
-        band = row["level"] if row else target(db, learner, track, skill)["level"]
+        band = target(db, learner, track, skill)["level"]
         if track == "eju-general":
             operations = GENERAL_OPERATIONS[band]
         elif text_kind == "academic":
             operations = ACADEMIC_OPERATIONS[skill, band]
         else:
             operations = LIVE_OPERATIONS[skill, band]
-        if row:
+        if row and row["level"] == band:
             theme, operation = row["theme"], row["operation"]
             # Rebind an old built-in direction if a pending TOEFL request changes writing genre.
             # Preserve custom directions and completed questions from earlier versions.
@@ -319,8 +304,12 @@ def claim_request(db, learner, track, skill, key, owner, prepare_new=None):
                 _, operation = choose_direction(db, learner, track, skill, band, key, operations)
         else:
             theme, operation = choose_direction(db, learner, track, skill, band, key, operations)
-            db.execute("INSERT INTO generation_requests(learner,request_id,track,skill,level,theme,operation) "
-                       "VALUES(?,?,?,?,?,?,?)", (learner, key, track, skill, band, theme, operation))
+            if row is None:
+                db.execute("INSERT INTO generation_requests(learner,request_id,track,skill,level,theme,operation) "
+                           "VALUES(?,?,?,?,?,?,?)", (learner, key, track, skill, band, theme, operation))
+            else:
+                db.execute("UPDATE generation_requests SET level=?,theme=? WHERE learner=? AND request_id=?",
+                           (band, theme, learner, key))
         # A crashed worker's reservation expires. Only the current owner can commit a delivery.
         db.execute("UPDATE generation_requests SET owner=?,lease_until=?,text_kind=?,operation=? WHERE learner=? AND request_id=?",
                    (owner, time.time() + 1200, text_kind, operation, learner, key))
@@ -369,10 +358,10 @@ def next_question(db, learner, track, skill=None, *, request_id=None, client_fac
     try:
         packet = curriculum.for_item(track, skill, plan["text_kind"], level=band)
         client = (client_factory or Flash)(max_calls=12)
-        anchors = [r[0] for r in db.execute("SELECT json_extract(body,'$.pattern') FROM items "
-                    "WHERE track=? AND skill=? AND level=? AND state='approved' "
+        anchors = [r[0] for r in db.execute("SELECT json_extract(body,'$.pattern') FROM practice_items "
+                    "WHERE track=? AND skill=? AND level=? AND serving_level=level AND state='approved' "
                     "AND (track!='toefl' OR json_extract(review,'$.blind_review.text_kind')=?) "
-                    "ORDER BY rowid DESC LIMIT 2", (track, skill, band, plan["text_kind"]))]
+                    "ORDER BY item_sequence DESC LIMIT 2", (track, skill, band, plan["text_kind"]))]
         for attempt in range(1, 4):
             if attempt > 1:
                 # A rejected draft should lead to a new idea, including a different domain and task.
@@ -423,6 +412,8 @@ def next_question(db, learner, track, skill=None, *, request_id=None, client_fac
                                              (learner, key)).fetchone()
                     if reservation["owner"] != owner:
                         return {"request_id": key, "status": "in_progress"}
+                    if not prepare_only and target(db, learner, track, skill)["level"] != band:
+                        return {"request_id": key, "status": "unavailable", "generation_failures": ["practice level changed"]}
                     current_pool, current_history = comparison_pool(db, learner, track)
                     current = fresh_references(item, current_pool, current_history)
                     if [item_id(r) for r in current] != decision["reference_ids"]:
@@ -494,7 +485,7 @@ def answer(db, learner, key, displayed_choice):
     if type(displayed_choice) is not int or displayed_choice not in range(4):
         raise Invalid("expected a choice from A to D")
     with transaction(db):
-        row = db.execute("SELECT e.*,i.body,i.review FROM exposures e JOIN items i ON i.id=e.item_id "
+        row = db.execute("SELECT e.*,i.body,i.review,i.level AS published_level FROM exposures e JOIN items i ON i.id=e.item_id "
                          "WHERE e.learner=? AND e.item_id=?", (learner, key)).fetchone()
         if not row:
             raise Invalid("this question has not been shown to this learner")
@@ -502,10 +493,11 @@ def answer(db, learner, key, displayed_choice):
         choice = order[displayed_choice]
         if row["choice"] is not None and row["choice"] != choice:
             raise Invalid("the first answer has already been recorded")
+        item = json.loads(row["body"])
         if row["choice"] is None:
             db.execute("UPDATE exposures SET choice=?,answered=? WHERE learner=? AND item_id=?",
                        (choice, now(), learner, key))
-        item = json.loads(row["body"])
+            difficulty.record_item_answer(db, learner, row, choice == item["answer_index"])
         reviewed = json.loads(row["review"])["blind_review"]
     return answer_feedback(item, reviewed, order, choice)
 
@@ -520,10 +512,10 @@ def answer_feedback(item, reviewed, order, choice):
 
 def calibration(db):
     return [dict(row) for row in db.execute("""
-        SELECT i.id,i.track,i.skill,i.level,e.band AS learner_level,COUNT(*) AS first_attempts,
+        SELECT i.id,i.track,i.skill,e.band AS level,e.target_level AS learner_level,COUNT(*) AS first_attempts,
           SUM(e.choice=json_extract(i.body,'$.answer_index')) AS correct
         FROM exposures e JOIN items i ON e.item_id=i.id WHERE e.answered IS NOT NULL
-        GROUP BY i.id,e.band ORDER BY i.track,i.level,i.id
+        GROUP BY i.id,e.band,e.target_level ORDER BY i.track,e.band,i.id,e.target_level
     """)]
 
 

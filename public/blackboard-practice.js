@@ -200,7 +200,7 @@ window.CafePractice = (() => {
     const later=['EJU 文数','EJU 理数','EJU 理综'].map(label=>'<label class="range-choice pending"><input type="checkbox" disabled><span>'+
       label+'</span><small>筹备中</small></label>').join('');
     Desk.modal('练习设置','<form id="practice-range-form" class="range-form"><fieldset><legend>随机出题范围</legend>'+
-      '<p>目前支持 EJU 日语读解、EJU 文综和托福阅读。每天日本时间凌晨四点，栞会按你勾选的科目备足十道，连黑板上那道也算。做完了，再请她写一道就好。</p>'+
+      '<p>每科先从基础开始，连续两题首答正确就升进阶。栞每天日本时间凌晨四点开始按所选科目备题，黑板上那道也算在十道里。</p>'+
       '<p data-stock-count role="status" hidden></p><div class="range-grid">'+enabledRows+later+'</div></fieldset><p class="range-hint" role="status" hidden>至少留一科，让栞知道该出什么题。</p>'+
       '<div class="range-actions"><button type="submit" class="primary">保存范围</button></div></form>'+
       '<details class="stock-drawer"><summary>翻看内置样题</summary><p>这里的样题可以随手试做。在小黑板上正式交卷后，栞会记下你的表现。</p>'+
