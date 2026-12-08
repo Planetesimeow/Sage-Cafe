@@ -149,7 +149,7 @@ def write_snapshot(db,learner,scope,snapshot,expected,now):
     db.execute("""INSERT INTO cafe_handbooks VALUES(?,?,?,?,?) ON CONFLICT(learner) DO UPDATE
                SET snapshot=excluded.snapshot,revision=excluded.revision,updated=excluded.updated""",
                (learner,scope,body,rev+1,now.isoformat()))
-    cafe_stock.update_priors(db,learner,snapshot)
+    cafe_stock.sync_scores(db,learner,snapshot)
     return {'status':'synced','revision':rev+1}
 
 
@@ -216,7 +216,6 @@ def serve_waiting_stock(db,learner,board,snapshot):
     if writing:return False
     track=board['track']
     focus={'track':track,'skill':board['skill']} if board['pinned_skill'] else {}
-    cafe_stock.update_priors(db,learner,snapshot)
     item=cafe_stock.take(db,learner,{**snapshot,'range':[track],'practiceFocus':focus},key)
     if item is None:return False
     db.execute('UPDATE cafe_boards SET skill=? WHERE learner=? AND request_id=?',(item['skill'],learner,key))
@@ -233,7 +232,7 @@ def reserve_board(db,learner,snapshot,now,more_after='',pref=None):
             if old:
                 prior=previous_exposure(db,learner,old['request_id'])
                 old_day=service_day(datetime.fromisoformat(prior['shown'])) if prior else cycle
-                db.execute('INSERT INTO cafe_boards VALUES(?,?,?,?,?,?,0)',(learner,old['request_id'],old_day,old['track'],old['skill'],packed(snapshot['scores'].get(old['track'],[]))))
+                db.execute('INSERT INTO cafe_boards VALUES(?,?,?,?,?,?,0)',(learner,old['request_id'],old_day,old['track'],old['skill'],'[]'))
                 row=db.execute('SELECT * FROM cafe_boards WHERE learner=?',(learner,)).fetchone()
         if row:
             key=row['request_id']; exposure=previous_exposure(db,learner,key)
@@ -251,7 +250,6 @@ def reserve_board(db,learner,snapshot,now,more_after='',pref=None):
                         queue(db,'question',learner,key)
                 return key
         pref=pref if isinstance(pref,dict) else snapshot.get('practiceFocus',{})
-        cafe_stock.update_priors(db,learner,snapshot)
         track_range=snapshot['range']
         focus=pref if len(track_range)==1 and pref.get('track')==track_range[0] and isinstance(pref.get('skill'),str) and pref['skill'] in skills_for(track_range[0]) else {}
         shelf_key='shelf-'+uuid4().hex
@@ -259,7 +257,7 @@ def reserve_board(db,learner,snapshot,now,more_after='',pref=None):
         if prepared is not None:
             track=prepared['track']
             db.execute('INSERT OR REPLACE INTO cafe_boards VALUES(?,?,?,?,?,?,?)',
-                (learner,shelf_key,cycle,track,prepared['skill'],packed(snapshot['scores'].get(track,[])),int(bool(focus))))
+                (learner,shelf_key,cycle,track,prepared['skill'],'[]',int(bool(focus))))
             return shelf_key
         key='board-'+uuid4().hex
         digest=int(hashlib.sha256(key.encode()).hexdigest(),16)
@@ -268,7 +266,7 @@ def reserve_board(db,learner,snapshot,now,more_after='',pref=None):
         pinned=isinstance(wished,str) and wished in skills_for(track)
         skill=wished if pinned else (None if track=='eju-general' else tuple(skills_for(track))[(digest>>16)%len(skills_for(track))])
         db.execute('INSERT OR REPLACE INTO cafe_boards VALUES(?,?,?,?,?,?,?)',
-                   (learner,key,cycle,track,skill,packed(snapshot['scores'].get(track,[])),int(pinned)))
+                   (learner,key,cycle,track,skill,'[]',int(pinned)))
         queue(db,'question',learner,key)
     return key
 
@@ -283,9 +281,10 @@ def reviewed_reserve(db,learner,board):
         track=board['track'];skill=req['skill'] if req else board['skill']
         eligible=[skill] if skill else list(skills_for(track))
         if not board['pinned_skill']:eligible.extend(s for s in skills_for(track) if s not in eligible)
+        levels=bank.target_levels(db,learner,track)
         for sk in eligible:
-            band=bank.target(db,learner,track,sk)['level']
-            candidate=db.execute(f"""SELECT i.* FROM items i WHERE {cafe_stock.REVIEWED} AND i.track=? AND i.skill=? AND i.level=?
+            band=levels[sk]
+            candidate=db.execute(f"""SELECT i.* FROM practice_items i WHERE {cafe_stock.REVIEWED} AND i.track=? AND i.skill=? AND i.serving_level=?
                 AND NOT EXISTS(SELECT 1 FROM exposures e WHERE e.learner=? AND e.item_id=i.id)
                 ORDER BY i.created DESC,i.id LIMIT 1""",(track,sk,band,learner)).fetchone()
             if not candidate:continue

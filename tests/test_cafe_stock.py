@@ -48,6 +48,7 @@ class StockTests(unittest.TestCase):
         body,review=json.loads(sample['body']),json.loads(sample['review'])
         level=bank.target(db,owner,data['track'],data['skill'])['level']
         review['published_level']=level
+        body.update(track=data['track'],skill=data['skill'],level=level)
         body['question']+=key[:8]
         db.execute("""INSERT OR IGNORE INTO items VALUES(?,?,?,?,?,?,?,?,?)""",
             (key,data['track'],data['skill'],level,hb.packed(body),'test model','approved',hb.packed(review),self.clock.isoformat()))
@@ -65,8 +66,10 @@ class StockTests(unittest.TestCase):
     def board(self,after=''):
         return self.r.wake(self.db,self.learner,self.scope,'board',{'mode':'more' if after else 'open','after':after})
 
-    def answer(self,q):
-        return run_action(self.db,'answer',self.learner,{'item_id':q['item_id'],'choice':0})
+    def answer(self,q,correct=False):
+        item=json.loads(self.db.execute('SELECT body FROM items WHERE id=?',(q['item_id'],)).fetchone()[0])
+        index=q['options'].index(item['options'][item['answer_index']])
+        return run_action(self.db,'answer',self.learner,{'item_id':q['item_id'],'choice':index if correct else (index+1)%4})
 
     def test_ten_including_held_board_then_only_the_missing_slots(self):
         self.topup()
@@ -91,6 +94,54 @@ class StockTests(unittest.TestCase):
         self.clock+=timedelta(days=1)
         self.topup()
         self.assertEqual(len(self.night_calls),after_topup)
+
+    def test_promotion_bypasses_stale_shelf_and_replenishes_at_new_level(self):
+        self.topup()
+        first=self.board()
+        self.answer(first,correct=True)
+        second=self.board(first['request_id'])
+        self.assertEqual([first['level'],second['level']],[1,1])
+        self.answer(second,correct=True)
+        self.assertEqual(self.count(),0)
+        waiting=self.board(second['request_id'])
+        self.assertEqual(waiting['status'],'in_progress')
+        self.assertTrue(self.r.execute_one('question'))
+        promoted=self.board()
+        self.assertEqual((promoted['level'],promoted['source']),(2,'reviewed_reserve'))
+        exposure=self.db.execute('SELECT band,target_level FROM exposures WHERE learner=? AND item_id=?',
+                                 (self.learner,promoted['item_id'])).fetchone()
+        self.assertEqual(tuple(exposure),(2,2))
+        self.clock+=timedelta(days=1)
+        self.topup()
+        self.assertEqual(self.count(),10)
+        self.assertEqual({row['level'] for row in stock.shelf(self.db,self.learner,hb.handbook(self.db,self.learner))},{2})
+
+    def test_reclassified_reference_is_served_at_new_band_and_open_board_stays_fixed(self):
+        seed=self.db.execute("""SELECT i.* FROM items i WHERE i.track='toefl' AND i.skill='detail'
+            AND i.level=2 AND """+stock.REVIEWED+" LIMIT 1").fetchone()
+        item_id=seed['id']
+        correct=json.loads(seed['body'])['answer_index']
+        for n in range(30):
+            other=f'account:cohort-{n}:personal.2028'
+            self.db.execute("""INSERT INTO exposures(learner,item_id,shown,band,target_level,option_order)
+                               VALUES(?,?,?,2,2,'[0,1,2,3]')""",(other,item_id,bank.now()))
+            bank.answer(self.db,other,item_id,correct)
+        book=hb.handbook(self.db,self.learner)
+        day=hb.service_day(self.clock)
+        stock.schedule(self.db,self.learner,day)
+        self.db.execute('INSERT INTO cafe_question_stock VALUES(?,?)',(self.learner,item_id))
+        self.assertEqual([r['level'] for r in stock.shelf(self.db,self.learner,book)],[1])
+        q=self.board()
+        self.assertEqual((q['item_id'],q['level'],q['source']),(item_id,1,'night_stock'))
+        for n in range(30):
+            other=f'account:second-{n}:personal.2028'
+            self.db.execute("""INSERT INTO exposures(learner,item_id,shown,band,target_level,option_order)
+                               VALUES(?,?,?,1,1,'[0,1,2,3]')""",(other,item_id,bank.now()))
+            bank.answer(self.db,other,item_id,(correct+1)%4)
+        self.assertEqual(self.db.execute('SELECT serving_level FROM practice_items WHERE id=?',(item_id,)).fetchone()[0],2)
+        self.assertEqual(self.board()['level'],1)
+        self.answer(q,correct=True)
+        self.assertEqual(self.db.execute('SELECT samples FROM item_difficulty WHERE item_id=?',(item_id,)).fetchone()[0],0)
 
     def test_overnight_stock_serves_a_paused_request_without_a_daytime_retry(self):
         waiting=self.board()
@@ -154,6 +205,8 @@ class StockTests(unittest.TestCase):
         self.assertEqual(self.r.wake(self.db,other,self.scope,'stock',{})['ready'],10)
 
     def test_restarts_respect_quota_and_outage_stops_at_end_of_window(self):
+        # This outage fixture starts with an empty reusable pool for the pinned topic.
+        self.db.execute("UPDATE items SET state='draft' WHERE track='eju-general' AND skill='population-change'")
         self.raw['range']=['eju-general'];self.raw['practiceFocus']={'track':'eju-general','skill':'population-change'}
         self.update(1)
         stock.schedule(self.db,self.learner,hb.service_day(self.clock))
@@ -189,7 +242,7 @@ class StockTests(unittest.TestCase):
 
     def test_real_engine_can_prepare_reviewed_item_without_creating_an_exposure(self):
         # Simulate the provider at the author/reviewer boundary using a real reference exercise.
-        seed=self.db.execute("SELECT * FROM items WHERE state='approved' AND track='toefl' AND skill='detail' AND level=2 LIMIT 1").fetchone()
+        seed=self.db.execute("SELECT * FROM items WHERE state='approved' AND track='toefl' AND skill='detail' AND level=1 AND json_extract(body,'$.level')=1 LIMIT 1").fetchone()
         self.db.execute('DELETE FROM items WHERE id=?',(seed['id'],))
         item=json.loads(seed['body']);review=json.loads(seed['review'])
         def verdict(_client,_item,_refs,**kw):

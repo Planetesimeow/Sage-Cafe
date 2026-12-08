@@ -204,10 +204,10 @@ window.Sheets = (() => {
     const eju=field('EJU 考次',input('session',e.session,'text','list="eju-sessions" placeholder="YYYY-06 或 YYYY-11"')+'<datalist id="eju-sessions">'+options(sessions,e.session)+'</datalist>')+'<div class="field"><span>本次报考的科目</span>'+subjects('subjects',e.subjects)+'</div>'+
       field('非日本语科目的出题语言',select('lang',['日语','英语'],e.lang))+cb('ticket','已取得本次准考证',e.ticket)+
       '<div id="eju-scores" class="subform"><h3>成绩单分项</h3><div class="form-grid">'+scoreFields+'<div data-score="日本语">'+
-      field('日语读解分项（可选，0–200）',input('ejuReading',e.type==='EJU'?e.readingScore:'','number','min="0" max="200" step="1"'),'填好考试日期和读解分数，小黑板就可以按这次成绩挑题。')+'</div></div></div>';
+      field('日语读解分项（可选，0–200）',input('ejuReading',e.type==='EJU'?e.readingScore:'','number','min="0" max="200" step="1"'))+'</div></div></div>';
     const english=grid(field('考试形式',select('format',['考场版','家庭版'],e.format,e.format?'':'请选择考试形式')),field('成绩单计分制',select('scale',['1–6','0–120'],e.scale,e.scale?'':'请选择成绩单分制'))) +
       '<div id="ibt-scores" class="form-grid">'+field('正式单次总分',input('score',e.score,'number','min="0" step="0.5"'))+
-      field('当次阅读分项（可选）',input('ibtReading',e.type==='TOEFL'?e.readingScore:'','number','step="0.5"'),'照所选分制填写，小黑板可以按这个分数挑题。')+
+      field('当次阅读分项（可选）',input('ibtReading',e.type==='TOEFL'?e.readingScore:'','number','step="0.5"'),'1–6 分制按半分填写，旧制阅读满分为 30。')+
       field('报告中的 MyBest（可选）',input('best',e.best,'number','min="0" step="0.5"'))+field('报告列出的另一计分制总分（可选）',input('alternate',e.alternate,'number','min="0" step="0.5"'),'照成绩单填写，可用于采用另一分制的志望。')+'</div>';
     const n1=field('成绩单记载的合否',select('result',['待核对','合格','不合格'],e.result))+
       field('N1 总分（0–180）',input('n1score',e.type==='N1'?e.score:'','number','min="0" max="180" step="1"'))+

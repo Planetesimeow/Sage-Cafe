@@ -26,7 +26,7 @@ class CafePracticeTests(unittest.TestCase):
     def test_repeated_startup_keeps_reference_rows_and_empty_student_history(self):
         prepare_database(self.path)
         self.assertEqual(dict(self.db.execute('SELECT state,COUNT(*) FROM items GROUP BY state')),
-                         {'approved': 15, 'draft': 6})
+                         {'approved': 37, 'draft': 6})
         for table in ('exposures', 'scores', 'generation_requests'):
             self.assertEqual(self.db.execute('SELECT COUNT(*) FROM '+table).fetchone()[0], 0)
 
@@ -74,12 +74,13 @@ class CafePracticeTests(unittest.TestCase):
         self.assertEqual(request_progress(self.db,'student',payload['request_id'])['status'],'unavailable')
         def target():
             return bank.target(self.db,'student','toefl','inference')
-        self.assertEqual(target()['level'],3)
+        self.assertEqual(target()['level'],1)
         run_action(self.db,'next','student',{**payload,'scores':[]})
-        self.assertEqual(target()['prior'],'toefl-reading-30')
+        self.assertEqual(target()['level'],1)
+        self.assertEqual(self.db.execute('SELECT score FROM scores WHERE learner=?',('student',)).fetchone()[0],25)
         total = {'scale':'toefl-total-120','value':105,'date':'2025-05-02'}
         run_action(self.db,'next','student',{**payload,'request_id':'new-request-2','scores':[total]})
-        self.assertEqual(target()['prior'],'diagnostic')
+        self.assertEqual(target()['level'],1)
         with self.assertRaises(Invalid):
             run_action(self.db,'next','student',{**payload,'request_id':'new-request-3',
                        'scores':[total,{'scale':'eju-reading-200','value':150,'date':'2025-05-02'}]})
