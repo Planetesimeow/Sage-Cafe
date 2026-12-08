@@ -79,7 +79,7 @@ dialog:has(.brew-shop) {width:min(890px,calc(100% - 24px))}
   .brew-footer {position:sticky;bottom:0;background:#fffdf4f5;padding:8px 0 0}
 }
 
-.brew-shared,.brew-gap {margin:3px 0 8px;padding:6px 9px;border-left:2px solid #89987e;background:#f0f1e7;color:#56614f;font-size:13px;line-height:1.5}
+.brew-gap {margin:3px 0 8px;padding:6px 9px;border-left:2px solid #89987e;background:#f0f1e7;color:#56614f;font-size:13px;line-height:1.5}
 
 #brew-jump {display:none}
 .brew-results {scroll-margin-top:68px}

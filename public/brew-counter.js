@@ -11,30 +11,27 @@ window.BrewCounter=(()=>{
     if(!r)return '';
     return '<small class="brew-origin">'+esc([r.origin,r.note].filter(Boolean).join(' · '))+(r.source?' '+sourceLink(r.source):'')+'</small>';
   }
-  function details(r,result){
+  function details(r){
     function contribution(v){
       if(!v.weight)return '配方为 0%';
-      if(r.projected&&!result.shared.some(d=>d.key===v.key))return '本次未计入';
-      if(v.contribution===null)return '待补';
-      const weight=r.projected?v.weight*100/result.sharedWeight:v.weight;
-      return number(v.score)+' × '+number(weight)+'%<br><b>'+number(v.score*weight/100)+' 分</b>';
+      if(v.contribution===null)return '占 '+v.weight+'%<br><b>待补，暂不加分</b>';
+      return number(v.score)+' × '+v.weight+'%<br><b>'+number(v.contribution)+' 分</b>';
     }
     return '<div class="brew-breakdown">'+(r.missing.length?'<p class="brew-gap">完整配方待补'+esc(r.missing.join('、'))+'。现有资料对应的总分区间为 '+number(r.points)+'–'+number(r.points+100-r.coverage)+' 分。</p>':'')+r.rows.map(v=>'<div class="brew-line"><i style="--ink:'+v.color+'"></i><div><b>'+esc(v.short)+'</b> '+esc(v.display)+origin(v.record)+'</div><span>'+
       contribution(v)+'</span></div>').join('')+
       smallButton('brew-profile','编辑这所志望的资料',r.school.id)+'</div>';
   }
   function resultList(result){
-    const {projected,shared,sharedWeight}=result,groups=UniversityDirectory.rankedGroups(result,D.book);
-    const note=projected.length?'<p class="brew-shared">本次只用各专业都有资料的'+esc(shared.map(d=>d.short).join('、'))+'，占原配方 '+sharedWeight+'%。</p>':'';
+    const groups=UniversityDirectory.rankedGroups(result,D.book);
     const themes=SchoolStages.forBook(D.book);
     const list=groups.map(g=>{
       const skin=themes.school(g);
       return '<details class="brew-result school-group '+DirectoryUI.tone(g.sector)+'" data-result="'+esc(g.key)+'"><summary class="'+skin.className+'">'+skin.art+'<span class="brew-place">'+(g.rank==null?'—':String(g.rank).padStart(2,'0'))+'</span><span><strong>'+esc(g.name)+'</strong><small>'+esc([UniversityDirectory.typeLabels[g.sector],g.items.length+' 个专业'].filter(Boolean).join(' · '))+'</small>'+DirectoryUI.rankExplanation(g,false)+'</span>'+skin.badges+'<span class="blend-score">'+(g.score===null?'待补':g.score.toFixed(1)+'<small>分</small>')+'</span></summary>'+g.items.map(r=>{
       const p=UniversityDirectory.forProgram(r.school),cat=p?UniversityDirectory.direction(p):DisciplineBadges.category('',r.school.faculty);
       const stage=themes.program(r.school);
-      return '<details class="brew-program" data-result="'+esc(r.school.id)+'"><summary class="'+stage.className+'">'+(stage.backdrop||'')+SchoolStages.emblem(DirectoryUI.emblem(g.sector,cat,32),stage)+'<span>'+esc(r.school.faculty)+'</span><b>'+(r.score===null?'待补':r.score.toFixed(1))+'</b></summary>'+details(r,result)+'</details>';
+      return '<details class="brew-program" data-result="'+esc(r.school.id)+'"><summary class="'+stage.className+'">'+(stage.backdrop||'')+SchoolStages.emblem(DirectoryUI.emblem(g.sector,cat,32),stage)+'<span>'+esc(r.school.faculty)+'</span><b>'+(r.score===null?'待补':(r.missing.length?'暂计 ':'')+r.score.toFixed(1))+'</b></summary>'+details(r)+'</details>';
     }).join('')+'</details>';}).join('');
-    return '<h3>'+ (projected.length?'共同指标暂排':'综合顺位')+'</h3>'+note+(list||'<p class="brew-empty">先添一个想读的专业，再来试试你的第一份配方。</p>');
+    return '<h3>综合顺位</h3>'+(list||'<p class="brew-empty">先添一个想读的专业，再来试试你的第一份配方。</p>');
   }
   function drawResult(){
     const target=document.querySelector('#brew-results');if(!target||!draft)return;
@@ -79,7 +76,7 @@ window.BrewCounter=(()=>{
       '<div><strong class="brew-emphasis">我的配方</strong><p>先给最在意的一项加点份量。满意了就锁住，余下几项会按比例分。</p><button type="button" id="brew-jump" aria-controls="brew-results" aria-live="polite"></button></div><div class="brew-total"><b>100<span>%</span></b><small>配方总量</small></div></div>'+
       '<div class="brew-columns"><section class="brew-mix"><h3>我的配方</h3>'+sliders+'</section>'+
       '<section id="brew-results" class="brew-results" tabindex="-1" aria-label="综合顺位"></section></div>'+
-      '<details class="brew-method"><summary>评分来源与算法</summary><p>五项份量合成一个专业的分数。每所大学按你所选专业中的最高分排序，同分并列。资料有缺项时，会一起列出各校能比较的项目和份量。</p>'+
+      '<details class="brew-method"><summary>评分来源与算法</summary><p>每项得分乘以你给的百分比，加起来就是这个专业的分数。缺资料的项目保留原来的份量，补上后再加分。如果你看重的项目都缺资料，这个专业先标为待补。每所大学按你所选专业中的最高分排序，同分并列。</p>'+
       '<p>课业轻松度用 100 减去专业的预估课业负担，再按你给的权重计分。如果你在专业资料里自己记了负担，从「很轻」到「很重」五档分别按 35、50、65、80、95 分估算。</p>'+
       '<p>学校和专业排名采用名录的百分制分值，点开专业可以看榜单和名次。就业项参考雇主评价和同领域的毕业去向。地点项采用校区的城市服务与实习可达性参考分。</p></details>'+
       '<div class="brew-footer">'+smallButton('brew-add','添加志望')+'<button type="button" class="primary" data-action="brew-use">'+icon('cup',16)+'使用这份配方</button></div></div>';

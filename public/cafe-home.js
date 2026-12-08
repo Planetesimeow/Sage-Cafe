@@ -37,11 +37,11 @@ window.SageHome=(()=>{
     const obj=new Map(book.schools.map(s=>[s.id,s]));return book.prefs.order.map(id=>obj.get(id)).filter(Boolean);
   }
   function rank(book){
-    const {result,manual,list}=DirectoryUI.groups(book);
+    const {manual,list}=DirectoryUI.groups(book);
     const shown=(manual?list.filter(g=>Number.isFinite(g.position)):list).slice(0,3);
     const theme=SchoolStages.forBook(book),rows=shown.map(g=>DirectoryUI.groupCard(g,book,theme)).join('');
     const controls=action('brew-open','调配咖啡',{cls:'brew-entry',icon:'cup',size:15});
-    const basis=manual?'手动顺位':result.projected.length?'按共同指标暂排':'按综合分排序';
+    const basis=manual?'手动顺位':'按咖啡配方排序';
     return '<section class="panel priority-panel">'+header('flag','志望顺位',controls)+'<div class="rank-mode"><span>'+basis+' · 前三所学校</span>'+action('school-new','选大学',{cls:'text-btn',icon:'search',size:14})+'</div>'+
       (rows?'<div class="rank-list grouped-ranks">'+rows+'</div>':emptyPanel('去大学名录挑个想读的专业，回来看看它排在哪儿。',action('school-new','查找大学与专业')))+
       (list.length>3?'<a class="rank-more" href="#schools">查看全部 '+list.length+' 所志望校</a>':'')+

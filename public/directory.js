@@ -105,8 +105,7 @@ window.UniversityDirectory=(()=>{
   const groupKey=s=>forSchool(s)?.id||'manual:'+fold(s.name);
   const sector=s=>forSchool(s)?.sector||s.sector||'';
   function rankedGroups(result,book,manual=false){
-    const ranked=new Map(result.ordered.map(r=>[r.school.id,r]));
-    for(const r of result.pending)if(!ranked.has(r.school.id))ranked.set(r.school.id,r);
+    const ranked=new Map([...result.ordered,...result.pending].map(r=>[r.school.id,r]));
     const order=new Map(book.prefs.order.map((id,i)=>[id,i])),groups=new Map();
     for(const s of book.schools){
       const key=groupKey(s);if(!groups.has(key))groups.set(key,{key,name:schoolName(forSchool(s))||s.name,sector:sector(s),items:[],position:Infinity,score:null});
@@ -121,11 +120,9 @@ window.UniversityDirectory=(()=>{
       g.leaders=g.score===null?[]:g.items.filter(r=>r.score===g.score).map(r=>{
         const p=forProgram(r.school);return p?shortName(p):r.school.faculty||'登记的专业';
       });
-      const counted=top.projected?result.shared:(top.rows||[]).filter(r=>r.weight&&r.score!==null);
-      g.counted=counted.map(r=>r.key);
-      g.weight=counted.reduce((sum,r)=>sum+result.mix.weights[r.key],0);
-      g.excluded=BrewRules.dimensions.filter(r=>result.mix.weights[r.key]&&!g.counted.includes(r.key)).map(r=>r.key);
       g.missing=top.missing||[];
+      g.coverage=top.coverage??0;
+      g.counted=(top.rows||[]).filter(r=>r.weight&&r.score!==null).map(r=>r.label);
     }
     const list=[...groups.values()].sort((a,b)=>(manual?a.position-b.position:0)||((b.score??-1)-(a.score??-1))||a.position-b.position||a.name.localeCompare(b.name,'zh'));
     list.forEach((g,i)=>g.rank=g.score===null&&!manual?null:!manual&&i&&g.score===list[i-1].score?list[i-1].rank:i+1);
@@ -139,7 +136,13 @@ window.UniversityDirectory=(()=>{
     for(const [key,metric] of Object.entries(metricKey)){
       const raw=p.scores[metric];if(!raw)continue;
       const score=raw.score_100;
-      if(!Number.isFinite(score))continue;
+      if(!Number.isFinite(score)){
+        if(key==='major'||key==='school'){
+          const note=raw.basis==='field_mapping_not_specific'?'专业方向尚未匹配到榜单学科。':'资料库尚无可核验的榜单分数。';
+          fields[key]={value:'',rawScore:null,directory:true,origin:'2027 全国资料库',note};
+        }
+        continue;
+      }
       const refId=raw.source_id||data.scoreSources?.[raw.basis]?.[0]||data.scoreSources?.[metric]?.[0];
       const source=data.sources[refId];
       let note='';
