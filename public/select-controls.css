@@ -1,0 +1,37 @@
+/* In forced colors the browser draws its own dropdown indicator. */
+@media (forced-colors: none) {
+  :root {
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%2361715e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --select-chevron-size: .6875rem .4375rem;
+    --select-chevron-inset: .875rem;
+  }
+
+  .chalk-topic {
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23edf1da' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  select:not([multiple]):is(:not([size]), [size="1"]) {
+    appearance: none;
+    background-image: var(--select-chevron);
+    background-repeat: no-repeat;
+    background-position: right var(--select-chevron-inset) center;
+    background-size: var(--select-chevron-size);
+    padding-inline-end: 2.25rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  /* Editable suggestions keep the browser's own clickable picker. */
+  .field input[list] {
+    padding-inline-end: var(--select-chevron-inset);
+  }
+
+  input[list]::-webkit-calendar-picker-indicator {
+    appearance: none;
+    width: 1.25rem;
+    margin: 0;
+    padding: 0;
+    background: var(--select-chevron) right center / var(--select-chevron-size) no-repeat;
+    cursor: pointer;
+  }
+}

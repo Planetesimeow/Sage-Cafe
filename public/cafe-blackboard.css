@@ -22,15 +22,14 @@
 .chalk-heading h2:focus:not(:focus-visible), .chalk-stem:focus:not(:focus-visible),
 .chalk-explanation:focus:not(:focus-visible) {outline:none;}
 .chalk-filter {
-  position:relative;display:inline-flex;align-items:center; flex:0 0 auto;
+  display:inline-flex;align-items:center; flex:0 0 auto;
   background:var(--sky-sheet,var(--surface));color:var(--deep);
   border:1px solid var(--sky-border,var(--rule));border-radius:6px;
 }
 .chalk-filter select {
-  appearance:none;-webkit-appearance:none;min-height:34px;cursor:pointer;background:transparent;border:0;
-  padding:3px 28px 3px 10px;color:inherit;font:600 14px/1.35 var(--sans);
+  min-height:34px;background:transparent;border:0;
+  padding:3px 10px;color:inherit;font:600 14px/1.35 var(--sans);
 }
-.chalk-filter span[aria-hidden] {position:absolute;right:9px;top:44%;transform:translateY(-50%);pointer-events:none;}
 .chalk-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .chalk-stage {position:relative;isolation:isolate;}
 .chalk-slate {
