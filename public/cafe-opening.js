@@ -32,7 +32,6 @@ window.CafeOpening = (() => {
     }
   };
   const filmTime = 6000;
-  const latestClose = 6500;
   const dialog = document.getElementById('cafe-opening');
   const background = dialog.querySelector('.opening-background');
   const actor = dialog.querySelector('.opening-last img');
@@ -40,6 +39,7 @@ window.CafeOpening = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = null;
 
+  const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
   function loadImage(img, source) {
     img.fetchPriority = 'high';
     img.src = source;
@@ -70,7 +70,7 @@ window.CafeOpening = (() => {
     const {period} = IslandHours.view();
     const scene = scenes[period.id];
     if (!scene) return;
-    const run = {opener,started:performance.now(),timer:0};
+    const run = {opener,timer:0};
     current = run;
     dialog.dataset.period = period.id;
     dialog.dataset.motion = !reduced.matches && ShioriMotion.enabled() ? 'on' : 'still';
@@ -78,13 +78,13 @@ window.CafeOpening = (() => {
     first.hidden = !paired;
     dialog.toggleAttribute('data-paired',paired);
     dialog.dataset.state = 'loading';
+    dialog.setAttribute('aria-describedby','opening-loading');
     dialog.querySelector('#opening-setting').textContent = period.name + ' · ' + scene.place;
     dialog.querySelector('#opening-action').textContent = scene.action;
     dialog.querySelector('#opening-line').textContent = scene.line;
     try {
       dialog.showModal();
       document.documentElement.classList.add('showing-cafe-opening');
-      run.timer = setTimeout(() => finish(run),latestClose);
       const firstReady = paired ? loadImage(first,scene.first).catch(() => {
         if (current === run) {first.hidden=true; dialog.removeAttribute('data-paired');}
       }) : Promise.resolve();
@@ -92,12 +92,14 @@ window.CafeOpening = (() => {
       if (current !== run) return;
       dialog.style.setProperty('--actor-ratio',String(actor.naturalWidth / actor.naturalHeight));
       if (!first.hidden) dialog.style.setProperty('--first-ratio',String(first.naturalWidth / first.naturalHeight));
-      const remaining = Math.min(filmTime,latestClose - (performance.now() - run.started));
-      if (remaining < 1000) {finish(run);return;}
-      dialog.style.setProperty('--film-time',remaining+'ms');
+      dialog.style.setProperty('--film-time',filmTime+'ms');
+      await nextFrame();
+      if (current !== run) return;
+      dialog.setAttribute('aria-describedby','opening-setting opening-action opening-line');
       dialog.dataset.state = 'playing';
-      clearTimeout(run.timer);
-      run.timer = setTimeout(() => finish(run),remaining);
+      // Let the first frame reach the screen before starting the six visible seconds.
+      await nextFrame();
+      if (current === run) run.timer = setTimeout(() => finish(run),filmTime);
     } catch {
       finish(run);
     }
