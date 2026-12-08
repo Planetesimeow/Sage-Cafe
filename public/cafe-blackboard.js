@@ -83,7 +83,7 @@ window.CafeBlackboard = (() => {
     const state=session();
     const menu='<label class="chalk-filter"><span class="chalk-sr">样题科目</span><select aria-label="样题科目" data-chalk-track>'+
       tracks.map(([id,label])=>'<option value="'+id+'"'+(id===state.track?' selected':'')+'>'+label+'</option>').join('')+
-      '</select><span aria-hidden="true">⌄</span></label>';
+      '</select></label>';
     return '<section class="cafe-chalkboard" id="cafe-blackboard" aria-labelledby="chalk-heading">'+
       '<header class="chalk-heading"><div class="chalk-title-tools"><h2 id="chalk-heading" tabindex="-1">'+icon('leaflet',22)+'栞的小黑板</h2>'+
       (CafePractice.allowed()?CafePractice.settingsButton():'')+'</div>'+(CafePractice.active()?'':menu)+'</header>'+
