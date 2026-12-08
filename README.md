@@ -2,7 +2,7 @@
 
 和浮空岛咖啡厅的店员栞一起准备日本本科考学。窗边手帐可以记录 EJU、托福、雅思和 JLPT N1 成绩，搜索大学与专业、调配志望顺位，并把已选路线的正式日程放进日历。
 
-当前版本为 **1.0.2**，可运行 `python3 cafe_server.py --version` 查看。[版本记录](CHANGELOG.md)
+当前版本为 **1.0.3**，可运行 `python3 cafe_server.py --version` 查看。[版本记录](CHANGELOG.md)
 
 ## 在本机开店
 
