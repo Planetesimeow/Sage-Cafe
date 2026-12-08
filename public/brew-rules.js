@@ -148,30 +148,18 @@ window.BrewRules=(()=>{
       if(score!==null){points+=contribution;coverage+=w;}
       return {...d,record,display,weight:w,score,contribution};
     });
-    return {school:s,rows,coverage,points,score:coverage===100?Number(points.toFixed(1)):null,
+    // A missing value earns no points. Keep it null in the evidence and keep the recipe's denominator at 100.
+    return {school:s,rows,coverage,points,score:coverage>0?Number(points.toFixed(1)):null,
       missing:rows.filter(r=>r.weight>0&&r.score===null).map(r=>r.label)};
   }
   function ranking(book,raw=book.prefs.brew,demo=false){
     const mix=recipe(raw),manual=new Map(book.prefs.order.map((id,i)=>[id,i]));
     const rows=book.schools.map(s=>evaluate(s,mix,demo));
     const stable=(a,b)=>(manual.get(a.school.id)??1e8)-(manual.get(b.school.id)??1e8)||a.school.name.localeCompare(b.school.name,'zh-CN')||a.school.id.localeCompare(b.school.id);
-    function place(list){
-      list.sort((a,b)=>b.score-a.score||stable(a,b));
-      list.forEach((v,i)=>v.rank=i&&v.score===list[i-1].score?list[i-1].rank:i+1);
-      return list;
-    }
-    const ready=place(rows.filter(x=>x.score!==null));
-    const pending=rows.filter(x=>x.score===null).sort((a,b)=>b.coverage-a.coverage||stable(a,b));
-    const observed=r=>r.weight>0&&r.record&&r.score!==null;
-    const nationwide=book.schools.some(s=>s.directory);
-    const comparable=nationwide&&pending.length?rows.filter(x=>x.rows.some(observed)):ready.length?[]:pending.filter(x=>x.rows.some(observed));
-    const shared=comparable.length?dimensions.filter(d=>comparable.every(x=>x.rows.some(r=>r.key===d.key&&observed(r)))):[];
-    const sharedWeight=shared.reduce((n,d)=>n+mix.weights[d.key],0);
-    const projected=sharedWeight?place(comparable.map(x=>{
-      const sum=x.rows.filter(r=>shared.some(d=>d.key===r.key)).reduce((n,r)=>n+r.contribution,0);
-      return {...x,projected:true,score:Number((sum*100/sharedWeight).toFixed(1))};
-    })):[];
-    return {mix,ready,pending,shared,sharedWeight,projected,ordered:projected.length?projected:ready};
+    const ordered=rows.filter(r=>r.score!==null).sort((a,b)=>b.score-a.score||stable(a,b));
+    ordered.forEach((r,i)=>{r.rank=i&&r.score===ordered[i-1].score?ordered[i-1].rank:i+1;});
+    const pending=rows.filter(r=>r.score===null).sort(stable);
+    return {mix,ordered,pending};
   }
   return {dimensions,keys,regions,levels,recipe,adjust,rankParts,validValue,notes,sameIdentity,safeUrl,reference,profile,workloadMetric,ranking};
 })();

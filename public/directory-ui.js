@@ -202,7 +202,7 @@ window.DirectoryUI=(()=>{
   function children(group,book,themes=SchoolStages.forBook(book)){
     return group.items.map(r=>{const s=r.school,p=C.forProgram(s),c=p?C.direction(p):DisciplineBadges.category('',s.faculty);
       const skin=themes.program(s);
-      return '<div data-tour="stages" class="wish-major '+skin.className+'">'+(skin.backdrop||'')+'<button data-action="school-view" data-id="'+esc(s.id)+'">'+SchoolStages.emblem(emblem(group.sector,c,37),skin)+'<span><strong>'+esc(p?shortName(p):s.faculty||'学部待登记')+'</strong>'+(p?windowTag(p,book,s.directory.routes):'')+'<small>'+esc([p?.faculty||s.year,p?.city,skin.label].filter(Boolean).join(' · '))+'</small></span></button><span class="major-score">'+(r.score===null?'待补':r.score.toFixed(1)+' 分')+'</span>'+brief('remove-schools','移除',s.id)+'</div>';}).join('');
+      return '<div data-tour="stages" class="wish-major '+skin.className+'">'+(skin.backdrop||'')+'<button data-action="school-view" data-id="'+esc(s.id)+'">'+SchoolStages.emblem(emblem(group.sector,c,37),skin)+'<span><strong>'+esc(p?shortName(p):s.faculty||'学部待登记')+'</strong>'+(p?windowTag(p,book,s.directory.routes):'')+'<small>'+esc([p?.faculty||s.year,p?.city,skin.label].filter(Boolean).join(' · '))+'</small></span></button><span class="major-score">'+(r.score===null?'待补':(r.missing.length?'暂计 ':'')+r.score.toFixed(1)+' 分')+'</span>'+brief('remove-schools','移除',s.id)+'</div>';}).join('');
   }
   function groupCard(g,book,themes=SchoolStages.forBook(book)){
     const top=g.items[0],skin=themes.school(g);
@@ -211,11 +211,10 @@ window.DirectoryUI=(()=>{
   function rankExplanation(g,showScore=true){
     if(g.manual)return '<small class="rank-basis">手动顺位</small>';
     if(g.score===null)return '<small class="rank-basis">'+esc(g.missing.length?'评分待补 · '+g.missing.join('、'):'可比较的评分资料待补')+'</small>';
-    const labels={major:'专业排名',school:'学校排名',load:'课业轻松度',career:'就业',place:'地点'};
     const leaders=[...new Set(g.leaders)],lead=leaders.slice(0,2).join('、')+(leaders.length>2?'等 '+leaders.length+' 个专业':'');
     const best=(g.leaders.length>1?'并列最高':'本校最高')+(showScore?' '+g.score.toFixed(1)+' 分':'')+' · '+lead;
-    const dims='计入'+g.counted.map(k=>labels[k]).join('、');
-    const missing=g.excluded.length?'（占原配方 '+g.weight+'%） · 本次未计入'+g.excluded.map(k=>labels[k]).join('、'):'';
+    const dims=(leaders.length>1?leaders[0]+' · ':'')+'计入'+g.counted.join('、');
+    const missing=g.missing.length?'（占配方 '+g.coverage+'%） · 待补'+g.missing.join('、'):'';
     return '<small class="rank-leader">'+esc(best)+'</small><small class="rank-basis">'+esc(dims+missing)+'</small>';
   }
   function groups(book){
