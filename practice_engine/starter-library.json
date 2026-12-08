@@ -1,0 +1,780 @@
+{
+  "checked_on": "2026-12-08",
+  "reviewer": "Codex（离线编辑核对）",
+  "legacy_catalog": {
+    "64b89713ad4d923bcafa69f8b3f216b9ffb930284134317d9a381a0657214537": {
+      "text_kind": "daily_life"
+    },
+    "701ee53ea82c8a928caebe747e4694d93b2d636bde6bd4a048f351c08fa47755": {
+      "text_kind": "daily_life",
+      "retirement": "按一个申请条件决定是否受理，缺少第二项独立判断。"
+    },
+    "56a955f255711740a18b111d6cc4b62af4deac2db1a367ef3afb67e92898b635": {
+      "text_kind": "daily_life"
+    },
+    "acb74fcc8e615baa3139b1f40114154be34fdae623cc8d93d61083f02670d953": {
+      "text_kind": "daily_life"
+    },
+    "0b627c153d53e1176a6c26ad63cd6af8c2a824cbbf771791cfd62f81b60eefd8": {
+      "text_kind": "daily_life",
+      "retirement": "个人布景回忆含多处非考点生词和较长选项，超出基础阅读负担。"
+    },
+    "370c52317fa9df031f3149a053f24fe689b86200d056a31de50d8cf1b51ffd95": {
+      "text_kind": "academic",
+      "retirement": "只有正确选项同时评判提问方式和记忆内容，其余选项未构成分别误判其中一项的合理干扰。"
+    },
+    "4071772f606c00c8360ddd1288bd4e57171c006887be5db8b4e30d6ef4bd452a": {
+      "text_kind": "daily_life"
+    },
+    "95169be4e12a26a57f7c0967acc8538bbedda0b548324145d584c386fe958377": {
+      "text_kind": "daily_life"
+    },
+    "28a92a3bc9bef20bacf7e6bd6b0f832a12528aa7dde8a18679ca4cfe8abfafc9": {
+      "text_kind": "daily_life"
+    },
+    "f70eed12c9b70e37a428525787b4c5bcd399b9abcca4482d4d18142bdd4ccb0e": {
+      "text_kind": "academic"
+    },
+    "f30927dd1bf3cde2ec63a033aeaaf29815618e3a47d18e8a96f1a30503077e02": {
+      "text_kind": "academic"
+    },
+    "343857269b064eca60580a62a8ee9c05db9843e5e5d2cc61d188e931ed8acadd": {
+      "text_kind": "subject_material",
+      "retirement": "2026-12-06 原出题器验收退回。同地同期总人口增减分别为 −300 和 −425。"
+    }
+  },
+  "items": [
+    {
+      "reviewed_id": "987be59fb885a9939c68665ae79fc211c94fbd6f3a444878aec1d95e7a4e9911",
+      "text_kind": "subject_material",
+      "sources": [
+        "ndl-constitution"
+      ],
+      "check": "只需识别国家立法机关。日本宪法第41条。",
+      "body": {
+        "track": "eju-general",
+        "skill": "institutions",
+        "level": 1,
+        "topic": "national law on food labels",
+        "pattern": "identify legislature from enactment",
+        "passage": "日本で、食品の表示について新しい法律を作ることになった。全国で使うルールとして、法律案を審議する。",
+        "question": "この法律を制定するのはどの機関か。",
+        "options": [
+          "内閣",
+          "国会",
+          "最高裁判所",
+          "都道府県議会"
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "新しい法律を作ることになった"
+        ],
+        "choice_notes_zh": [
+          "内阁可提出法案，制定国家法律属于国会职权。",
+          "宪法第41条规定国会是国家唯一的立法机关。",
+          "最高法院行使司法权。",
+          "都道府县议会制定地方条例。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "b5391bba351aeb1b5f4d555c46a89ff740cd431c5bb17d4a443bef5d5a6bbd83",
+      "text_kind": "subject_material",
+      "sources": [
+        "ndl-constitution"
+      ],
+      "check": "由判决识别司法权。日本宪法第76条。",
+      "body": {
+        "track": "eju-general",
+        "skill": "institutions",
+        "level": 1,
+        "topic": "dispute over unpaid wages",
+        "pattern": "identify judicial power in a concrete dispute",
+        "passage": "日本で、店を辞めた人が、まだ給料を受け取っていないと訴えた。双方の言い分を聞き、法律に基づいて判決を出す。",
+        "question": "この場面で使われる国の権限はどれか。",
+        "options": [
+          "立法権",
+          "行政権",
+          "司法権",
+          "条約を結ぶ権限"
+        ],
+        "answer_index": 2,
+        "evidence": [
+          "法律に基づいて判決を出す"
+        ],
+        "choice_notes_zh": [
+          "立法权用于制定法律。",
+          "行政权负责执行政策。",
+          "裁判具体争议并作出判决是司法权的行使。",
+          "缔结条约涉及国家间的协议。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "3df17021821f073da3dff2106a149d4c8034a8363760fcd8bec889c733c92484",
+      "text_kind": "subject_material",
+      "sources": [
+        "econ-choice"
+      ],
+      "check": "有且仅有一个可行的替代选择。",
+      "body": {
+        "track": "eju-general",
+        "skill": "economic-systems",
+        "level": 1,
+        "topic": "choice between two afternoon activities",
+        "pattern": "identify value of the only forgone alternative",
+        "passage": "ある学生は、午後の二時間を、映画を見るか、友人と泳ぐかのどちらかに使える。学生は映画を選んだ。",
+        "question": "映画を見ることの機会費用はどれか。",
+        "options": [
+          "映画を楽しむことの価値",
+          "二つの活動の価値の合計",
+          "映画館の建物の価値",
+          "友人と泳ぐことの価値"
+        ],
+        "answer_index": 3,
+        "evidence": [
+          "映画を見るか、友人と泳ぐかのどちらか"
+        ],
+        "choice_notes_zh": [
+          "看电影是已选活动。",
+          "机会成本取决于放弃的最佳选择。",
+          "建筑物不属于学生可选的用途。",
+          "唯一放弃的替代活动是和朋友游泳，其价值就是机会成本。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "bbc991a72eab380be5dc9c19f98fc57f2557a51eb5ca9cd105a146270fa8a816",
+      "text_kind": "subject_material",
+      "sources": [
+        "econ-choice"
+      ],
+      "check": "辨认边际成本的定义，无需计算。",
+      "body": {
+        "track": "eju-general",
+        "skill": "economic-systems",
+        "level": 1,
+        "topic": "bakery extra loaf",
+        "pattern": "recognize the incremental cost of one more unit",
+        "passage": "あるパン屋は、今日のパンを十個作る予定だ。もう一個追加して焼くかどうかを考えている。",
+        "question": "一個追加するときの限界費用はどれか。",
+        "options": [
+          "追加でかかる費用",
+          "十個分の売上",
+          "店全体の家賃",
+          "十個分の平均費用"
+        ],
+        "answer_index": 0,
+        "evidence": [
+          "もう一個追加して焼く"
+        ],
+        "choice_notes_zh": [
+          "多生产一个面包引起的成本增加量就是边际成本。",
+          "销售收入不等于生产成本。",
+          "店铺总租金不是增产一个带来的增加额。",
+          "已计划产量的平均成本不等于增产一件的额外成本。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "ef27dce7f5002f78e4a6838a6e1c315246b9773bf96464fc9b4822221cf2c357",
+      "text_kind": "subject_material",
+      "sources": [
+        "un-sdgs"
+      ],
+      "check": "识别目标1的贫困指标。联合国2030议程目标1.2。",
+      "body": {
+        "track": "eju-general",
+        "skill": "rights-and-cooperation",
+        "level": 1,
+        "topic": "poverty goal progress measure",
+        "pattern": "match poverty goal to its indicator",
+        "passage": "ある町が、国連の持続可能な開発目標のうち「目標1」の進み具合を確かめる。毎年、同じ基準で一つの割合を調べたい。",
+        "question": "目標1に最も直接関係するのはどの割合か。",
+        "options": [
+          "森林が占める土地の割合",
+          "貧困線を下回る人の割合",
+          "電気を使える世帯の割合",
+          "議会に占める女性の割合"
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "「目標1」の進み具合"
+        ],
+        "choice_notes_zh": [
+          "森林面积占比主要描述陆地生态。",
+          "目标1关注贫困，低于贫困线的人口占比直接衡量它。",
+          "获得电力主要对应能源可及性。",
+          "女性议席比例直接衡量政治参与。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "b5b880788a226ac0db418140401dd7edf4bb577771a42ee574151d8511ee948a",
+      "text_kind": "subject_material",
+      "sources": [
+        "udhr"
+      ],
+      "check": "核对世界人权宣言第2条列举的语言因素。",
+      "body": {
+        "track": "eju-general",
+        "skill": "rights-and-cooperation",
+        "level": 1,
+        "topic": "language access at a meeting",
+        "pattern": "recognize equal rights irrespective of language",
+        "passage": "学校の人権展で、使う言葉を理由に差別された人の例を紹介する。国際的な文書を一つ選び、横に置く。",
+        "question": "この例で、人権をだれもが持つことを確かめる文書はどれか。",
+        "options": [
+          "気候変動枠組条約",
+          "世界遺産条約",
+          "世界人権宣言",
+          "海洋法条約"
+        ],
+        "answer_index": 2,
+        "evidence": [
+          "使う言葉を理由に差別された人の例"
+        ],
+        "choice_notes_zh": [
+          "气候变化框架公约主要处理气候问题。",
+          "世界遗产公约关注文化与自然遗产。",
+          "世界人权宣言第2条明确列出语言，人人享有宣言所列权利。",
+          "海洋法公约主要处理海洋制度。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "99f848b1ba23dbd7cf5f40d7de71c087afc3c3633571e0ff98a497cd11dbabf1",
+      "text_kind": "subject_material",
+      "sources": [
+        "stat-population-change"
+      ],
+      "check": "从四类登记事项识别自然增减的两个分量。",
+      "body": {
+        "track": "eju-general",
+        "skill": "population-change",
+        "level": 1,
+        "topic": "births and deaths in town register",
+        "pattern": "identify the entries for natural change",
+        "passage": "架空の青野町では、一年間に生まれた人、亡くなった人、転入した人、転出した人を別々に数えた。",
+        "question": "自然増減を求めるには、どの計算をすればよいか。",
+        "options": [
+          "転入者数から転出者数を引く。",
+          "出生者数から死亡者数を引く。",
+          "転入者数から死亡者数を引く。",
+          "出生者数から転出者数を引く。"
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "生まれた人、亡くなった人、転入した人、転出した人"
+        ],
+        "choice_notes_zh": [
+          "迁入减迁出衡量净迁移。",
+          "自然增减等于出生人数减死亡人数。",
+          "迁入与死亡属于不同分量。",
+          "出生与迁出也分属不同分量。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "ec584840685aa4e5f5ebbf2d6bcd690c5c89ec84dcefc12ce4fc0cfdf5d8ac06",
+      "text_kind": "subject_material",
+      "sources": [
+        "census-population-balance"
+      ],
+      "check": "只需识别越过指定边界的迁出。",
+      "body": {
+        "track": "eju-general",
+        "skill": "population-change",
+        "level": 1,
+        "topic": "moves within town boundary",
+        "pattern": "distinguish movement across a municipal boundary",
+        "passage": "架空の川町では、町の外から来て住み始めた人を転入者として数えている。四人の引っ越し先を調べた。",
+        "question": "川町の人口統計で転出に当たるのはどれか。",
+        "options": [
+          "川町の駅前から川町の川沿いへ移った。",
+          "隣の市から川町へ移った。",
+          "隣の市の中で住まいを移した。",
+          "川町から隣の市へ移った。"
+        ],
+        "answer_index": 3,
+        "evidence": [
+          "町の外から来て住み始めた人を転入者として数えている"
+        ],
+        "choice_notes_zh": [
+          "在川町内换住处没有离开该町。",
+          "从邻市进入该町属于迁入。",
+          "在邻市内迁居与川町人口无关。",
+          "从川町迁居邻市跨出了该统计区域，属于迁出。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "c6a2616a5a4471cb3bad51abff227925177db00b2c22ac1485e34547c8e233a3",
+      "text_kind": "subject_material",
+      "sources": [
+        "senato-rome"
+      ],
+      "check": "意大利参议院年表分别记载1870年并入和1871年迁都。",
+      "body": {
+        "track": "eju-general",
+        "skill": "europe-unification",
+        "level": 1,
+        "topic": "Rome becomes national capital",
+        "pattern": "identify move from Florence one year after annexation",
+        "passage": "イタリア統一を学ぶ授業で、年表に説明を加えている。ローマが王国に加わった翌年、1871年の首都の移転を記したい。",
+        "question": "年表に入るのはどれか。",
+        "options": [
+          "フィレンツェからローマへ",
+          "ローマからフィレンツェへ",
+          "トリノからフィレンツェへ",
+          "フィレンツェからトリノへ"
+        ],
+        "answer_index": 0,
+        "evidence": [
+          "1871年の首都の移転"
+        ],
+        "choice_notes_zh": [
+          "1871年意大利王国将首都从佛罗伦萨迁往罗马。",
+          "迁都方向写反了。",
+          "都灵到佛罗伦萨属于更早的迁移。",
+          "这一事件的目的地是罗马。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "819bafbd6269d492d7d292249292d1232b2c0e948a42a4825bfdd43bd708ec85",
+      "text_kind": "subject_material",
+      "sources": [
+        "frus-germany"
+      ],
+      "check": "只需识别普鲁士在1871年统一中的地位。",
+      "body": {
+        "track": "eju-general",
+        "skill": "europe-unification",
+        "level": 1,
+        "topic": "German states unite",
+        "pattern": "identify the kingdom that led unification",
+        "passage": "資料室で、十九世紀のドイツ統一を取り上げる。ドイツ帝国が成立した時に、統一を主導した国を地図で示したい。",
+        "question": "地図ではどの国を示せばよいか。",
+        "options": [
+          "バイエルン",
+          "ザクセン",
+          "プロイセン",
+          "ハノーファー"
+        ],
+        "answer_index": 2,
+        "evidence": [
+          "ドイツ帝国が成立した時に、統一を主導した国"
+        ],
+        "choice_notes_zh": [
+          "巴伐利亚未主导德意志帝国的统一。",
+          "萨克森未主导这次统一。",
+          "普鲁士在统一中居主导地位，其国王成为德意志皇帝。",
+          "汉诺威未主导这次统一。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "69e781506fadf1e27f4c8e18e2253e4426b82f61e26743fb24244980a032b1c6",
+      "text_kind": "explanation",
+      "sources": [
+        "jasso-jp"
+      ],
+      "check": "只需找到旅行书对应的颜色。",
+      "body": {
+        "track": "eju",
+        "skill": "detail",
+        "level": 1,
+        "topic": "color marks on library shelves",
+        "pattern": "locate purpose of one shelf marker",
+        "passage": "この図書館では、本の種類を色で分けている。旅行の本には緑のシールを貼る。本の背を見れば、棚でもすぐに見つかる。",
+        "question": "旅行の本に貼るシールは何色か。",
+        "options": [
+          "黄色",
+          "赤",
+          "青",
+          "緑"
+        ],
+        "answer_index": 3,
+        "evidence": [
+          "旅行の本には緑のシールを貼る。"
+        ],
+        "choice_notes_zh": [
+          "原文没有把黄色分配给旅行书。",
+          "旅行书的标记不是红色。",
+          "蓝色与原文写明的颜色不符。",
+          "第二句直接说明旅行书贴绿色标签。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "ffba5d75dcd5b32637af71951f2046936e5c2413bb01715ecdf501650088e4ca",
+      "text_kind": "practical",
+      "sources": [
+        "jasso-jp"
+      ],
+      "check": "根据客人站着这一线索，推知未明说的用途。",
+      "body": {
+        "track": "eju",
+        "skill": "inference",
+        "level": 1,
+        "topic": "spare chairs at a talk",
+        "pattern": "infer purpose of carrying chairs to standing guests",
+        "passage": "講演会がもうすぐ始まります。入口に立ったままのお客さんが三人います。係の方は、奥の部屋から椅子を三つ持ってきてください。",
+        "question": "椅子を運ぶのは、何のためだと考えられるか。",
+        "options": [
+          "入口に荷物を置くため。",
+          "お客さんに座ってもらうため。",
+          "講演者の席を替えるため。",
+          "奥の部屋を片づけるため。"
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "入口に立ったままのお客さんが三人います。"
+        ],
+        "choice_notes_zh": [
+          "材料没说要安放行李。",
+          "门口有三位站着的客人，搬椅子可让他们坐下。",
+          "讲者换座位与站着的客人没有联系。",
+          "通知要求把椅子拿来，现场缺座位能解释这一举动。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "da0918362c0c510c000955898bd00edf2e599b635805ff21213615180ff2528e",
+      "text_kind": "daily_life",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "一条明示要求可定答案，选项均为常见餐具。",
+      "body": {
+        "track": "toefl",
+        "skill": "detail",
+        "level": 1,
+        "topic": "club soup lunch",
+        "pattern": "locate item that guests should bring",
+        "passage": "Join us for soup in the club room on Friday. We have bowls and spoons for everyone. Please bring your own cup for water.",
+        "question": "What should guests bring?",
+        "options": [
+          "A spoon",
+          "A bowl",
+          "A cup",
+          "A plate"
+        ],
+        "answer_index": 2,
+        "evidence": [
+          "Please bring your own cup for water."
+        ],
+        "choice_notes_zh": [
+          "活动方提供汤匙。",
+          "活动方也提供碗。",
+          "通知请客人自带喝水的杯子。",
+          "通知没有要求带盘子。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "7401ba446d31235c1813a87ebcab273f9550ce0d3a2e5b504c02200eab115b0a",
+      "text_kind": "daily_life",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "由湿长椅一步推断毛巾用途；原文未明说动作。",
+      "body": {
+        "track": "toefl",
+        "skill": "inference",
+        "level": 1,
+        "topic": "wet seat on garden bench",
+        "pattern": "infer reason for leaving a towel",
+        "passage": "Hi Jo, I left a towel by the garden door for you. The bench outside is still wet from the rain. See you in the garden!",
+        "question": "What does the writer probably want Jo to do with the towel?",
+        "options": [
+          "Cover the plants.",
+          "Clean the door.",
+          "Wrap a gift.",
+          "Dry the bench."
+        ],
+        "answer_index": 3,
+        "evidence": [
+          "The bench outside is still wet from the rain."
+        ],
+        "choice_notes_zh": [
+          "文中没有植物需要遮盖的线索。",
+          "门是放毛巾的地点。",
+          "没有任何送礼的线索。",
+          "长椅还湿着，能推知毛巾是用来擦干椅面的。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "d349e69fe2f840aca52e4f0ae4027c3084185e3e06c5d0ba7cc9d9d78acf3691",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "研究方法说明，术语由首句解释，定位一个观测量。",
+      "body": {
+        "track": "toefl",
+        "skill": "detail",
+        "level": 1,
+        "topic": "measuring tracks in snow",
+        "pattern": "identify one recorded feature in a field survey",
+        "passage": "Animal tracks are marks left by feet. In a study of tracks in snow, a team took a photo of each mark. A small ruler beside the mark showed its length.",
+        "question": "What did the ruler show?",
+        "options": [
+          "The length of a mark.",
+          "The depth of the snow.",
+          "The age of a mark.",
+          "The height of the animal."
+        ],
+        "answer_index": 0,
+        "evidence": [
+          "A small ruler beside the mark showed its length."
+        ],
+        "choice_notes_zh": [
+          "尺子显示每个足迹的长度。",
+          "材料没有用尺测量积雪深度。",
+          "尺子无法显示足迹留下的时间。",
+          "研究记录的是足迹，材料未测动物身高。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "2800f57fb54612a305907f726099d8424e80d5c87b60f02cde23d48a5b00d9f8",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "由滴水位置推知杯子应放的位置。",
+      "body": {
+        "track": "toefl",
+        "skill": "inference",
+        "level": 1,
+        "topic": "paper model of a roof",
+        "pattern": "infer a consequence from one drainage observation",
+        "passage": "A model can show how a roof works. In one test, water ran down a paper roof and fell only from its lower edge. The team wanted to catch this water in a cup.",
+        "question": "Where would the cup work best?",
+        "options": [
+          "Above the roof.",
+          "Under the lower edge.",
+          "Beside the top edge.",
+          "Behind the wall."
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "water ran down a paper roof and fell only from its lower edge"
+        ],
+        "choice_notes_zh": [
+          "水从屋面向下流，在屋顶上方接不到。",
+          "水只从低端滴落，杯子放在那里下方能接到水。",
+          "水没有从顶边流出。",
+          "材料给出的滴水位置在屋檐低端。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "250ccdeda53e9291d5d55594066b63e8c147693b17703590e2f5a43b4a3a86f6",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "把文中分类定义应用于给定的一组测量，得到一个判断。",
+      "body": {
+        "track": "toefl",
+        "skill": "detail",
+        "level": 2,
+        "topic": "measuring clay bowls",
+        "pattern": "use a defined category to identify one reported measurement",
+        "passage": "To record the shape of a bowl, researchers measured the width across its mouth and across its base. They called a bowl narrow-based if its base was less than half as wide as its mouth. All three bowls had mouths 20 centimeters wide. The bases measured 8 centimeters for the red bowl, 10 for the gray one, and 12 for the white one.",
+        "question": "Which bowl did the researchers classify as narrow-based?",
+        "options": [
+          "Only the red bowl.",
+          "Only the gray bowl.",
+          "The red and gray bowls.",
+          "The gray and white bowls."
+        ],
+        "answer_index": 0,
+        "evidence": [
+          "less than half as wide as its mouth",
+          "The bases measured 8 centimeters for the red bowl, 10 for the gray one, and 12 for the white one."
+        ],
+        "choice_notes_zh": [
+          "一半为10厘米，只有红碗的8厘米严格小于10。",
+          "灰碗等于界值。",
+          "两者中只有红碗低于界值。",
+          "灰碗等于界值，白碗高于界值。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "ea8d73e0e41e7a446481c0f3783b247bab951e9161e138c45cbfc5ef234e48b8",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "结合纠字时间与卡片特征，推知未明说的批次。",
+      "body": {
+        "track": "toefl",
+        "skill": "inference",
+        "level": 2,
+        "topic": "printed letters on a card",
+        "pattern": "infer which of two printings a card belongs to",
+        "passage": "A workshop printed the same set of cards twice. In the first printing, the last word on every card was set by hand. Before the second printing, the printer noticed that the letter s in the final word on card four faced the wrong way and turned it around. No other changes were made. In a box of mixed cards, a collector found a card four with the backward s.",
+        "question": "What does the account suggest about the card the collector found?",
+        "options": [
+          "It was made after the correction.",
+          "It was made during the first printing.",
+          "It was a card from a different set.",
+          "It was changed by the collector."
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "Before the second printing, the printer noticed that the letter s in the final word on card four faced the wrong way and turned it around.",
+          "a collector found a card four with the backward s."
+        ],
+        "choice_notes_zh": [
+          "纠正后印制的第四张卡应朝向正确。",
+          "第二次印前已纠正反字，这张卡还保留反字，可推断来自第一次印制。",
+          "材料说明是混放的同套卡。",
+          "发现反字并不说明收藏者改过卡片。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "380490018ac52b537c546e9fbd6b5be7e34d3cc90729d7ca43f090baccaf071e",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "两项各自有独立试验，任一项单独均剩两选。",
+      "body": {
+        "track": "toefl",
+        "skill": "detail",
+        "level": 3,
+        "topic": "two tests of paper packaging",
+        "pattern": "recover independent results from drop and water tests",
+        "passage": "A design team compared two paper boxes, one with a folded base and one with a flat base. Each box held a glass bead. In repeated falls from a shelf, the bead stayed inside only in the box with the folded base. The team then compared two coatings using sheets of the same paper. Under a steady spray of water, sheets coated with oil stayed dry on the back longer than sheets coated with wax. No boxes were dropped during this second test.",
+        "question": "Which base kept the bead inside, and which coating kept the back dry longer?",
+        "options": [
+          "Flat base and wax coating.",
+          "Folded base and wax coating.",
+          "Flat base and oil coating.",
+          "Folded base and oil coating."
+        ],
+        "answer_index": 3,
+        "evidence": [
+          "the bead stayed inside only in the box with the folded base.",
+          "sheets coated with oil stayed dry on the back longer than sheets coated with wax."
+        ],
+        "choice_notes_zh": [
+          "平底和蜡涂层都与相应试验的结果相反。",
+          "折叠底正确，背面干燥更久的是油涂层。",
+          "油涂层正确，但保住珠子的是折叠底。",
+          "跌落试验保住珠子的是折叠底，喷水试验中背面干燥更久的是油涂层。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "edeb5da947b6bea21a40e1d7996887f6a5093daf20a0516b65e840aa5837ff47",
+      "text_kind": "academic",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "视线遮挡与更早图像中的同一错误分别支持两项推论。",
+      "body": {
+        "track": "toefl",
+        "skill": "inference",
+        "level": 3,
+        "topic": "old sketches of a town",
+        "pattern": "infer sketch position and independent copying direction",
+        "passage": "Two pages from an old notebook show a town square. On page one, the clock tower hides part of the bridge. The survey team tried each place marked on an old town plan. The tower blocked that part of the bridge only when the team stood at the west gate.\nOn page two, a row of houses looks familiar. A city print made ten years before the notebook shows the same row, including a fourth house that the printer added by mistake. Town records show that only three houses ever stood there.",
+        "question": "What do these clues suggest about the view on page one and the houses on page two?",
+        "options": [
+          "The view fits the east gate. The artist likely used the print.",
+          "The view fits the west gate. The artist likely used the print.",
+          "The view fits the east gate. The artist likely saw a real fourth house.",
+          "The view fits the west gate. The artist likely saw a real fourth house."
+        ],
+        "answer_index": 1,
+        "evidence": [
+          "only when the team stood at the west gate.",
+          "including a fourth house that the printer added by mistake."
+        ],
+        "choice_notes_zh": [
+          "重复的虚构房屋支持参考版画，但遮挡角度指向西门。",
+          "塔的遮挡关系指向西门；重复早期版画中特有的错误，说明很可能参考了版画。",
+          "遮挡关系指向西门，档案还排除了真实的第四栋房屋。",
+          "视角正确，第四栋房屋却属于版画中的错误。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "bc0eeb5445df5fcbf2114322d26bb5b40947bfe1e9e9fffeaaaf483003b9b77a",
+      "text_kind": "daily_life",
+      "sources": [
+        "ets-reading"
+      ],
+      "check": "以动作推知体感，以到站通知和铃声安排推知顾虑，两者可分别误读。",
+      "body": {
+        "track": "toefl",
+        "skill": "inference",
+        "level": 3,
+        "topic": "two needs before a class trip",
+        "pattern": "infer a comfort issue and a timing concern in a message",
+        "passage": "Hi Pat, before we take the class on the boat, could you pack the spare jackets? Last time, even in the sun, everyone kept rubbing their arms as soon as we left the harbor.\nAlso, can you text me when the train pulls in with the second group? The captain asked me to hold off on ringing the boarding bell until I hear from you. Thanks, Ann",
+        "question": "What concerns most likely explain Ann’s requests for jackets and a text?",
+        "options": [
+          "The group might get cold. Boarding might start before the second group arrives.",
+          "The group might get wet. Boarding might start before the second group arrives.",
+          "The group might get cold. The train might leave before the boat returns.",
+          "The group might get wet. The train might leave before the boat returns."
+        ],
+        "answer_index": 0,
+        "evidence": [
+          "everyone kept rubbing their arms as soon as we left the harbor.",
+          "The captain asked me to hold off on ringing the boarding bell until I hear from you."
+        ],
+        "choice_notes_zh": [
+          "搓手臂暗示乘船时感到冷；要等第二组抵达才响铃，暗示担心过早登船。",
+          "等人到齐的顾虑成立，材料却没有淋湿的线索。",
+          "外套与受冷有关，但短信是抵达时发送，和返程火车无关。",
+          "既没有淋湿的线索，也没有返程衔接的安排。"
+        ]
+      }
+    },
+    {
+      "reviewed_id": "6f79e16010cc7247aa113f3b6820b2cf0ebb253ead9c033e724d2cc02520dc6b",
+      "text_kind": "subject_material",
+      "sources": [
+        "census-population-balance"
+      ],
+      "check": "分别按合并边界和另一个统计期的区间验算。净迁入20，自然减少范围15至25。每条资料单独留下两个选项。",
+      "body": {
+        "track": "eju-general",
+        "skill": "population-change",
+        "level": 3,
+        "topic": "two village population reports",
+        "pattern": "distinguish internal moves from outside flows and bound an unknown natural change",
+        "passage": "二つの資料はいずれも架空で、出生・死亡・転入・転出以外の人口変動はない。\n資料1　青村と白村を合わせた地域で、昨年の転入を調べた。青村から白村へ移った人は30人、地域の外から白村へ移った人は20人だった。ほかに転入・転出はなかった。\n資料2　別の緑町では今年、人口が10人減った。転入者は転出者より5人から15人多かった。",
+        "question": "二つの資料からいえることの組み合わせはどれか。",
+        "options": [
+          "両村全体の純移動は50人の増加。緑町の自然減少は少なくとも15人。",
+          "両村全体の純移動は20人の増加。緑町の自然減少は最大で15人。",
+          "両村全体の純移動は20人の増加。緑町の自然減少は少なくとも15人。",
+          "両村全体の純移動は50人の増加。緑町の自然減少は最大で15人。"
+        ],
+        "answer_index": 2,
+        "evidence": [
+          "青村から白村へ移った人は30人、地域の外から白村へ移った人は20人だった。ほかに転入・転出はなかった。",
+          "別の緑町では今年、人口が10人減った。転入者は転出者より5人から15人多かった。"
+        ],
+        "choice_notes_zh": [
+          "村间30人属于区域内部移动，两村合计净迁入为20人。自然减少下限15人正确。",
+          "合计净迁入20人正确。绿町自然减少最多25人。",
+          "内部移动相抵，合计净迁入20人。绿町自然增减为−10减去5到15，故自然减少15到25人。",
+          "多算了内部移动的30人，也把自然减少的下限误作上限。"
+        ]
+      }
+    }
+  ]
+}

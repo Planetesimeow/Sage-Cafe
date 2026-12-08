@@ -243,7 +243,7 @@ class CafeRoutine:
         with bank.transaction(db):
             board=db.execute('SELECT * FROM cafe_boards WHERE learner=? AND request_id=?',(owner,slot)).fetchone()
             if not board or hb.previous_exposure(db,owner,slot) or hb.serve_waiting_stock(db,owner,board,book):return
-        result=self.practice(db,'next',owner,{'request_id':slot,'track':board['track'],'skill':board['skill'],'scores':json.loads(board['scores'])})
+        result=self.practice(db,'next',owner,{'request_id':slot,'track':board['track'],'skill':board['skill']})
         if result['status']=='ready':return
         if result['status']=='in_progress':raise EditorialError('出题引擎正在核对',30)
         if hb.reviewed_reserve(db,owner,board):return

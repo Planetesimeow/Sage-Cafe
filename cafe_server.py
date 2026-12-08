@@ -21,7 +21,7 @@ from sage_cafe.cafe_exam_news import ExamNews
 from sage_cafe.cafe_db import connection
 from sage_cafe import cafe_handbook as hb
 from sage_cafe.cafe_routine import CafeRoutine, office
-from practice_engine import bank, journal
+from practice_engine import bank, journal, library
 from practice_engine.items import Invalid, compact, skills_for
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +45,7 @@ def prepare_database(path):
                 row['review'] = compact(row['review']) if row['review'] is not None else None
                 db.execute('INSERT OR IGNORE INTO items(id,track,skill,level,body,source,state,review,created) '
                            'VALUES(:id,:track,:skill,:level,:body,:source,:state,:review,:created)', row)
+            library.load_starters(db)
 
 
 def checked_id(value, pattern):
@@ -54,10 +55,10 @@ def checked_id(value, pattern):
 
 
 def request_progress(db, learner, request_id):
-    cached=db.execute('''SELECT i.track,i.skill,i.level,i.id AS item_id,i.body,e.choice,e.option_order,f.source
+    cached=db.execute('''SELECT i.track,i.skill,e.band AS level,i.id AS item_id,i.body,e.choice,e.option_order,f.source
         FROM cafe_reserve_items f JOIN items i ON i.id=f.item_id JOIN exposures e ON e.learner=f.learner AND e.item_id=i.id
         WHERE f.learner=? AND f.request_id=?''',(learner,request_id)).fetchone()
-    row = cached or db.execute('''SELECT r.track,r.skill,r.level,r.item_id,r.owner,r.lease_until,
+    row = cached or db.execute('''SELECT r.track,r.skill,COALESCE(e.band,r.level) AS level,r.item_id,r.owner,r.lease_until,
                       e.option_order,e.choice,i.body
                       FROM generation_requests r
                       LEFT JOIN exposures e ON e.learner=r.learner AND e.item_id=r.item_id
@@ -82,7 +83,7 @@ def request_progress(db, learner, request_id):
 
 
 def prepare_scores(db, learner, track, scores):
-    """Replace this subject's priors within the new request's reservation transaction."""
+    """Accept score records from older clients without using them to select a question."""
     if not isinstance(scores,list) or len(scores)>4:
         raise Invalid('成绩格式不正确。')
     db.execute('DELETE FROM scores WHERE learner=? AND track=?',(learner,track))
@@ -130,7 +131,8 @@ def run_action(db, action, learner, data):
     observer=monitor.observe(database,'stock' if preparing else 'question')
     result = bank.next_question(db,learner,track,skill,request_id=request_id,prepare_only=preparing,
                                 client_factory=lambda **options: bank.Flash(observer=observer,**options),
-                                prepare_new=None if preparing else lambda: prepare_scores(db,learner,track,data.get('scores',[])))
+                                prepare_new=(lambda: prepare_scores(db,learner,track,data['scores']))
+                                if not preparing and 'scores' in data else None)
     if result['status']=='prepared':
         if preparing:return result
         raise Invalid('这道题还没放到小黑板上。')
