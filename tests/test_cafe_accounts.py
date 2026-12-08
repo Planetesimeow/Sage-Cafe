@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -41,7 +42,7 @@ class AccountsTest(unittest.TestCase):
         self.app=CafeWeb(ROOT,self.db,None,self.routine,run_action,public_origin='https://cafe.example.test')
         self.password='a small cup of sage'
 
-    def call(self,path,*,method='GET',body=None,token='',identity=None,origin='https://cafe.example.test',host='cafe.example.test',app=None):
+    def call(self,path,*,method='GET',body=None,token='',identity=None,origin='https://cafe.example.test',host='cafe.example.test',app=None,etag=None):
         raw=b'';mime=''
         if body is not None:
             is_form=path.startswith('/account/')
@@ -52,6 +53,7 @@ class AccountsTest(unittest.TestCase):
         env={'REQUEST_METHOD':method,'PATH_INFO':path,'QUERY_STRING':query,'HTTP_HOST':host,'SERVER_PORT':'53628','HTTP_ORIGIN':origin,
              'REMOTE_ADDR':'127.0.0.1','HTTP_COOKIE':token,'CONTENT_LENGTH':str(len(raw)),'CONTENT_TYPE':mime,'wsgi.input':BytesIO(raw)}
         if identity is not None:env['HTTP_X_CAFE_ACCOUNT']=identity
+        if etag is not None:env['HTTP_IF_NONE_MATCH']=etag
         info=[]
         content=b''.join((app or self.app)(env,lambda status,headers:info.extend((int(status[:3]),dict(headers)))))
         return info[0],info[1],content
@@ -65,6 +67,49 @@ class AccountsTest(unittest.TestCase):
         boot=json.loads(re.search(rb'id="cafe-account-data">(.*?)</script>',page).group(1))
         self.assertIn('no-store',headers['Cache-Control'])
         return cookie,boot['id'],boot['books']
+
+    def test_artwork_urls_from_pages_scripts_and_styles_are_cacheable(self):
+        token,_,_=self.session()
+        for path,image in [('/','crest.svg'),('/account/login','scene-morning.webp'),
+                           ('/cafe-opening.js','opening-morning-bg.webp'),
+                           ('/island-scenes.js','shiori-morning-1.webp'),
+                           ('/cafe-encounter.css','scene-blue.webp')]:
+            with self.subTest(path=path):
+                status,headers,source=self.call(path,token=token if path=='/' else '')
+                self.assertEqual(status,200)
+                original=(ROOT/'public/assets'/image).read_bytes()
+                url='assets/'+image+'?v='+sha256(original).hexdigest()
+                self.assertIn(url.encode(),source)
+                self.assertNotIn('immutable',headers['Cache-Control'])
+                status,headers,body=self.call('/'+url)
+                self.assertEqual((status,body),(200,original))
+                self.assertEqual(headers['Cache-Control'],'public, max-age=31536000, immutable')
+                self.assertEqual(self.call('/'+url,method='HEAD'),(200,headers,b''))
+
+    def test_artwork_replacement_updates_only_its_url_and_validators(self):
+        public=self.db.parent.resolve()/'public'
+        (public/'assets').mkdir(parents=True)
+        self.app.public=public
+        image=public/'assets/pose.webp'
+        image.write_bytes(b'old')
+        (public/'assets/other.webp').write_bytes(b'same')
+        (public/'scene.js').write_text("const refs=['assets/pose.webp','assets/other.webp'];")
+        def urls():
+            return re.findall(r"'([^']+)'",self.call('/scene.js')[2].decode())
+        before,other=urls()
+        legacy='/assets/pose.webp'
+        _,headers,_=self.call(legacy)
+        self.assertEqual(headers['Cache-Control'],'no-cache')
+        status,validated,body=self.call(legacy,etag='"different", W/'+headers['ETag'])
+        self.assertEqual((status,validated['ETag'],body),(304,headers['ETag'],b''))
+        image.write_bytes(b'new')
+        current,unchanged=urls()
+        self.assertNotEqual(current,before)
+        self.assertEqual(unchanged,other)
+        for path in (legacy,'/'+before):
+            status,response,body=self.call(path,etag=headers['ETag'])
+            self.assertEqual((status,response['Cache-Control'],body),(200,'no-cache',b'new'))
+        self.assertIn('immutable',self.call('/'+current)[1]['Cache-Control'])
 
     def test_monitor_requires_explicit_access_on_each_request_and_logs_safe_server_errors(self):
         from unittest.mock import patch
