@@ -19,6 +19,7 @@ def card_input():
 
 def model_result():
     return {'note': '今天的纸条我放在你这边了。',
+            'descriptions': {p: [scene] for p, scene in daily.SCENES.items()},
             'greetings': {p: [lines[-1]] for p, lines in daily.STOCK.items() if p in daily.SCENES}}
 
 
@@ -27,6 +28,7 @@ class ShioriDailyTests(unittest.TestCase):
         card = daily.build(card_input(), lambda system, prompt: model_result())
         self.assertEqual(card['quality'], 'ai')
         self.assertEqual(list(card['greetings']), ['dawn','morning','noon','afternoon','dusk','blue','night'])
+        self.assertEqual(card['descriptions'], model_result()['descriptions'])
         note = card['note']
         for word in ('拿回借给同学的练习册', '练了4道题', '答对了3道', '日本 EJU 实施要项', '17:00 截止'):
             self.assertIn(word, note)
@@ -74,6 +76,23 @@ class ShioriDailyTests(unittest.TestCase):
         self.assertFalse(any('公告' in s for s in empty['greetings']['morning']))
         self.assertFalse(any('错题' in s for s in empty['greetings']['afternoon']))
         self.assertEqual(daily.recompose(card_input(),saved),saved)
+
+    def test_legacy_memo_and_partial_new_batch(self):
+        data = card_input()
+        raw = model_result()
+        yesterday = '小盆里的薄荷又长出了一对新叶。'
+        data['previous_descriptions'] = {'morning': [yesterday]}
+        raw['descriptions']['morning'] = [yesterday, '<img>', '你的考试成绩提高了。']
+        card = daily.build(data, lambda *_: raw)
+        self.assertNotIn('morning', card['descriptions'])
+        self.assertIn('dawn', card['descriptions'])
+        self.assertEqual(card['quality'], 'local')
+        legacy = {k:v for k,v in card.items() if k!='descriptions'}
+        legacy['quality'] = 'ai'
+        updated = daily.recompose({'day': data['day']}, legacy)
+        self.assertEqual(updated['descriptions'], {})
+        self.assertEqual(updated['quality'], 'ai')
+        self.assertEqual(updated['greetings']['dawn'], card['greetings']['dawn'])
 
     def test_repeated_recent_model_lines_and_invalid_counts(self):
         recent = model_result()['note']

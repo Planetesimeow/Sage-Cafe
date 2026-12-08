@@ -223,10 +223,14 @@ class CafeRoutine:
             prior=db.execute('SELECT body FROM cafe_memos WHERE learner=? AND day=?',(owner,slot)).fetchone()
             if prior and json.loads(prior[0]).get('quality')=='ai':return
             previous=[]
+            previous_descriptions={}
             for entry in db.execute('SELECT body FROM cafe_memos WHERE learner=? AND day<? ORDER BY day DESC LIMIT 3',(owner,slot)):
                 value=json.loads(entry[0]);previous.append(value['note'].splitlines()[0])
                 previous.extend(line for lines in value['greetings'].values() for line in lines)
+                for period, lines in shiori_daily.read_descriptions(value.get('descriptions')).items():
+                    previous_descriptions.setdefault(period, lines)
             data['previous']=previous[:48]
+            data['previous_descriptions']=previous_descriptions
             failures=[]
             call=self.editor('note','compose')
             def compose(system,payload):

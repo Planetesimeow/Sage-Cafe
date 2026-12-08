@@ -8,7 +8,7 @@ const key=(await readFile(values['key-file'],'utf8')).trim().replace(/^(?:export
 if (!key || /\s/.test(key)) throw new Error('Invalid key file format');
 const bank={};
 for (const [id,period] of periods) {
-  bank[id]=await generateBatch(period,key);
+  bank[id]=(await generateBatch(period,key)).poses;
   console.log(id,bank[id].map(group=>group.length).join('/'));
 }
 const temp=values.out+'.'+process.pid+'.tmp';

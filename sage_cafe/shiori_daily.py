@@ -39,11 +39,14 @@ STOCK = {
 VOICE = (
     '你是栞，浮空岛鼠尾草咖啡厅的鹿角店员，喜欢看书。写自然、亲切、可直接说出口的简体中文。'
     '为熟悉的客人写每日便笺的开头，并为七个时段分别写一到两句可替换的问候。便笺开头在任何时段读都合适。'
-    '每条独立完整，七到三十二个汉字左右，可以随口请客人坐一下、听听船铃或聊手边的书。'
+    '便笺开头与问候各自独立，七到三十二个汉字左右，可以随口请客人坐一下、听听船铃或聊手边的书。'
     '问候贴合对应地点，能配该地点不同的动作。各句换换开头和话题，不写旁白、口号、比喻、鸡汤。'
-    '背景只影响语气。练习表现、待办与公告内容由程序准确附入。你的文字只写店里的问候或邀请，'
+    '背景只影响语气。练习表现、待办与公告内容由程序准确附入。店里的问候和邀请可以写得轻松些，'
     '不要猜客人的经历、情绪、姓名、学校、分数、考试、日程，不提录取、发光或幸运。'
-    '只返回 JSON 对象，note 是一句便笺开头，greetings 是以给定时段英文 ID 为键、中文句子数组为值的对象。'
+    '另为每个时段的首页场景写两条独立的描述。每条一到两句、十二到四十个字，围绕该地点不同的声音、气味、光线或物件，'
+    '可以邀请客人参与一件小事。每条都能单独放在场景标题下，与人物的具体动作无关。每天换一个细节，避开上期的描述。'
+    '只返回 JSON 对象：note 是便笺开头，greetings 和 descriptions 都按给定的七个时段英文 ID 分组，'
+    '前者存问候，后者存场景描述，每组都是中文字符串数组。'
 )
 
 SPEECH = re.compile(r'[\u3400-\u9fff，。！？、…「」『』“”《》—]+[。！？…]')
@@ -96,6 +99,25 @@ def voice_line(value, previous):
     if not (6 <= len(line) <= 48 and SPEECH.fullmatch(line)) or PRIVATE_FACT.search(line) or repeated(line, previous):
         return None
     return line
+
+
+def read_descriptions(raw, previous=None):
+    result = {}
+    if not isinstance(raw, dict):
+        return result
+    for period in SCENES:
+        lines = raw.get(period)
+        if not isinstance(lines, list):
+            continue
+        seen = [normalized(line) for line in (previous or {}).get(period, [])]
+        for value in lines[:4]:
+            line = voice_line(value, seen)
+            if line:
+                result.setdefault(period, []).append(line)
+                seen.append(normalized(line))
+                if len(result[period]) == 2:
+                    break
+    return result
 
 
 def read_voices(raw, previous):
@@ -203,17 +225,23 @@ def build(data, call=None):
     facts = card_facts(data)
     tasks, news, practice = facts
     voices = None
+    descriptions = {}
     if call:
-        payload = {'时段': SCENES, '有今日待办': bool(tasks), '有新公告': bool(news),
+        previous_descriptions = data.get('previous_descriptions', {})
+        payload = {'营业日': data['day'], '时段': SCENES, '上期场景描述': previous_descriptions,
+                   '有今日待办': bool(tasks), '有新公告': bool(news),
                    '近期练习': '空白' if not practice else '有值得鼓励的进展' if practice[1] else '可以温柔一些'}
         try:
-            voices = read_voices(call(VOICE, payload), previous)
+            raw = call(VOICE, payload)
+            voices = read_voices(raw, previous)
+            if isinstance(raw, dict):
+                descriptions = read_descriptions(raw.get('descriptions'), previous_descriptions)
         except Exception:
             # The scheduler handles timeouts, rate limits and retries. Keep a readable card until then.
             voices = None
-    quality = 'ai' if voices else 'local'
+    quality = 'ai' if voices and len(descriptions) == len(SCENES) else 'local'
     hello, greetings = voices or local_voice(data['day'], previous)
-    return compose(hello, greetings, facts, quality, data['day'])
+    return {**compose(hello, greetings, facts, quality, data['day']), 'descriptions': descriptions}
 
 
 def recompose(data, saved_output):
@@ -223,6 +251,10 @@ def recompose(data, saved_output):
     # read_voices keeps the opener and strips any earlier fact-dependent companion lines.
     lines = str(saved_output.get('note', '')).splitlines()
     voices = read_voices({'note': lines[0] if lines else '', 'greetings': saved_output.get('greetings')}, [])
-    if not voices:
-        return build(data)
-    return compose(*voices, card_facts(data), 'ai' if saved_output.get('quality') == 'ai' else 'local', data['day'])
+    if voices:
+        quality = 'ai' if saved_output.get('quality') == 'ai' else 'local'
+        card = compose(*voices, card_facts(data), quality, data['day'])
+    else:
+        card = build(data)
+    card['descriptions'] = read_descriptions(saved_output.get('descriptions'))
+    return card
