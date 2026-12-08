@@ -4,7 +4,11 @@ window.CafeJournal=(()=>{
   const {esc,icon}=KazamiUI;
   const {labels}=CafePractice;
   const planters={eju:'assets/planter-eju.webp','eju-general':'assets/planter-general.webp',toefl:'assets/planter-toefl.webp'};
-  const pot=track=>'<img class="herb-pot" src="'+planters[track]+'" alt="" width="280" height="206">';
+  const planterPalette=Object.values(planters);
+  const pot=(track,index=0)=>{
+    const image=Object.hasOwn(planters,track)?planters[track]:planterPalette[index%planterPalette.length];
+    return '<img class="herb-pot" src="'+image+'" alt="" width="280" height="206">';
+  };
   const letters='ABCD';
   const dateFormat=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'});
   const date=value=>dateFormat.format(new Date(value));
@@ -103,13 +107,31 @@ window.CafeJournal=(()=>{
     }
     return content;
   }
-  function plant(row){
-    const {attempts,correct}=row;
-    const growth=attempts?100*correct/attempts:0;
-    const flower=growth?'<img src="assets/practice-sage.webp" alt="" style="height:'+growth+'%">':'';
-    return '<div class="herb-specimen'+(attempts&&!correct?' has-seed':'')+'" data-subject="'+esc(row.track)+'"><div class="herb-planter" aria-hidden="true">'+
-      '<div class="herb-stems">'+flower+'</div>'+pot(row.track)+'</div><strong>'+esc(labels[row.track])+'</strong>'+
-      '<span class="garden-rate">'+(attempts?Math.round(growth)+'%':'尚未练习')+'</span><small>答对 '+correct+' / '+attempts+' 题</small></div>';
+  const plantingOffsets=[.38,-.48,-.08,.24,-.19,.13];
+  const plantTag=index=>String(index+1).padStart(2,'0');
+  function gardenWindow(subjects){
+    const plants=subjects.map((row,index)=>{
+      const fraction=row.attempts?Math.min(1,row.correct/row.attempts):0;
+      const offset=subjects.length===1?0:plantingOffsets[index%plantingOffsets.length];
+      const x=subjects.length===1?42:6+88*(index+.5)/subjects.length;
+      const shoots=fraction>0?(fraction>=.75?3:fraction>=.4?2:1):0;
+      return '<div class="herb-specimen" style="--x:'+x+'%;--offset:'+offset+';--growth:'+fraction+'">'+
+        '<div class="herb-stems'+(row.attempts&&!row.correct?' has-seed':'')+'">'+
+        '<img src="assets/practice-sage.webp" alt="">'.repeat(shoots)+'</div>'+pot(row.track,index)+
+        '<span class="herb-tag">'+plantTag(index)+'</span></div>';
+    });
+    return '<div class="garden-window"><div class="herb-sill" tabindex="0" role="region" aria-label="窗台上的鼠尾草">'+
+      '<div class="garden-tray" aria-hidden="true" style="--pot-count:'+subjects.length+'">'+plants.join('')+'</div></div></div>';
+  }
+  function gardenLegend(subjects){
+    if(!subjects.length)return '';
+    const rows=subjects.map(({track,label,attempts,correct},index)=>{
+      const name=Object.hasOwn(labels,track)?labels[track]:label||track;
+      const rate=attempts?Math.round(100*correct/attempts)+'%':'尚未练习';
+      return '<li><span class="specimen-number">'+plantTag(index)+'</span><div><strong>'+esc(name)+'</strong>'+
+        '<span class="specimen-result">'+rate+' · 答对 '+correct+' / '+attempts+' 题</span></div></li>';
+    });
+    return '<ol class="garden-legend" role="list" aria-label="各科首答表现">'+rows.join('')+'</ol>';
   }
   function stats(s){
     const ranges=[[7,'近 7 天'],[30,'近 30 天'],[0,'全部']];
@@ -118,8 +140,8 @@ window.CafeJournal=(()=>{
     if(s.error)return header+errorLine(s.error,'garden');
     if(!s.report)return header+wait;
     const sum=s.report.subjects.reduce((a,r)=>({attempts:a.attempts+r.attempts,correct:a.correct+r.correct}),{attempts:0,correct:0});
-    return header+'<p class="garden-note">'+(sum.attempts?'这段时间第一次作答 '+sum.attempts+' 题，答对 '+sum.correct+' 题。':'这段时间还没在小黑板交过题，花盆已经摆好了。')+
-      ' 每科的首答正确率越高，鼠尾草就越高。</p><div class="herb-sill">'+s.report.subjects.map(plant).join('')+'</div>'+
+    return header+'<p class="garden-note">'+(sum.attempts?'这段时间首次作答 '+sum.attempts+' 题，答对 '+sum.correct+' 题。首答正确率越高，鼠尾草长得越茂盛。':'这段时间还没有首次作答记录。')+'</p>'+
+      gardenWindow(s.report.subjects)+gardenLegend(s.report.subjects)+
       '<section class="garden-week"><h4>这七天的练习</h4><ul>'+s.report.week.map(d=>'<li class="'+(d.attempts?'leaf-day ink':'leaf-day')+'" title="'+esc(d.day)+' · 答对 '+d.correct+' / '+d.attempts+' 题">'+
       '<time datetime="'+esc(d.day)+'">'+Number(d.day.slice(5,7))+'/'+Number(d.day.slice(8))+'</time>'+icon('leaflet',21)+'<span>'+d.attempts+' 题</span>'+
       '<span class="sr">答对 '+d.correct+' 题</span></li>').join('')+'</ul></section><p class="garden-caption">按日本日期记录。每道黑板题只算第一次交卷，错题重做另存。</p>';
