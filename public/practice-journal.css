@@ -34,7 +34,7 @@
 .notebook-door>img {width:65px;height:76px;object-fit:contain;justify-self:center;filter:drop-shadow(1px 3px 2px #42302928);}
 .garden-door {background:linear-gradient(105deg,#e8edde,#f7f6e7 72%);border-color:#a4b298;box-shadow:inset 0 0 0 3px #f4f2df,0 3px 0 -1px #a6a68e;}
 .shelf-herbs {--pot-width:49px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:77px;}
-.shelf-herbs,.herb-sill {--pot-height:calc(var(--pot-width) * 206 / 280);--soil-depth:calc(var(--pot-height) * .1);}
+.shelf-herbs,.herb-specimen {--pot-height:calc(var(--pot-width) * 206 / 280);--soil-depth:calc(var(--pot-height) * .1);}
 .shelf-sprig {position:relative;z-index:1;display:block;height:calc(100% - var(--pot-height) + var(--soil-depth));width:auto;object-fit:contain;}
 .herb-pot {display:block;flex:none;width:var(--pot-width);height:var(--pot-height);margin-top:calc(0px - var(--soil-depth));object-fit:contain;}
 #sheet:has(#practice-pages) {width:min(940px,calc(100vw - 26px));max-width:calc(100vw - 26px);max-height:90vh;max-height:90dvh;}
@@ -90,21 +90,72 @@
 .period-button {border:0;background:transparent;color:#53624a;padding:5px 10px;border-radius:14px;}
 .period-button[aria-pressed=true] {background:#5d7058;color:#fffdf1;}
 .garden-note {margin:13px 0 10px;line-height:1.6;font-size:15px;}
-.herb-sill {
-  --pot-width:clamp(62px,8.5vw,78px);--stem-space:116px;
-  --sill-top:calc(4px + var(--stem-space) + var(--pot-height) - var(--soil-depth));
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;padding:6px 0 11px;
+.garden-window {
+  container-type:inline-size; overflow:hidden; border:1px solid #a78a66; border-radius:9px 9px 4px 4px;
+  background:#cfbfa0 var(--garden-view,url("assets/garden-morning.webp")) center bottom / cover no-repeat;
 }
-.herb-sill::after {content:"";position:absolute;z-index:-2;inset:0 2% auto;height:calc(var(--sill-top) + 1px);border:1px solid #c8c4aa;border-bottom:0;border-radius:48% 48% 0 0 / 34px 34px 0 0;background:linear-gradient(90deg,transparent 32.9%,#c9c5ad88 33%,#c9c5ad88 33.45%,transparent 33.5%,transparent 66.4%,#c9c5ad88 66.5%,#c9c5ad88 67%,transparent 67.1%),linear-gradient(#e6e5ed,#eef0e7 62%,#f3efda);}
-.herb-sill::before {content:"";position:absolute;top:var(--sill-top);left:1%;right:1%;height:7px;border-radius:4px;background:linear-gradient(#b29572,#cfb58e 55%,#ad9372);z-index:-1;}
-.herb-specimen {text-align:center;display:flex;flex-direction:column;align-items:center;}
-.herb-planter {display:flex;flex-direction:column;align-items:center;}
-.herb-stems {position:relative;z-index:1;height:var(--stem-space);width:78px;display:flex;align-items:flex-end;justify-content:center;}
-.herb-stems img {max-width:100%;width:auto;object-fit:contain;object-position:center bottom;transform-origin:50% 100%;}
-.has-seed .herb-stems::after {content:"";position:absolute;bottom:-1px;left:calc(50% - 3px);width:6px;height:3px;border-radius:70% 30% 60% 40%;background:#c49f61;transform:rotate(-16deg);}
-.herb-specimen strong {margin-top:15px;font:600 16px/1.35 var(--serif);}
-.garden-rate {margin-top:3px;color:#645069;font:600 19px var(--serif);}
-.herb-specimen small,.leaf-day time,.leaf-day span {font-size:14px;}
+:root[data-period="dawn"] {--garden-view:url("assets/garden-dawn.webp");--garden-light:brightness(.91) saturate(.86);--garden-focus:left;}
+:root[data-period="noon"] {--garden-view:url("assets/garden-noon.webp");}
+:root[data-period="afternoon"] {--garden-view:url("assets/garden-afternoon.webp");--garden-light:sepia(.07);}
+:root[data-period="dusk"] {--garden-view:url("assets/garden-dusk.webp");--garden-light:sepia(.18) brightness(.91);--garden-focus:left;}
+:root[data-period="blue"] {--garden-view:url("assets/garden-blue.webp");--garden-light:brightness(.83) saturate(.85);}
+:root[data-period="night"] {--garden-view:url("assets/garden-night.webp");--garden-light:brightness(.88) saturate(.85);--garden-focus:left;}
+.herb-sill {
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; scrollbar-color:#8a7454 #e5d2ac;
+}
+.herb-sill:focus-visible {outline:2px solid var(--sky-accent);outline-offset:-3px;}
+.garden-tray {
+  position:relative; height:clamp(172px,33.33cqw,360px);
+  --space:clamp(72px,12cqw,108px); min-width:calc(var(--pot-count) * var(--space) + 20px);
+}
+.herb-specimen {
+  --pot-width:clamp(47px,10cqw,86px); --stem-space:clamp(66px,16cqw,136px); --lean:-6deg;
+  /* Only use the space beyond a pot's footprint to draw neighbours closer together. */
+  --drift:max(0px, calc(88% / var(--pot-count) - var(--pot-width) * 1.1));
+  position:absolute; left:calc(var(--x) + var(--offset) * var(--drift)); bottom:8%; width:var(--pot-width); isolation:isolate;
+  transform:translateX(-50%); transform-origin:bottom center; z-index:2;
+}
+.herb-specimen:nth-child(3n+2) {bottom:16%; transform:translateX(-50%) scale(.88); --lean:8deg; z-index:1;}
+.herb-specimen:nth-child(3n) {bottom:11%; transform:translateX(-50%) scale(.96); --lean:3deg;}
+.herb-specimen:nth-child(5n) {bottom:6%; --lean:-3deg; z-index:3;}
+.herb-specimen::before {
+  content:""; position:absolute; z-index:-1; bottom:-2%; left:5%; width:99%; height:calc(var(--pot-height) * .18);
+  background:#51381769; border-radius:50%; filter:blur(2px); transform:rotate(-4deg);
+}
+.herb-specimen .herb-pot,.herb-stems {filter:var(--garden-light,none);}
+.herb-stems {
+  position:relative; z-index:1; height:calc(var(--growth) * var(--stem-space)); pointer-events:none;
+}
+.herb-stems:has(img) {min-height:12px;}
+.herb-stems img {
+  position:absolute; bottom:0; left:50%; height:100%; width:auto; max-width:none;
+  transform-origin:center bottom; transform:translateX(-50%) rotate(var(--lean));
+}
+.herb-stems img:nth-child(2) {height:70%; transform:translateX(-42%) rotate(22deg);}
+.herb-stems img:nth-child(3) {height:56%; transform:translateX(-62%) rotate(-29deg);}
+.herb-stems.has-seed::after {
+  content:""; position:absolute; left:44%; bottom:0; width:6px; height:3px;
+  background:#c49f61; border-radius:70% 30% 60% 40%; transform:rotate(-16deg);
+}
+.herb-tag,.specimen-number {color:#533e2b; font:600 12px/1.2 var(--lat),Georgia,serif; font-variant-numeric:tabular-nums;}
+.herb-tag {
+  position:absolute; z-index:2; right:-.22em; bottom:calc(var(--pot-height) * .45); padding:1px 3px;
+  font-size:clamp(10px,1.4cqw,12px);
+  transform:rotate(8deg); background:#f6e7c7; border:1px solid #aa9068; border-radius:2px;
+  box-shadow:0 1px 2px #48321f44;
+}
+.herb-specimen:nth-child(even) .herb-tag {transform:rotate(-6deg);}
+.garden-legend {
+  display:flex; flex-wrap:wrap; gap:12px 30px; list-style:none; margin:0; padding:15px 2px 10px;
+}
+.garden-legend li {display:flex; align-items:baseline; gap:8px; min-width:0; max-width:100%; overflow-wrap:anywhere;}
+.specimen-number {color:#72624a; border-bottom:1px solid #bda884; flex:none;}
+.garden-legend strong {font:600 16px/1.4 var(--serif);}
+.specimen-result {display:block; font-size:14px; line-height:1.5; color:#555442;}
+.leaf-day time,.leaf-day span {font-size:14px;}
+@container (max-width:460px) {
+  .garden-tray {--space:69px;}
+}
 .garden-week {border-top:1px solid #c3c6af;margin-top:7px;padding-top:11px;}
 .garden-week h4 {margin:0 0 8px;font:600 17px var(--serif);}
 .garden-week ul {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none;gap:2px;}
@@ -126,7 +177,9 @@
   .folio-entry {background:#fcf5e6;min-height:120px;}
   .folio-empty {min-height:100px;}
   .garden-heading {gap:8px;}.practice-garden {margin-inline:5px;}
-  .herb-specimen strong {font-size:14px;}.herb-specimen small {font-size:13px;}
+  .garden-legend {gap:9px 18px;}
+  .garden-legend strong {font-size:15px;}.specimen-result {font-size:13px;}
+  .garden-window {background-position:var(--garden-focus,right) bottom;}
   .range-choice {padding:8px;gap:5px;}
   .range-choice small {font-size:11px;}
 }
