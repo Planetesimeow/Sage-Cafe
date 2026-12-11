@@ -15,6 +15,7 @@ from . import cafe_reviews as reviews
 from . import cafe_stock
 from admissions import intake_evidence
 from . import shiori_daily
+from . import study_journal
 from . import weekly_sources
 from .cafe_db import connection
 from .cafe_editorial import EditorialError, call_json, extract_news
@@ -138,6 +139,7 @@ class CafeRoutine:
         stats=journal.performance(db,learner,7,today=date.fromisoformat(day))
         recent=stats['subjects']
         inputs={'day':day,'tasks':unique,'practice':{'attempts':sum(row['attempts'] for row in recent),'correct':sum(row['correct'] for row in recent),'subjects':recent},'news':news}
+        inputs['study']=study_journal.bookmark_facts(db,learner,day)
         return inputs,calendar,ask
 
     def memo(self,db,learner,book,day):

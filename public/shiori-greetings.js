@@ -77,6 +77,14 @@ window.ShioriGreetings = (() => {
     if (!choices.length) return '';
     return choices[Math.floor(Math.random()*choices.length)];
   }
+  function studyGreeting(period,memory) {
+    const memo=window.CafeHandbook?.current?.(), aside=memo?.studyAside;
+    if(!aside || recall('study-day')===memo.day || memory.recent.slice(-5).includes(normalize(aside.text)))return '';
+    if(aside.minute!=null && (aside.minute-period.start+1440)%1440>=period.duration)return '';
+    if(Math.random()>=.25)return '';
+    save('study-day',memo.day);
+    return aside.text;
+  }
   function line(scene,reply,blocked) {
     const {period,index,state,date}=scene, fixed=reply?state.reply:state.line;
     if (blocked || window.CafeTour?.active || Kazami.rehearsing) return fixed;
@@ -89,7 +97,7 @@ window.ShioriGreetings = (() => {
     const poseLines=[fixed,...(cached?.poses[index]||[]),...(stock[period.id]?.[index]||[])];
     let chosen=fixed;
     if (reply) {
-      chosen=select(daily,memory.recent)||select(poseLines,memory.recent);
+      chosen=studyGreeting(period,memory)||select(daily,memory.recent)||select(poseLines,memory.recent);
       if (!chosen) {
         const lastHeard=s=>memory.recent.lastIndexOf(normalize(s));
         chosen=[...daily,...poseLines].sort((a,b)=>lastHeard(a)-lastHeard(b))[0];

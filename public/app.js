@@ -216,7 +216,7 @@ window.Desk = (() => {
     Island.sync();
   }
   const dispatch={
-    ...ExamRegistration.handlers,
+    ...ExamRegistration.handlers, ...StudyJournal.handlers,
     'bulletin-routes':()=>CafeHandbook.chooseRoutes(),'bulletin-pick':id=>CafeHandbook.pickRoute(id),'weekly-detail':id=>CafeHandbook.sources(id),'weekly-messages':()=>CafeHandbook.sources(''),
     'opening-replay':(_id,button)=>CafeOpening.play(button),
     'goto-blackboard':CafeBlackboard.jump,
@@ -264,6 +264,7 @@ window.Desk = (() => {
   window.addEventListener('hashchange',()=>{close();render();window.scrollTo(0,0);});
   function tick(){
     clearTimeout(clockTimer);
+    StudyJournal.refresh();
     const scene=IslandHours.view();
     if(scene.date!==lastDate){
       if(chosenDay===lastDate){chosenDay=scene.date;month=chosenDay.slice(0,7);}

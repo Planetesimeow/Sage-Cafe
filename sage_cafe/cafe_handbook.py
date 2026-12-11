@@ -46,6 +46,11 @@ def setup(db):
             learner TEXT NOT NULL, request_id TEXT NOT NULL, item_id TEXT NOT NULL,
             source TEXT NOT NULL DEFAULT 'reviewed_reserve',
             PRIMARY KEY(learner,request_id), FOREIGN KEY(learner,item_id) REFERENCES exposures(learner,item_id));
+        CREATE TABLE IF NOT EXISTS study_sessions(
+            owner TEXT NOT NULL, id TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER,
+            revision INTEGER NOT NULL, PRIMARY KEY(owner,id), CHECK(end IS NULL OR end>=start));
+        CREATE UNIQUE INDEX IF NOT EXISTS study_open ON study_sessions(owner) WHERE end IS NULL;
+        CREATE INDEX IF NOT EXISTS study_time ON study_sessions(owner,start);
         CREATE TABLE IF NOT EXISTS cafe_memos(
             learner TEXT NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL, facts_hash TEXT NOT NULL,
             PRIMARY KEY(learner,day));

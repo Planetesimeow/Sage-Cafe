@@ -218,6 +218,21 @@ def compose(hello, greetings, facts, quality, day):
     return {'note': '\n'.join(note), 'greetings': greetings, 'quality': quality}
 
 
+def study_note(card, data):
+    facts = data.get('study')
+    if facts:
+        minutes = facts['minutes']
+        duration = f'{minutes} 分钟' if minutes else '不到一分钟'
+        card['note'] += f"\n昨天的手记里有 {facts['sessions']} 段学习，一共 {duration}。"
+        # Match a familiar scene locally, without sending session times to the provider.
+        usual = facts.get('usualStart')
+        if usual and usual['near'] * 3 >= usual['days'] * 2:
+            card['studyAside'] = {'minute': usual['minute'], 'text': '又到你常来坐坐的时候了。窗边的位置给你留着。'}
+        else:
+            card['studyAside'] = {'text': '昨天那页我替你夹好了。今天想从哪里翻起？'}
+    return card
+
+
 def build(data, call=None):
     """Return the card and period bank. The provider receives no raw handbook strings."""
     history = data.get('previous') or []
@@ -241,7 +256,7 @@ def build(data, call=None):
             voices = None
     quality = 'ai' if voices and len(descriptions) == len(SCENES) else 'local'
     hello, greetings = voices or local_voice(data['day'], previous)
-    return {**compose(hello, greetings, facts, quality, data['day']), 'descriptions': descriptions}
+    return study_note({**compose(hello, greetings, facts, quality, data['day']), 'descriptions': descriptions}, data)
 
 
 def recompose(data, saved_output):
@@ -253,7 +268,7 @@ def recompose(data, saved_output):
     voices = read_voices({'note': lines[0] if lines else '', 'greetings': saved_output.get('greetings')}, [])
     if voices:
         quality = 'ai' if saved_output.get('quality') == 'ai' else 'local'
-        card = compose(*voices, card_facts(data), quality, data['day'])
+        card = study_note(compose(*voices, card_facts(data), quality, data['day']), data)
     else:
         card = build(data)
     card['descriptions'] = read_descriptions(saved_output.get('descriptions'))

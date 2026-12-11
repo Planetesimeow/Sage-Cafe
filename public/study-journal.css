@@ -1,0 +1,27 @@
+#study-clock:empty {display:none}
+.study-controls,.study-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}
+.study-controls {padding:.35rem 0 .65rem}
+.study-state {font-size:.82rem;color:var(--ink,#4e5545)}
+.study-state:empty {display:none}
+#study-journal {color:#464c3e}
+.study-tools {padding-bottom:.4rem}
+.study-tools .text-btn {margin-left:auto}
+.study-caption,.study-detail p {font-size:.9rem;line-height:1.55}
+.study-day {display:grid;grid-template-columns:3.4rem minmax(0,1fr) minmax(0,1fr);gap:.8rem;align-items:center;width:100%;padding:.45rem .35rem;border:0;border-bottom:1px solid #ded7c3;background:transparent;color:inherit;text-align:left;font-variant-numeric:tabular-nums}
+.study-day[aria-pressed=true] {border-radius:4px;background:#e8ecdc}
+.study-head {font-weight:600;border-bottom:0}
+.study-bar,.study-times {position:relative;display:block;min-width:0}
+.study-bar i {position:absolute;inset:0 auto 0 0;background:#b5c7a2;border-radius:2px}
+.study-bar b {position:relative;display:block;padding-left:3px;font-size:.8rem;font-weight:500}
+.study-times {height:1rem;background:linear-gradient(90deg,transparent 49.5%,#d6cfba 50%,transparent 50.5%)}
+.study-times::before {content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #c4baa1}
+.study-dot {position:absolute;top:15%;width:8px;height:8px;border-radius:50%;background:#4c664c;transform:translateX(-50%)}
+.study-dot.last {top:51%;width:7px;height:7px;background:#fff7e4;border:1.5px solid #815d81;border-radius:0;transform:translateX(-50%) rotate(45deg)}
+.study-axis {margin-left:calc(50% + 2.1rem);display:flex;justify-content:space-between;color:#686652;font-size:.67rem}
+.study-detail {margin:1.1rem 0 0;border-top:1px solid #bcb79d;padding-top:.65rem}
+.study-detail h3 {margin:.15rem 0;font:600 1.1rem var(--serif)}
+.study-detail p {margin:.3rem 0}
+.study-edit {display:grid;gap:1rem}
+.study-edit label {display:grid;gap:.35rem}
+.study-edit input {width:100%;min-width:0;padding:.65rem;border:1px solid #b9b69f;border-radius:5px;background:#fffaf0;color:#444b39}
+@media(max-width:460px){.study-day {grid-template-columns:2.7rem 1fr 1fr;gap:.45rem}.study-axis {margin-left:calc(50% + 1.55rem)}}
