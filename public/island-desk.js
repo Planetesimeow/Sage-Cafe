@@ -24,6 +24,7 @@ window.IslandDesk = (() => {
       '<span class="place">' + icon('pin',14) + '<span class="scene-place"></span></span></section>' +
       '<section class="island-hours" aria-label="岛上时刻"><div class="hours-heading"><strong>岛上时刻</strong>' +
       '<span class="clock-readout"><time class="tokyo-time"></time> JST</span></div>' +
+      '<div id="study-clock">'+StudyJournal.controls()+'</div>' +
       '<div class="hour-stops" role="group" aria-label="手动选择时段">' + choices + '</div>' +
       '<div class="hours-playback"><button type="button" role="switch" aria-checked="true" class="hour-follow" data-action="hour-follow" aria-label="跟随日本时间">' +
       '<span class="switch-track" aria-hidden="true"><i></i></span><span>跟随日本时间</span></button>' +

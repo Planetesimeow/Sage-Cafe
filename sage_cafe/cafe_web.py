@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from . import cafe_accounts as accounts
 from . import cafe_artwork as artwork
+from . import study_journal
 from . import cafe_handbook as hb
 from . import cafe_monitor as monitor
 from . import cafe_monitor_view as monitor_view
@@ -28,7 +29,7 @@ SERVICE = 'sage-cafe-practice-v1'
 GUEST = 'sage_practice_session'
 SESSION = 'sage_cafe_account'
 PRIVATE = [('Cache-Control','no-store'),('Vary','Cookie')]
-ACTIONS = {'answer','review','status','mistake','mistakes','performance','sync','daily','board','stock','next','book-version'}
+ACTIONS = {'answer','review','status','mistake','mistakes','performance','sync','daily','board','stock','next','book-version','study'}
 
 
 def origin_value(value):
@@ -378,6 +379,8 @@ class CafeWeb:
             if not isinstance(scope,str) or not re.fullmatch(r'(?:personal|demo)(?:\.20\d{2})?',scope):
                 raise Invalid('本机手帐年度无效。')
             learner='cafe:'+sha256(guest.encode()).hexdigest()+':'+scope
+        if action=='study':
+            return api(study_journal.handle(db,learner,data,self.routine.clock()))
         if action=='book-version':
             if not owner:return api({},404)
             row=db.execute('SELECT revision FROM cafe_account_books WHERE account=? AND scope=?',(owner,scope)).fetchone()
